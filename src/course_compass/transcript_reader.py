@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
 Local Transcript & CV Reader using Ollama + FastAPI
-Run with: uvicorn src.course_compass.transcript_reader:app --reload
-(or adjust the path to match your project structure)
+Focused on extracting data useful for course recommendation.
+
+Run with:
+    uvicorn transcript_reader:app --reload
 """
 
 import io
@@ -13,10 +15,10 @@ from typing import Optional
 import ollama
 import pdfplumber
 from fastapi import FastAPI, File, UploadFile, HTTPException
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-app = FastAPI(title="Transcript & CV Reader", version="1.1")
+app = FastAPI(title="Transcript & CV Reader", version="1.2")
 
 MODEL = "llama3.1:8b"  # change if needed
 
@@ -40,8 +42,14 @@ def extract_text_from_pdf(file_bytes: bytes) -> str:
 def detect_doc_type(text: str) -> str:
     """Simple heuristic to guess if the document is a CV or a transcript."""
     text_lower = text.lower()
-    cv_keywords = ["professional summary", "work experience", "skills", "linkedin", "github", "curriculum vitae", "resume"]
-    transcript_keywords = ["transcript", "grade", "credits", "gpa", "semester", "course code", "ects"]
+    cv_keywords = [
+        "professional summary", "work experience", "skills",
+        "linkedin", "github", "curriculum vitae", "resume"
+    ]
+    transcript_keywords = [
+        "transcript", "grade", "credits", "gpa",
+        "semester", "course code", "ects"
+    ]
 
     cv_score = sum(1 for kw in cv_keywords if kw in text_lower)
     tr_score = sum(1 for kw in transcript_keywords if kw in text_lower)
@@ -50,59 +58,34 @@ def detect_doc_type(text: str) -> str:
 
 
 def build_prompt(text: str, doc_type: str) -> str:
-    return f"""You are an expert at reading academic transcripts and CVs.
+    return f"""You are extracting information from a {doc_type} for a course recommendation system.
 Return ONLY valid JSON (no markdown, no explanations).
 
-Document type: {doc_type}
+Extract only the following fields. Use empty lists when information is missing.
 
-Extract the following fields. Use null or empty lists when information is missing.
-
-For a CV:
 {{
-  "document_type": "cv",
-  "personal_info": {{
-    "name": null,
-    "email": null,
-    "phone": null,
-    "linkedin": null,
-    "github": null,
-    "location": null
-  }},
-  "education": [
+  "skills": [],
+  "interests": [],
+  "work_positions": [
     {{
-      "university": null,
-      "degree": null,
-      "period": null
-    }}
-  ],
-  "work_experience": [
-    {{
-      "company": null,
       "position": null,
-      "period": null,
       "description": null
     }}
   ],
-  "skills": [],
-  "interests": []
-}}
-
-For a transcript:
-{{
-  "document_type": "transcript",
-  "university": null,
-  "degree": null,
-  "period": null,
-  "courses": [
+  "taken_courses": [
     {{
       "name": null,
       "code": null,
-      "grade": null,
-      "credits": null
+      "grade": null
     }}
   ],
-  "overall_gpa": null,
-  "inferred_interests": []
+  "education": [
+    {{
+      "degree": null,
+      "university": null,
+      "period": null
+    }}
+  ]
 }}
 
 Document text:
@@ -124,19 +107,95 @@ def call_ollama(prompt: str) -> str:
 
 def parse_json_from_response(text: str) -> dict:
     """Try to extract a JSON object from the model output."""
-    # Remove markdown code fences if present
     text = re.sub(r"```(?:json)?\s*", "", text)
     text = re.sub(r"```", "", text).strip()
 
-    # Find the first { ... } block
     match = re.search(r"\{.*\}", text, re.DOTALL)
     if match:
         try:
             return json.loads(match.group(0))
         except json.JSONDecodeError:
             pass
-    # Fallback
     return {"raw_output": text, "error": "Could not parse JSON"}
+
+
+def clean_extracted(data: dict) -> dict:
+    """Keep only recommendation-relevant fields and clean them."""
+    if not isinstance(data, dict):
+        return {
+            "skills": [],
+            "interests": [],
+            "work_positions": [],
+            "taken_courses": [],
+            "education": []
+        }
+
+    def clean_list_of_strings(items):
+        if not isinstance(items, list):
+            return []
+        cleaned = []
+        for item in items:
+            if isinstance(item, str):
+                s = item.strip()
+                if s:
+                    cleaned.append(s)
+        # Deduplicate while preserving order
+        return list(dict.fromkeys(cleaned))
+
+    def clean_positions(items):
+        if not isinstance(items, list):
+            return []
+        result = []
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            pos = {
+                "position": (item.get("position") or "").strip() or None,
+                "description": (item.get("description") or "").strip() or None,
+            }
+            if pos["position"] or pos["description"]:
+                result.append(pos)
+        return result
+
+    def clean_courses(items):
+        if not isinstance(items, list):
+            return []
+        result = []
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            course = {
+                "name": (item.get("name") or "").strip() or None,
+                "code": (item.get("code") or "").strip() or None,
+                "grade": (item.get("grade") or "").strip() or None,
+            }
+            if course["name"] or course["code"]:
+                result.append(course)
+        return result
+
+    def clean_education(items):
+        if not isinstance(items, list):
+            return []
+        result = []
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            edu = {
+                "degree": (item.get("degree") or "").strip() or None,
+                "university": (item.get("university") or "").strip() or None,
+                "period": (item.get("period") or "").strip() or None,
+            }
+            if edu["degree"] or edu["university"]:
+                result.append(edu)
+        return result
+
+    return {
+        "skills": clean_list_of_strings(data.get("skills")),
+        "interests": clean_list_of_strings(data.get("interests")),
+        "work_positions": clean_positions(data.get("work_positions")),
+        "taken_courses": clean_courses(data.get("taken_courses")),
+        "education": clean_education(data.get("education")),
+    }
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -156,7 +215,7 @@ def upload_page():
     </head>
     <body>
         <h1>Transcript & CV Reader</h1>
-        <p>Upload a PDF. The system will auto-detect whether it is a transcript or a CV.</p>
+        <p>Upload a PDF. The system will auto-detect whether it is a transcript or a CV and extract skills, interests, positions, and courses.</p>
         <form id="form">
             <input type="file" id="file" accept=".pdf" required><br>
             <label>
@@ -190,7 +249,7 @@ def upload_page():
 @app.post("/extract", response_model=ExtractionResult)
 async def extract_document(
         file: UploadFile = File(...),
-        doc_type: Optional[str] = None,  # optional override
+        doc_type: Optional[str] = None,
 ):
     if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported")
@@ -203,7 +262,6 @@ async def extract_document(
     if not text:
         raise HTTPException(status_code=400, detail="Could not extract any text from the PDF")
 
-    # Auto-detect if not forced
     detected = doc_type or detect_doc_type(text)
 
     max_chars = 14000
@@ -214,11 +272,12 @@ async def extract_document(
     prompt = build_prompt(truncated, detected)
     raw_response = call_ollama(prompt)
     parsed = parse_json_from_response(raw_response)
+    cleaned = clean_extracted(parsed)
 
     return ExtractionResult(
         document_type=detected,
         raw_text_preview=truncated[:400] + ("..." if len(truncated) > 400 else ""),
-        extracted=parsed,
+        extracted=cleaned,
     )
 
 
