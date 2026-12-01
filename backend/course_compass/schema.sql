@@ -185,6 +185,67 @@ CREATE INDEX IF NOT EXISTS course_tum_info_matches_code_idx
     ON course_tum_info_matches(course_code);
 
 -- ============================================================================
+-- PART 2b: TUM-RATING STUDENT REVIEWS
+-- ============================================================================
+-- Reviews scraped from tum-rating.de (scrapers/tum_rating.py) and imported by
+-- importers/tum_rating_reviews.py. tum-rating rates older offerings, so its
+-- TUMonline course ids don't match ours; like TUM Info, the courses get their
+-- own table and are linked to ours through module codes.
+CREATE TABLE IF NOT EXISTS tum_rating_courses (
+    rating_course_id TEXT PRIMARY KEY,          -- tum-rating's own id
+    tumonline_course_id BIGINT,                 -- the rated offering, usually an older semester
+    course_number TEXT,
+    name TEXT NOT NULL,
+    professor TEXT,
+    other_lecturers TEXT[] NOT NULL DEFAULT '{}',
+    offered_in_semesters TEXT[] NOT NULL DEFAULT '{}',  -- e.g. {SS2024, WS2024}
+    -- tum-rating's averages; NULL while the course has no votes.
+    interesting_average NUMERIC(3, 2) CHECK (interesting_average BETWEEN 0 AND 5),
+    easy_average NUMERIC(3, 2) CHECK (easy_average BETWEEN 0 AND 5),
+    votes_number INTEGER NOT NULL DEFAULT 0 CHECK (votes_number >= 0)
+);
+
+-- Module codes written in the tum-rating course name, e.g. "(IN2354)".
+CREATE TABLE IF NOT EXISTS tum_rating_course_codes (
+    rating_course_id TEXT NOT NULL
+        REFERENCES tum_rating_courses(rating_course_id) ON DELETE CASCADE,
+    module_code TEXT NOT NULL,
+    PRIMARY KEY (rating_course_id, module_code)
+);
+
+CREATE INDEX IF NOT EXISTS tum_rating_course_codes_code_idx
+    ON tum_rating_course_codes(module_code);
+
+-- Ratings go from 0.5 to 5 in steps of 0.5.
+CREATE TABLE IF NOT EXISTS tum_rating_reviews (
+    review_id TEXT PRIMARY KEY,                 -- tum-rating's own id
+    rating_course_id TEXT NOT NULL
+        REFERENCES tum_rating_courses(rating_course_id) ON DELETE CASCADE,
+    interesting_rating NUMERIC(2, 1) CHECK (interesting_rating BETWEEN 0 AND 5),
+    easy_rating NUMERIC(2, 1) CHECK (easy_rating BETWEEN 0 AND 5),
+    comment TEXT,
+    semester TEXT,                              -- semester taken, e.g. WS2023
+    created_at TIMESTAMPTZ NOT NULL,
+    updated_at TIMESTAMPTZ
+);
+
+CREATE INDEX IF NOT EXISTS tum_rating_reviews_course_idx
+    ON tum_rating_reviews(rating_course_id);
+
+-- POSSIBLE matches between our courses and tum-rating courses: the module code
+-- is the course number or appears in the title. Not verified equivalences.
+CREATE OR REPLACE VIEW tum_rating_candidate_course_matches AS
+SELECT DISTINCT
+    c.course_id,
+    c.semester_id,
+    k.rating_course_id,
+    k.module_code
+FROM tum_rating_course_codes AS k
+JOIN courses AS c
+    ON UPPER(BTRIM(c.number)) = k.module_code
+    OR concat_ws(' ', c.title, c.title_en, c.title_de) ~ ('\m' || k.module_code || '\M');
+
+-- ============================================================================
 -- PART 3: WIP (since the review system is still in progress)
 -- ============================================================================
 CREATE TABLE IF NOT EXISTS reviews (

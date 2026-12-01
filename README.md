@@ -43,12 +43,13 @@ Run the imports after the setup steps above, from the repository root:
 
 | Data | Command | Details |
 |---|---|---|
-| TUMonline courses | `python src/course_compass/tumonline_imports/tumonline_scrape.py courses --degree master-informatics --semester WS26/27` | [Docs](src/course_compass/tumonline_imports/README.md) |
+| TUMonline courses | `python src/course_compass/tumonline_imports/tumonline_scrape.py courses --degree master-informatics --semester WS26/27` | [Docs](backend/course_compass/tumonline_imports/README.md) |
 | Grade distributions | `python -m course_compass.importers.grade_distributions` | [Docs](docs/grade-distributions.md) |
+| tum-rating reviews | `python -m course_compass.importers.tum_rating_reviews` | Reads `data/tum_rating/details.jsonl` from `python -m course_compass.scrapers.tum_rating --only-rated`; see [Database schema](docs/database-schema.md#tum-rating-reviews) |
 
 ## Backend API
 
-The frontend talks to a FastAPI app in `src/course_compass/api`. It needs the database from [Getting started](#getting-started); restoring `database_backups/tum_courses_with_grades.dump` is enough.
+The frontend talks to a FastAPI app in `backend`. It needs the database from [Getting started](#getting-started); restoring `database_backups/tum_courses_with_grades.dump` is enough.
 
 1. Install the project with the extra for reading transcripts:
 
@@ -145,7 +146,7 @@ The recommender ranks the courses of a degree for one student profile and explai
    python -m course_compass.recommender try --degree master-informatics --interests "NLP and large language models"
    ```
 
-How to call it from an endpoint, how the score works, which models to use on which machine, and what data it still waits for: [Recommender](src/course_compass/recommender/README.md).
+How to call it from an endpoint, how the score works, which models to use on which machine, and what data it still waits for: [Recommender](backend/course_compass/recommender/README.md).
 
 # Transcript & CV Reader
 
