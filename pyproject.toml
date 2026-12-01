@@ -12,7 +12,6 @@ dependencies = [
     "ollama>=0.4",
     "psycopg[binary]>=3.1",
     "fastapi>=0.115",
-    "psycopg[binary]>=3.1",
     "psycopg2-binary>=2.9.9",
     "python-dotenv>=1.0.0",
     "requests>=2.31",
@@ -23,12 +22,10 @@ dependencies = [
 [project.optional-dependencies]
 # Reading transcripts and CVs (POST /api/profile/documents) also needs Ollama.
 documents = ["ollama>=0.4", "pdfplumber>=0.11"]
-
-[project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["backend"]
 
 [tool.setuptools.package-data]
 course_compass = ["schema.sql", "recommender/schema.sql"]

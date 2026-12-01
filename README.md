@@ -43,7 +43,7 @@ Run the imports after the setup steps above, from the repository root:
 
 | Data | Command | Details |
 |---|---|---|
-| TUMonline courses | `python src/course_compass/tumonline_imports/tumonline_scrape.py courses --degree master-informatics --semester WS26/27` | [Docs](backend/course_compass/tumonline_imports/README.md) |
+| TUMonline courses | `python backend/course_compass/tumonline_imports/tumonline_scrape.py courses --degree master-informatics --semester WS26/27` | [Docs](backend/course_compass/tumonline_imports/README.md) |
 | Grade distributions | `python -m course_compass.importers.grade_distributions` | [Docs](docs/grade-distributions.md) |
 | tum-rating reviews | `python -m course_compass.importers.tum_rating_reviews` | Reads `data/tum_rating/details.jsonl` from `python -m course_compass.scrapers.tum_rating --only-rated`; see [Database schema](docs/database-schema.md#tum-rating-reviews) |
 
