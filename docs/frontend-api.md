@@ -13,7 +13,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | Courses, course details, grade statistics | Served from the TUMonline and TUM Info tables |
 | Reviews, grade-statistics uploads | Saved in `reviews` and `grade_distribution_uploads` |
 | Transcript and CV upload | Uses [transcript_reader.py](../backend/course_compass/api/transcript_reader.py) and Ollama |
-| Recommendations, course match, profile insights | Return `501` until the recommender is merged. The frontend shows a "coming soon" message for these. |
+| Recommendations, course match, profile insights | Computed by the [recommender](../backend/course_compass/recommender/README.md). They need Ollama running and `python -m course_compass.recommender build` and `enrich` run once; without Ollama they return `503`. Rating and workload come from the `reviews` table. |
 
 ## Conventions
 
@@ -31,8 +31,8 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 |---|---|---|---|
 | `listCourses` | `GET /api/courses?semester=WS2026&degree_id=master-informatics` | | `CourseSummary[]` |
 | `getCourse` | `GET /api/courses/{course_id}` | | `CourseDetail` |
-| `getRecommendations` | `POST /api/recommendations` | `{ "profile": ProfilePayload }` | `RecommendationResponse` |
-| `getCourseMatch` | `POST /api/courses/{course_id}/match` | `{ "profile": ProfilePayload }` | `Recommendation` |
+| `getRecommendations` | `POST /api/recommendations` | `{ "profile": ProfilePayload, "degree_id": "master-informatics" }` | `RecommendationResponse` |
+| `getCourseMatch` | `POST /api/courses/{course_id}/match` | `{ "profile": ProfilePayload, "degree_id": "master-informatics" }` | `Recommendation` |
 | `getProfileInsights` | `POST /api/profile/insights` | `{ "profile": ProfilePayload }` | `ProfileInsights` |
 | `uploadDocument` | `POST /api/profile/documents` | multipart: `file` (PDF) | `ParsedDocument` |
 | `submitReview` | `POST /api/courses/{course_id}/reviews` | `ReviewIn` | `Review` |

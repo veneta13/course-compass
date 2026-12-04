@@ -9,14 +9,16 @@ The frontend dev server (npm run dev) forwards /api/* to port 8000.
 """
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 from typing import Literal
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from .. import recommender
 from ..live import database
+from ..recommender.llm import LLMUnavailable
 from . import queries, shapes
 from .documents import read_document
 from .semesters import term_id
@@ -177,19 +179,50 @@ async def upload_document(file: UploadFile = File(...)):
 # Recommender
 # --------------------------------------------------------------------------
 
-NOT_CONNECTED = "Recommendations aren't available yet: the recommender isn't connected to this server."
+class ProfileIn(BaseModel):
+    profile: dict
+    degree_id: str = "master-informatics"
+
+
+@contextmanager
+def recommender_errors():
+    try:
+        yield
+    except LLMUnavailable as e:
+        raise HTTPException(503, str(e)) from e
+    except (recommender.UnknownDegree, recommender.UnknownCourse) as e:
+        raise HTTPException(404, str(e)) from e
+
+
+async def add_review_data(db, courses: list[dict]) -> None:
+    """The recommender doesn't read the reviews table yet, so take rating and workload from there."""
+    rows = await db.fetch(queries.RATINGS_SQL, [int(c["course_id"]) for c in courses])
+    by_course = {str(r["course_id"]): r for r in rows}
+    for course in courses:
+        row = by_course.get(course["course_id"])
+        course["rating"] = shapes.rating(row)
+        course["workload"] = row["workload"] if row else None
 
 
 @app.post("/api/recommendations")
-async def recommendations():
-    raise HTTPException(501, NOT_CONNECTED)
+async def recommendations(request: Request, body: ProfileIn):
+    db = pool(request)
+    with recommender_errors():
+        response = await recommender.recommend(db, body.profile, body.degree_id)
+    await add_review_data(db, [r["course"] for r in response["results"]])
+    return response
 
 
 @app.post("/api/courses/{course_id}/match")
-async def course_match(course_id: str):
-    raise HTTPException(501, NOT_CONNECTED)
+async def course_match(request: Request, course_id: str, body: ProfileIn):
+    db = pool(request)
+    with recommender_errors():
+        result = await recommender.match_course(db, course_id, body.profile, body.degree_id)
+    await add_review_data(db, [result["course"]])
+    return result
 
 
 @app.post("/api/profile/insights")
-async def profile_insights():
-    raise HTTPException(501, NOT_CONNECTED)
+async def profile_insights(body: ProfileIn):
+    with recommender_errors():
+        return await recommender.profile_insights(body.profile)

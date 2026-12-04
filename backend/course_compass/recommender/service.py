@@ -132,7 +132,7 @@ EMPTY_GRADES = {
 
 
 def course_summary(item: Item) -> dict:
-    """CourseSummary. Extra fields: module_code, tumonline_course_ids."""
+    """CourseSummary. Extra fields: item_id, module_code, tumonline_course_ids."""
     kind = item.assessment_kind
     if item.assessment:
         assessment = item.assessment
@@ -142,7 +142,8 @@ def course_summary(item: Item) -> dict:
         assessment = None
     stats = item.grade_stats
     return {
-        "course_id": item.item_id,
+        "course_id": item.catalog_id,
+        "item_id": item.item_id,
         "module_code": item.module_code,
         "tumonline_course_ids": item.course_ids,
         "course_name": item.title,
@@ -205,13 +206,14 @@ async def recommend(db, profile: dict, degree: str, *, llm: OllamaLLM | None = N
 async def match_course(db, course_id: str, profile: dict, degree: str, *, llm: OllamaLLM | None = None) -> dict:
     """Recommendation for one course, e.g. on its detail page.
 
-    `course_id` is the item ID from a recommendation (e.g. 'IN2390'). A
-    course the filters would remove is still scored, with a caution saying why.
+    `course_id` is a TUMonline course ID of the item (the API's course_id) or
+    the item ID (e.g. 'IN2390'). A course the filters would remove is still
+    scored, with a caution saying why.
     """
     items = await load_items(db, degree)
     student = await build_student(profile, llm or default_llm())
     ranked = evaluate(items, student)
-    ev = next((e for e in ranked if e.item.item_id == course_id), None)
+    ev = next((e for e in ranked if course_id == e.item.item_id or course_id in map(str, e.item.course_ids)), None)
     if ev is None:
         raise UnknownCourse(f"Course '{course_id}' isn't offered in '{degree}' this semester.")
     return recommendation(ev, student, exclusion(ev.item, student))

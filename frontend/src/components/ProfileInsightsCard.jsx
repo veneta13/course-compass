@@ -74,7 +74,6 @@ export default function ProfileInsightsCard() {
     // Ask the backend (Profile builder) once typing pauses.
     const settledProfile = useDebounced(profile);
     const {data, error} = useAsync(() => api.getProfileInsights(settledProfile), [profileKey(settledProfile)]);
-    const recommenderMissing = error?.status === 501;
     const hasInputs = profile.interestText.trim().length > 0 || profile.completedCourses.length > 0 || profile.skills.length > 0;
 
     let body;
@@ -87,12 +86,8 @@ export default function ProfileInsightsCard() {
                 </p>
             </div>
         );
-    } else if (recommenderMissing) {
-        body = (
-            <p className="text-xs text-slate-400 leading-relaxed">
-                Your saved inputs will be analysed here once the recommender is connected to the server.
-            </p>
-        );
+    } else if (error) {
+        body = <p className="text-xs text-slate-400 leading-relaxed">{error.message}</p>;
     } else {
         body = <Insights insights={data || NO_INSIGHTS} hasTranscript={profile.completedCourses.length > 0}/>;
     }

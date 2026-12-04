@@ -76,17 +76,17 @@ On a machine with 16 GB of RAM or more, `REC_CHAT_MODEL=llama3.1:8b` gives somew
 from course_compass.recommender import recommend, match_course, profile_insights, UnknownDegree, UnknownCourse
 
 await recommend(pool, profile, "master-informatics")                  # POST /api/recommendations
-await match_course(pool, "IN2390", profile, "master-informatics")     # POST /api/courses/{course_id}/match
+await match_course(pool, "951006995", profile, "master-informatics")  # POST /api/courses/{course_id}/match
 await profile_insights(profile)                                       # POST /api/profile/insights
 ```
 
 - `pool` is the asyncpg pool from `course_compass.live.database`.
 - `profile` is the `ProfilePayload` from [frontend-api.md](../../../docs/frontend-api.md). It can also carry `"priorities": {"grades": "top"}` (levels: `not_important`, `normal`, `important`, `top`), which overrides what the LLM reads from the text.
-- The degree is a key such as `master-informatics`; all keys are in `config.DEGREE_CURRICULA`. The frontend doesn't send a degree yet; it needs to.
-- The results have the JSON shapes of frontend-api.md, plus `module_code`, `tumonline_course_ids` and `score_details` (each term's score and weight).
-- `UnknownDegree` should become a 400 response, `UnknownCourse` a 404.
+- The degree is a key such as `master-informatics`; all keys are in `config.DEGREE_CURRICULA`. The frontend sends it as `degree_id`.
+- The results have the JSON shapes of frontend-api.md, plus `item_id`, `module_code`, `tumonline_course_ids` and `score_details` (each term's score and weight).
+- The API turns `UnknownDegree` and `UnknownCourse` into 404 responses, and `LLMUnavailable` into 503.
 
-`course_id` in a result is the module code (`IN2390`). A single course of an umbrella module gets the umbrella code plus its TUMonline ID (`IN2107-950945730`).
+`course_id` in a result is the item's main TUMonline course (usually the lecture), the same ID the catalog and course pages use. `item_id` is the recommender's own ID: the module code (`IN2390`), or for a single course of an umbrella module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
 
 ## How it works
 

@@ -65,6 +65,11 @@ class Item:
         )
 
     @property
+    def catalog_id(self) -> str:
+        """The course_id the API and the frontend use: the main TUMonline course."""
+        return str(self.main_course_id)
+
+    @property
     def assessment_kind(self) -> str | None:
         """written_exam, oral_exam, project or mixed. Official data first, then the LLM's reading."""
         official = assessment_label(self.assessment)

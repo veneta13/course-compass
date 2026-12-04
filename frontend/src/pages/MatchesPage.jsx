@@ -4,7 +4,6 @@ import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {useAppState} from '../state/AppState';
 import {BackLink, ErrorBox, Loading} from '../components/ui';
-import {Link} from '../lib/router';
 import RecommendationCard from '../components/RecommendationCard';
 import {coursesClash} from '../lib/schedule';
 import {byWorkload, plural, shortCourseName} from '../lib/format';
@@ -33,7 +32,6 @@ export default function MatchesPage() {
     const {data, error, loading, reload} = useAsync(() => api.getRecommendations(profile), [profileKey(profile)]);
 
     if (loading && !data) return <Loading label="Matching courses to your profile…"/>;
-    if (error?.status === 501) return <RecommenderComingSoon/>;
     if (error) return <ErrorBox error={error} onRetry={reload}/>;
 
     const view = VIEWS.find((v) => v.key === viewKey);
@@ -129,26 +127,5 @@ function CombinationBanner({combination}) {
                 </button>
             </div>
         </section>
-    );
-}
-
-function RecommenderComingSoon() {
-    return (
-        <div>
-            <BackLink to="/">Edit your profile</BackLink>
-            <section className="card mt-4 text-center">
-                <h1 className="text-xl font-bold text-slate-900">Personal recommendations are coming soon</h1>
-                <p className="text-sm text-slate-500 mt-2 max-w-md mx-auto">
-                    The recommender isn't connected to the server yet. Your profile is saved, and you can already
-                    browse this semester's courses with their exam statistics.
-                </p>
-                <Link
-                    to="/courses"
-                    className="btn btn-primary mt-5"
-                >
-                    Browse the catalog
-                </Link>
-            </section>
-        </div>
     );
 }

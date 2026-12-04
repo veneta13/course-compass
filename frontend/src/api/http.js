@@ -44,8 +44,8 @@ const coursePath = (courseId) => `/courses/${encodeURIComponent(courseId)}`;
 export const httpApi = {
     listCourses: () => get(`/courses?semester=${CURRENT_SEMESTER.semester}&degree_id=${DEGREE.degree_id}`),
     getCourse: (courseId) => get(coursePath(courseId)),
-    getRecommendations: (profile) => post('/recommendations', {profile}),
-    getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {profile}),
+    getRecommendations: (profile) => post('/recommendations', {profile, degree_id: DEGREE.degree_id}),
+    getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {profile, degree_id: DEGREE.degree_id}),
     getProfileInsights: (profile) => post('/profile/insights', {profile}),
     uploadDocument: (file) => post('/profile/documents', formData({file})),
     submitReview: (courseId, review) => post(`${coursePath(courseId)}/reviews`, review),

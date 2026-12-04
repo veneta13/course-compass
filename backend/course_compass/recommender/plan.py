@@ -56,7 +56,7 @@ def suggest_combination(ranked: list[Evaluation], student: Student) -> dict:
 
     return {
         "title": " + ".join(c.item.title for c in chosen),
-        "course_ids": [c.item.item_id for c in chosen],
+        "course_ids": [c.item.catalog_id for c in chosen],
         "ects": ects,
         "target_ects": target,
         "clashes": 0,
