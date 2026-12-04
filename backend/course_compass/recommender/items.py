@@ -322,10 +322,12 @@ def text_hash(*parts: str) -> str:
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 
 COURSES_SQL = """
-    SELECT course_id, semester_id, title, title_en, course_type, languages, ects,
-           examination_method, lecturers, detail_json::text, curriculum_json::text, groups_json::text
-    FROM courses
-    WHERE semester_id = $1
+    SELECT c.course_id, c.semester_id, c.title, c.title_en, c.course_type, c.languages,
+           COALESCE(c.ects, e.ects) AS ects,
+           c.examination_method, c.lecturers, c.detail_json::text, c.curriculum_json::text, c.groups_json::text
+    FROM courses c
+    LEFT JOIN course_module_ects e ON e.course_id = c.course_id
+    WHERE c.semester_id = $1
 """
 TEXTS_SQL = """
     SELECT t.course_id, t.field, t.language, t.value

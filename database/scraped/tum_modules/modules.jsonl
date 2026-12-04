@@ -1,0 +1,1082 @@
+{"module_code": "AR17029", "found": false}
+{"module_code": "AR17081", "found": false}
+{"module_code": "AR17097", "found": false}
+{"module_code": "AR20014", "found": true, "title": "Digitale Formfindung", "title_en": "Digital Form Finding", "credits": "6"}
+{"module_code": "AR20023", "found": false}
+{"module_code": "AR20025", "found": false}
+{"module_code": "AR20035", "found": false}
+{"module_code": "AR20038", "found": false}
+{"module_code": "AR20072", "found": false}
+{"module_code": "AR20091", "found": true, "title": "Ergänzende Einführung Städtebau", "title_en": "Supplementary Introduction to Urbanism", "credits": "3"}
+{"module_code": "AR30083", "found": false}
+{"module_code": "AR30316", "found": false}
+{"module_code": "AR30365", "found": false}
+{"module_code": "BGU32022", "found": false}
+{"module_code": "BGU32024", "found": false}
+{"module_code": "BGU32026", "found": false}
+{"module_code": "BGU32028", "found": false}
+{"module_code": "BGU32029", "found": false}
+{"module_code": "BGU34023", "found": false}
+{"module_code": "BGU38016", "found": true, "title": "Siedlungswasserwirtschaft Grundmodul", "title_en": "Sanitary Engineering and Water Quality Basic Module", "credits": "5"}
+{"module_code": "BGU40027", "found": false}
+{"module_code": "BGU40032", "found": false}
+{"module_code": "BGU40037", "found": false}
+{"module_code": "BGU41016", "found": false}
+{"module_code": "BGU41020", "found": false}
+{"module_code": "BGU41021", "found": false}
+{"module_code": "BGU41023", "found": false}
+{"module_code": "BGU44017", "found": false}
+{"module_code": "BGU51011", "found": false}
+{"module_code": "BGU54006", "found": false}
+{"module_code": "BGU56052", "found": false}
+{"module_code": "BV000029", "found": false}
+{"module_code": "BV000030", "found": true, "title": "Wasserbau und Wasserwirtschaft Grundmodul", "title_en": "Hydraulic and Water Resources Engineering Basic Module", "credits": "5"}
+{"module_code": "BV010016", "found": false}
+{"module_code": "BV010023", "found": false}
+{"module_code": "BV030004", "found": false}
+{"module_code": "BV320009", "found": false}
+{"module_code": "BV320010", "found": false}
+{"module_code": "BV320016", "found": false}
+{"module_code": "BV320017", "found": false}
+{"module_code": "BV330001", "found": false}
+{"module_code": "BV330002", "found": false}
+{"module_code": "BV330009", "found": false}
+{"module_code": "BV410013", "found": false}
+{"module_code": "BV420004", "found": false}
+{"module_code": "BV480003", "found": false}
+{"module_code": "CH0106", "found": true, "title": "Biologie für Chemiker", "title_en": "Biology for Chemists", "credits": "4"}
+{"module_code": "CH0142", "found": true, "title": "Allgemeine und Anorganische Chemie mit Praktikum", "title_en": "General and Inorganic Chemistry with Laboratory Course", "credits": "10"}
+{"module_code": "CH0144", "found": true, "title": "Organische Chemie und Physikalische Chemie mit Praktikum", "title_en": "Organic and Physical Chemistry with Practical Course", "credits": "10"}
+{"module_code": "CH0221", "found": true, "title": "Praktikum Biologische Chemie", "title_en": "Internship Biological Chemistry", "credits": "8"}
+{"module_code": "CH0263", "found": true, "title": "Biophysikalische Chemie", "title_en": "Biophysical Chemistry", "credits": "5"}
+{"module_code": "CH0383", "found": true, "title": "Chemisches Grundpraktikum mit Seminar", "title_en": "Basic Laboratory Course in Analytical Chemistry with Seminar", "credits": "4"}
+{"module_code": "CH0575", "found": true, "title": "Allgemeine und Anorganische Chemie", "title_en": "General and Inorganic Chemistry", "credits": "6"}
+{"module_code": "CH0603", "found": true, "title": "Praktikum Technische Chemie", "title_en": "Laboratory Course in Chemical Engineering", "credits": "6"}
+{"module_code": "CH0632", "found": true, "title": "Allgemeine und Anorganische Experimentalchemie", "title_en": "General and Inorganic Experimental Chemistry", "credits": "6"}
+{"module_code": "CH0679", "found": true, "title": "Allgemeine und Anorganische Chemie", "title_en": "General and Inorganic Chemistry", "credits": "5"}
+{"module_code": "CH0930", "found": true, "title": "Anorganische Chemie", "title_en": "Inorganic Chemistry", "credits": "9"}
+{"module_code": "CH0944", "found": true, "title": "Biophysik", "title_en": "Biophysics", "credits": "9"}
+{"module_code": "CH0948", "found": true, "title": "Anorganische Chemie", "title_en": "Inorganic Chemistry", "credits": "10"}
+{"module_code": "CH1001", "found": true, "title": "Immunologie", "title_en": "Immunology", "credits": "6"}
+{"module_code": "CH1091", "found": true, "title": "Grundlagen der Physikalischen Chemie 1", "title_en": "Basic Principles of Physical Chemistry 1", "credits": "6"}
+{"module_code": "CH1204", "found": true, "title": "Chemie", "title_en": "Chemistry", "credits": "7"}
+{"module_code": "CH1205", "found": true, "title": "Material Science I", "title_en": "Material Science I", "credits": "6"}
+{"module_code": "CH3333", "found": true, "title": "Fortgeschrittene elektronische Struktur", "title_en": "Advanced Electronic Structure", "credits": "5"}
+{"module_code": "CH4090", "found": true, "title": "Allgemeine und Anorganische Chemie", "title_en": "General and Inorganic Chemistry", "credits": "6"}
+{"module_code": "CH4101", "found": true, "title": "Allgemeine und Anorganische Chemie", "title_en": "General and Inorganic Chemistry", "credits": "5"}
+{"module_code": "CH4107", "found": true, "title": "Anorganische Festkörperchemie und Organometallchemie", "title_en": "Inorganic Solid State and Organometallic Chemistry", "credits": "5"}
+{"module_code": "CH4108", "found": true, "title": "Quantenmechanik", "title_en": "Quantum Mechanics", "credits": "5"}
+{"module_code": "CH6000", "found": true, "title": "Physikalische Chemie", "title_en": "Physical Chemistry", "credits": "5"}
+{"module_code": "CH7201", "found": true, "title": "Physikalische Chemie 0/1", "title_en": "Physical Chemistry 0/1", "credits": "10"}
+{"module_code": "CIT123000", "found": true, "title": "Einführung in die Informatik für Studierende der Mathematik", "title_en": "Introduction to Informatics for Students of Mathematics", "credits": "9"}
+{"module_code": "CIT123001", "found": true, "title": "Einführung in die Informatik und das Programmieren", "title_en": "Introduction to Informatics and Programming", "credits": "12"}
+{"module_code": "CIT1330000", "found": true, "title": "Computational Intelligence", "title_en": "Computational Intelligence", "credits": "5"}
+{"module_code": "CIT223000", "found": false}
+{"module_code": "CIT3230000", "found": true, "title": "Advanced Concepts of Programming Languages", "title_en": "Advanced Concepts of Programming Languages", "credits": "6"}
+{"module_code": "CIT3230002", "found": true, "title": "Cloud Information Systems", "title_en": "Cloud Information Systems", "credits": "5"}
+{"module_code": "CIT323001", "found": true, "title": "High Performance Query Processing", "title_en": "High Performance Query Processing", "credits": "5"}
+{"module_code": "CIT323003", "found": true, "title": "KI in Games – Technologien, Methoden, Trends", "title_en": "AI in Games – Technology, Methods, Trends", "credits": "5"}
+{"module_code": "CIT323004", "found": true, "title": "Höhere Algorithmik", "title_en": "Advanced Algorithms", "credits": "8"}
+{"module_code": "CIT323007", "found": true, "title": "A Practical Introduction to Data Science", "title_en": "A Practical Introduction to Data Science", "credits": "6"}
+{"module_code": "CIT343002", "found": true, "title": "Mikroelektronik", "title_en": "Microelectronics", "credits": "5"}
+{"module_code": "CIT3640001", "found": true, "title": "Sanitätsausbildung", "title_en": "Paramedic Training", "credits": "3"}
+{"module_code": "CIT413041", "found": true, "title": "Discrete Optimization", "title_en": "Discrete Optimization", "credits": "9"}
+{"module_code": "CIT413067", "found": true, "title": "Project Week: TUM Data Innovation Lab", "title_en": "Project Week: TUM Data Innovation Lab", "credits": "6"}
+{"module_code": "CIT4210000", "found": true, "title": "Advanced Games-Specific Practical Course (Games Lab)", "title_en": "Advanced Games-Specific Practical Course (Games Lab)", "credits": "10"}
+{"module_code": "CIT4230000", "found": true, "title": "Strategic IT Management", "title_en": "Strategic IT Management", "credits": "4"}
+{"module_code": "CIT4230004", "found": true, "title": "Statistical Foundations of Learning", "title_en": "Statistical Foundations of Learning", "credits": "8"}
+{"module_code": "CIT423002", "found": true, "title": "AI Testing", "title_en": "AI Testing", "credits": "5"}
+{"module_code": "CIT423007", "found": true, "title": "Trustworthy AI for Medicine", "title_en": "Trustworthy AI for Medicine", "credits": "5"}
+{"module_code": "CIT423008", "found": true, "title": "Computer-Assisted Interventions & Therapy", "title_en": "Computer-Assisted Interventions & Therapy", "credits": "5"}
+{"module_code": "CIT423009", "found": true, "title": "Multi-modal AI in Medicine", "title_en": "Multi-modal AI in Medicine", "credits": "5"}
+{"module_code": "CIT423014", "found": true, "title": "CAMP 1 – AI in Computational Medicine and Surgery", "title_en": "CAMP 1 – AI in Computational Medicine and Surgery", "credits": "6"}
+{"module_code": "CIT423016", "found": true, "title": "Scientific Computing and Machine Learning 1", "title_en": "Scientific Computing and Machine Learning 1", "credits": "5"}
+{"module_code": "CIT423018", "found": true, "title": "AI-Driven Extended Reality in Medicine", "title_en": "AI-Driven Extended Reality in Medicine", "credits": "6"}
+{"module_code": "CIT423019", "found": true, "title": "Machine Learning for Human Genetics", "title_en": "Machine Learning for Human Genetics", "credits": "6"}
+{"module_code": "CIT423021", "found": true, "title": "Machine Learning and Structure: Geometry, Discrete Structure and Algorithms", "title_en": "Machine Learning and Structure: Geometry, Discrete Structure and Algorithms", "credits": "6"}
+{"module_code": "CIT431011", "found": true, "title": "Practical Course Atomistic Simulation of Nanomaterials and Electronic Devices", "title_en": "Practical Course Atomistic Simulation of Nanomaterials and Electronic Devices", "credits": "5"}
+{"module_code": "CIT4320003", "found": true, "title": "Seminar Quantum Networks", "title_en": "Seminar Quantum Networks", "credits": "5"}
+{"module_code": "CIT432005", "found": true, "title": "Seminar Quantum Information Processing Devices", "title_en": "Seminar Quantum Information Processing Devices", "credits": "5"}
+{"module_code": "CIT4330000", "found": true, "title": "Introduction to Soft Robotics", "title_en": "Introduction to Soft Robotics", "credits": "6"}
+{"module_code": "CIT4330012", "found": true, "title": "Software for Quantum Computing", "title_en": "Software for Quantum Computing", "credits": "5"}
+{"module_code": "CIT4330017", "found": true, "title": "Trustworthy Machine Learning Systems", "title_en": "Trustworthy Machine Learning Systems", "credits": "3"}
+{"module_code": "CIT433027", "found": true, "title": "Advanced Deep Learning for Robotics", "title_en": "Advanced Deep Learning for Robotics", "credits": "8"}
+{"module_code": "CIT433031", "found": true, "title": "Machine Learning for Electronic Design Automation and Manufacturing", "title_en": "Machine Learning for Electronic Design Automation and Manufacturing", "credits": "5"}
+{"module_code": "CIT433037", "found": true, "title": "Advanced Robot Learning and Decision-Making", "title_en": "Advanced Robot Learning and Decision-Making", "credits": "5"}
+{"module_code": "CIT433039", "found": true, "title": "Intelligent Robots with a Sense of Smell", "title_en": "Intelligent Robots with a Sense of Smell", "credits": "7"}
+{"module_code": "CIT433040", "found": true, "title": "Embedded Systems and Security", "title_en": "Embedded Systems and Security", "credits": "6"}
+{"module_code": "CIT433044", "found": true, "title": "Trustworthy Distributed Learning", "title_en": "Trustworthy Distributed Learning", "credits": "6"}
+{"module_code": "CIT433046", "found": true, "title": "Secure Autonomous Systems", "title_en": "Secure Autonomous Systems", "credits": "5"}
+{"module_code": "CIT433050", "found": true, "title": "Nichtlineare Regelungssysteme", "title_en": "Nonlinear Control Systems", "credits": "5"}
+{"module_code": "CIT433051", "found": true, "title": "Design Space Exploration using Software Simulators", "title_en": "Design Space Exploration using Software Simulators", "credits": "5"}
+{"module_code": "CIT433058", "found": true, "title": "Machine Learning for Multi-Robot Exploration", "title_en": "Machine Learning for Multi-Robot Exploration", "credits": "3"}
+{"module_code": "CIT442001", "found": true, "title": "Seminar Quantum Engineering and Machine Learning", "title_en": "Seminar Quantum Engineering and Machine Learning", "credits": "5"}
+{"module_code": "CIT443038", "found": true, "title": "Healthcare Entrepreneurship Expert Sessions", "title_en": "Healthcare Entrepreneurship Expert Sessions", "credits": "3"}
+{"module_code": "CIT5130001", "found": true, "title": "Applied Statistics and Data Analysis (TUM School of Computation, Information and Technology [CIT] and TUM School of Life Sciences [SoLS])", "title_en": "Applied Statistics and Data Analysis (TUM School of Computation, Information and Technology [CIT] and TUM School of Life Sciences [SoLS])", "credits": "5"}
+{"module_code": "CIT622000", "found": true, "title": "Trendseminar CDTM", "title_en": "Trendseminar CDTM", "credits": "9"}
+{"module_code": "CIT623000", "found": true, "title": "Projektwoche: Responsible, Sustainable and Inclusive Digital Product Creation", "title_en": "Projektwoche: Responsible, Sustainable and Inclusive Digital Product Creation", "credits": "6"}
+{"module_code": "CIT6230000", "found": true, "title": "Lernen durch Lehren: Programmierkurse an Schulen", "title_en": "Learning through Teaching: Programming Courses at Schools", "credits": "3"}
+{"module_code": "CIT623001", "found": true, "title": "Play2Thrive: Designing Games for Resilience & Survival in Times of Polycrisis", "title_en": "Play2Thrive: Designing Games for Resilience & Survival in Times of Polycrisis", "credits": "6"}
+{"module_code": "CIT6320000", "found": true, "title": "Advisor Advanced Training", "title_en": "Advisor Advanced Training", "credits": "6"}
+{"module_code": "CIT633000", "found": true, "title": "KI-Agenten in der Betriebswirtschaftslehre", "title_en": "Agentic AI in Business Administration", "credits": "3"}
+{"module_code": "CIT6330001", "found": true, "title": "Advisor Tutorium", "title_en": "Advisor Tutorium", "credits": "5"}
+{"module_code": "CIT6330002", "found": true, "title": "Advisor Training", "title_en": "Advisor Training", "credits": "6"}
+{"module_code": "CIT643002", "found": true, "title": "1.000+ Projektwoche", "title_en": "1.000+ Project week", "credits": "3"}
+{"module_code": "CLA10231", "found": false}
+{"module_code": "CLA10234", "found": true, "title": "Menschenrechte in der Gegenwart", "title_en": "Human Rights Today", "credits": "1"}
+{"module_code": "CLA10269", "found": true, "title": "Kommunikation und Persönlichkeit", "title_en": "Communication and Personality", "credits": "1"}
+{"module_code": "CLA10348", "found": true, "title": "Schreiben Sie sich erfolgreich", "title_en": "Become Successful Through Writing", "credits": "1"}
+{"module_code": "CLA10412", "found": true, "title": "Technical Writing (Engineer Your Text!) ", "title_en": "Technical Writing (Engineer Your Text!) ", "credits": "1"}
+{"module_code": "CLA10445", "found": true, "title": "Verhandlungsführung", "title_en": "Approaches to Negotiation", "credits": "1"}
+{"module_code": "CLA10450", "found": true, "title": "Wenn aus Ingenieuren Manager werden", "title_en": "When Engineers Become Managers", "credits": "1"}
+{"module_code": "CLA10524", "found": true, "title": "Herausforderung Asien", "title_en": "The Asian Challenge", "credits": "1"}
+{"module_code": "CLA10626", "found": true, "title": "Wissenschaft in der Öffentlichkeit", "title_en": "Communicating Science", "credits": "1"}
+{"module_code": "CLA10714", "found": true, "title": "Personalentwicklung", "title_en": "Human Resources Development", "credits": "1"}
+{"module_code": "CLA10716", "found": false}
+{"module_code": "CLA10718", "found": true, "title": "Sprecherziehung für den Uni-Alltag", "title_en": "Speech Training for University Life", "credits": "1"}
+{"module_code": "CLA11123", "found": true, "title": "Videos selber machen", "title_en": "How to Produce Your Own Videos", "credits": "1"}
+{"module_code": "CLA11207", "found": true, "title": "Kunst verstehen 1: Kunstrezeption vor Originalen in Münchner Museen", "title_en": "Understanding Art 1: Art Reception infront of Originals in Museums in Munich", "credits": "1"}
+{"module_code": "CLA11313", "found": true, "title": "Konfliktmanagement und Gesprächsführung", "title_en": "Conflict Management and Conducting Discussions", "credits": "1"}
+{"module_code": "CLA11317", "found": true, "title": "Ringvorlesung Umwelt: Politik und Gesellschaft", "title_en": "Interdisciplinary Lecture Series Environment: Politics and Society", "credits": "1"}
+{"module_code": "CLA20210", "found": true, "title": "Technikphilosophie", "title_en": "Philosophy of Technology", "credits": "2"}
+{"module_code": "CLA20221", "found": true, "title": "Handeln trotz Nichtwissen", "title_en": "Acting under Ignorance", "credits": "2"}
+{"module_code": "CLA20231", "found": true, "title": "Mensch und Menschenbilder", "title_en": "Concepts of Human Being", "credits": "2"}
+{"module_code": "CLA20234", "found": true, "title": "Menschenrechte in der Gegenwart", "title_en": "Human Rights Today", "credits": "2"}
+{"module_code": "CLA20267", "found": true, "title": "Kommunikation und Präsentation", "title_en": "Communication and Presentation", "credits": "2"}
+{"module_code": "CLA20420", "found": true, "title": "Integration of Technology into Society", "title_en": "Integration of Technology into Society", "credits": "2"}
+{"module_code": "CLA20424", "found": true, "title": "Interkulturelle Begegnungen", "title_en": "Intercultural Encounters", "credits": "2"}
+{"module_code": "CLA20552", "found": true, "title": "Selbst geschrieben, neu gelesen - Eine literarische Schreibwerkstatt", "title_en": "Self-Written, Newly Read - A Literary Writers' Lab", "credits": "2"}
+{"module_code": "CLA20705", "found": true, "title": "Diversität und Konfliktmanagement", "title_en": "Diversity and Conflict Management", "credits": "2"}
+{"module_code": "CLA20710", "found": true, "title": "Global Diversity Training", "title_en": "Global Diversity Training", "credits": "2"}
+{"module_code": "CLA20720", "found": true, "title": "Technik im Alltag", "title_en": "Technology in everyday life", "credits": "2"}
+{"module_code": "CLA20803", "found": true, "title": "Cognitive Science: Denken, Erkennen und Wissen", "title_en": "Cognitive Science: Thinking, Perceiving, and Knowing", "credits": "2"}
+{"module_code": "CLA20817", "found": true, "title": "Psychometrische Diagnostik: Der Mensch in Zahlen", "title_en": "Psychometric Diagnostics: The Human in Numbers", "credits": "2"}
+{"module_code": "CLA20910", "found": true, "title": "Genderkompetenz als Schlüsselqualifikation", "title_en": "Gender Competence as Core Qualification", "credits": "2"}
+{"module_code": "CLA21005", "found": true, "title": "Einführung in Diversity Management", "title_en": "Introduction to Diversity Management", "credits": "2"}
+{"module_code": "CLA21008", "found": true, "title": "Grundlagen der Globalisierungsforschung", "title_en": "Fundamental Principles of Globalisation", "credits": "2"}
+{"module_code": "CLA21010", "found": true, "title": "Kollektives Handeln in soziotechnischen Systemen", "title_en": "Collective Agency in Sociotechnical Systems", "credits": "2"}
+{"module_code": "CLA21109", "found": true, "title": "Was kann ich wissen? - Klassiker der Erkenntnistheorie", "title_en": "What Can I Know? - Classics of Epistemology", "credits": "2"}
+{"module_code": "CLA21114", "found": true, "title": "Perspektiven der Technikfolgenabschätzung", "title_en": "Perspectives of Technology Assessment", "credits": "2"}
+{"module_code": "CLA21115", "found": true, "title": "Philosophie der Mensch-Maschine-Beziehung", "title_en": "Philosophy of Human-Machine Interaction", "credits": "2"}
+{"module_code": "CLA21209", "found": true, "title": "Einführung in das wissenschaftliche Arbeiten", "title_en": "Introduction to Scientific Working", "credits": "2"}
+{"module_code": "CLA21212", "found": true, "title": "Visuelle Gestaltung für die Wissensgesellschaft", "title_en": "Visual Design for a Knowledge Society", "credits": "2"}
+{"module_code": "CLA21213", "found": true, "title": "Individual Change Management", "title_en": "Individual Change Management", "credits": "2"}
+{"module_code": "CLA21314", "found": true, "title": "Einführung ins philosophische Denken", "title_en": "Introduction to Philosophical Thinking", "credits": "2"}
+{"module_code": "CLA21411", "found": true, "title": "Stresskompetenz ", "title_en": "Stress Competence", "credits": "2"}
+{"module_code": "CLA21901", "found": true, "title": "Rollen. Klischees. Visionen. Wissenschaft und Technik im Blick von Literatur und Theater", "title_en": "Roles. Clichés. Visions. Science and Technology in the View of Literature and Theater", "credits": "2"}
+{"module_code": "CLA30210", "found": true, "title": "Technikphilosophie", "title_en": "Philosophy of Technology", "credits": "3"}
+{"module_code": "CLA30221", "found": true, "title": "Handeln trotz Nichtwissen", "title_en": "Acting under Ignorance", "credits": "3"}
+{"module_code": "CLA30230", "found": true, "title": "Ethik und Verantwortung", "title_en": "Ethics and Responsibility", "credits": "3"}
+{"module_code": "CLA30257", "found": true, "title": "Big Band", "title_en": "Big Band", "credits": "3"}
+{"module_code": "CLA30258", "found": true, "title": "Jazzprojekt", "title_en": "Jazz Project", "credits": "3"}
+{"module_code": "CLA30267", "found": false}
+{"module_code": "CLA30622", "found": true, "title": "Von der Erfindung zum Patent", "title_en": "From Invention to Patent", "credits": "3"}
+{"module_code": "CLA30720", "found": true, "title": "Technik im Alltag", "title_en": "Technology in everyday life", "credits": "3"}
+{"module_code": "CLA30803", "found": true, "title": "Cognitive Science: Denken, Erkennen und Wissen", "title_en": "Cognitive Science: Thinking, Perceiving, and Knowing", "credits": "3"}
+{"module_code": "CLA31010", "found": true, "title": "Kollektives Handeln in soziotechnischen Systemen", "title_en": "Collective Agency in Sociotechnical Systems", "credits": "3"}
+{"module_code": "CLA31109", "found": true, "title": "Was kann ich wissen? - Klassiker der Erkenntnistheorie", "title_en": "What Can I Know? - Classics of Epistemology", "credits": "3"}
+{"module_code": "CLA31205", "found": false}
+{"module_code": "CLA31212", "found": true, "title": "Visuelle Gestaltung für die Wissensgesellschaft", "title_en": "Visual Design for a Knowledge Society", "credits": "3"}
+{"module_code": "CLA31307", "found": true, "title": "Philosophische Grundlagen der Mathematik und Informatik", "title_en": "Philosophical Foundations of Mathematics and Computer Science", "credits": "3"}
+{"module_code": "CLA31601", "found": true, "title": "Ethik und Verantwortung II", "title_en": "Ethics and Responsibility II", "credits": "3"}
+{"module_code": "CLA31900", "found": true, "title": "Vortragsreihe Umwelt - TUM", "title_en": "Lecture Series Environment - TUM", "credits": "3"}
+{"module_code": "CLA40606", "found": false}
+{"module_code": "CLA80001", "found": false}
+{"module_code": "CLA90142", "found": true, "title": "Selbstkompetenz - intensiv", "title_en": "Self-Competence - Intensive Course", "credits": "1"}
+{"module_code": "CLA90211", "found": true, "title": "Kunst und Politik", "title_en": "Art and Politics", "credits": "2"}
+{"module_code": "CLA90331", "found": true, "title": "TUMInspiriert - Studentische Projekte", "title_en": "TUMInspiration - Student Projects", "credits": "3"}
+{"module_code": "CMPR20211", "found": false}
+{"module_code": "CS0063", "found": false}
+{"module_code": "ED0140", "found": true, "title": "Technikphilosophie", "title_en": "Philosophy of Technology", "credits": "5"}
+{"module_code": "ED0145", "found": true, "title": "Erkenntnis und Kognition", "title_en": "Knowledge and Cognition", "credits": "5"}
+{"module_code": "ED0151", "found": true, "title": "Technikphilosophie (vertieft)", "title_en": "Philosophy of Technology (Advanced Topics)", "credits": "5"}
+{"module_code": "ED0154", "found": false}
+{"module_code": "ED0179", "found": true, "title": "Technik, Natur und Gesellschaft", "title_en": "Technology, Nature and Society", "credits": "3"}
+{"module_code": "ED0218", "found": true, "title": "Wissenschafts- und Technikkommunikation", "title_en": "Science and Technology Communication ", "credits": "5"}
+{"module_code": "ED0341", "found": true, "title": "STS 2: Philosophy of Science and Technology", "title_en": "STS 2: Philosophy of Science and Technology", "credits": "5"}
+{"module_code": "ED0378", "found": false}
+{"module_code": "ED0383", "found": false}
+{"module_code": "ED110065", "found": true, "title": "Maschinelles Lernen in der Erdsystemmodellierung", "title_en": "Machine Learning in Earth System Modelling", "credits": "3"}
+{"module_code": "ED110088", "found": true, "title": "Mathematik der Klima- und Erdsystemwissenschaften", "title_en": "Mathematics of Climate and Earth System Science", "credits": "9"}
+{"module_code": "ED120004", "found": false}
+{"module_code": "ED120005", "found": false}
+{"module_code": "ED120006", "found": false}
+{"module_code": "ED120010", "found": false}
+{"module_code": "ED120013", "found": false}
+{"module_code": "ED120014", "found": false}
+{"module_code": "ED120024", "found": false}
+{"module_code": "ED120028", "found": false}
+{"module_code": "ED120053", "found": false}
+{"module_code": "ED120096", "found": true, "title": "Integrated Design Projectweek ", "title_en": "Integrated Design Projectweek ", "credits": "3"}
+{"module_code": "ED120098", "found": false}
+{"module_code": "ED120103", "found": false}
+{"module_code": "ED120118", "found": true, "title": "Projektwoche: New Technologies for Design Research", "title_en": "Project Week: New Technologies for Design Research", "credits": "6"}
+{"module_code": "ED120119", "found": true, "title": "Urban Transitions Lab. Co-Designing Sustainable Change", "title_en": "Urban Transitions Lab. Co-Designing Sustainable Change", "credits": "3"}
+{"module_code": "ED120120", "found": false}
+{"module_code": "ED120152", "found": false}
+{"module_code": "ED120154", "found": false}
+{"module_code": "ED120182", "found": true, "title": "Architektur im interdisziplinären Dialog: Zukunft Gesundheitsbau", "title_en": "Architecture in Interdisciplinary Dialogue: The Future of Healthcare Buildings", "credits": "3"}
+{"module_code": "ED120184", "found": true, "title": "Experimental Data Visualization", "title_en": "Experimental Data Visualization", "credits": "3"}
+{"module_code": "ED130045", "found": true, "title": "Projektwochen: Holzbau und Baukonstruktion", "title_en": "Project Weeks: Timber Structures and Building Construction", "credits": "3"}
+{"module_code": "ED130100", "found": true, "title": "Critical Making: Uncovering Biases, Rapid Prototyping, and Designing for Engagement", "title_en": "Critical Making: Uncovering Biases, Rapid Prototyping, and Designing for Engagement", "credits": "6"}
+{"module_code": "ED130115", "found": true, "title": "Partikelmethoden im Ingenieurwesen", "title_en": "Particle Based Methods in Engineering", "credits": "3"}
+{"module_code": "ED140014", "found": false}
+{"module_code": "ED140016", "found": false}
+{"module_code": "ED150038", "found": true, "title": "Projektwochen: Angewandte Öffentlichkeitsbeteiligung", "title_en": "Project Weeks: Applied Citizen Participation", "credits": "3"}
+{"module_code": "ED150039", "found": true, "title": "Autonomous Vehicles: Motion Planning & Decision Making", "title_en": "Autonomous Vehicles: Motion Planning & Decision Making", "credits": "5"}
+{"module_code": "ED150047", "found": false}
+{"module_code": "ED150048", "found": false}
+{"module_code": "ED150053", "found": true, "title": "Planung für Mobilitätsgerechtigkeit", "title_en": "Planning for Mobility Justice", "credits": "6"}
+{"module_code": "ED160030", "found": true, "title": "CAx", "title_en": "CAx", "credits": "5"}
+{"module_code": "ED160044", "found": true, "title": "Projektwochen: Applied Surgineering", "title_en": "Project Weeks: Applied Surgineering", "credits": "4"}
+{"module_code": "ED160065", "found": true, "title": "Von der Theorie in die Fabrik - Projektbasierte Problemlösung in der Produktion", "title_en": "Theory to Factory - Project-based Problem Solving in Production", "credits": "4"}
+{"module_code": "ED160066", "found": false}
+{"module_code": "ED170020", "found": true, "title": "Additive Fertigung für Nachhaltigkeit", "title_en": "Additive Manufacturing for Sustainability", "credits": "5"}
+{"module_code": "ED170021", "found": true, "title": "Hochschulpraktikum: Grundlagen Innovativer Konstruktionsmethoden für die Additive Fertigung", "title_en": "Practical Course: Fundamentals of Advanced Design Methods for Additive Manufacturing", "credits": "4"}
+{"module_code": "ED180044", "found": true, "title": "Biomasse - Der Joker für die Energiewende?", "title_en": "Biomass - The Wild Card in the Energy Transition?", "credits": "6"}
+{"module_code": "EI00120", "found": true, "title": "Digitaltechnik", "title_en": "Digital Design", "credits": "5"}
+{"module_code": "EI00130", "found": true, "title": "Schaltungstheorie", "title_en": "Circuit Theory", "credits": "6"}
+{"module_code": "EI00330", "found": true, "title": "Signaltheorie", "title_en": "Signal Theory", "credits": "5"}
+{"module_code": "EI04001", "found": true, "title": "Komputer & Creativität", "title_en": "Computational Creativity", "credits": "6"}
+{"module_code": "EI04015", "found": true, "title": "Stage Coaching for Engineers and Scientists", "title_en": "Stage Coaching for Engineers and Scientists", "credits": "3"}
+{"module_code": "EI04021", "found": false}
+{"module_code": "EI04022", "found": true, "title": "Biomedical Engineering - Einführung zur Zellbiologie", "title_en": "Biomedical Engineering - Introduction to Cell Biology", "credits": "5"}
+{"module_code": "EI04023", "found": false}
+{"module_code": "EI04030", "found": true, "title": "Fundamentals of Optoelectronics", "title_en": "Fundamentals of Optoelectronics ", "credits": "5"}
+{"module_code": "EI0472", "found": true, "title": "Optomechatronische Messsysteme", "title_en": "Optomechatronical Measurement Systems", "credits": "6"}
+{"module_code": "EI0481", "found": true, "title": "Methoden der Unternehmensführung", "title_en": "Methods for Business Management", "credits": "3"}
+{"module_code": "EI0519", "found": true, "title": "Adveisor Training", "title_en": "Adveisor Training", "credits": "6"}
+{"module_code": "EI0601", "found": true, "title": "Adveisor Tutorium", "title_en": "Adveisor Tutorial", "credits": "5"}
+{"module_code": "EI0611", "found": true, "title": "Grundlagen Elektrischer Energiespeicher", "title_en": "Basics of Electrical Energy Storage", "credits": "5"}
+{"module_code": "EI0617", "found": false}
+{"module_code": "EI0620", "found": false}
+{"module_code": "EI0622", "found": true, "title": "Halbleitersensoren", "title_en": "Semiconductor Sensors", "credits": "5"}
+{"module_code": "EI0685", "found": true, "title": "Einführung in die Roboterregelung", "title_en": "Introduction to Robot Control", "credits": "5"}
+{"module_code": "EI0690", "found": true, "title": "Entwurf digitaler Systeme mit VHDL und System C", "title_en": "Digital System Design with VHDL and System C", "credits": "5"}
+{"module_code": "EI0701", "found": true, "title": "Computational Intelligence", "title_en": "Computational Intelligence", "credits": "7"}
+{"module_code": "EI1116", "found": false}
+{"module_code": "EI5052", "found": true, "title": "Time-Varying Systems and Computations", "title_en": "Time-Varying Systems and Computations", "credits": "6"}
+{"module_code": "EI60021", "found": true, "title": "Neuroprosthetics", "title_en": "Neuroprosthetics", "credits": "6"}
+{"module_code": "EI7007", "found": false}
+{"module_code": "EI70140", "found": true, "title": "Optimal Control and Decision Making", "title_en": "Optimal Control and Decision Making", "credits": "5"}
+{"module_code": "EI70270", "found": true, "title": "Neuroprosthetics", "title_en": "Neuroprosthetics", "credits": "5"}
+{"module_code": "EI70320", "found": true, "title": "Channel Coding", "title_en": "Channel Coding", "credits": "5"}
+{"module_code": "EI70360", "found": true, "title": "Machine Learning and Optimization", "title_en": "Machine Learning and Optimization", "credits": "5"}
+{"module_code": "EI70630", "found": true, "title": "HW/SW Codesign", "title_en": "HW/SW Codesign", "credits": "5"}
+{"module_code": "EI70760", "found": true, "title": "Simulation of Quantum Devices", "title_en": "Simulation of Quantum Devices", "credits": "5"}
+{"module_code": "EI71029", "found": true, "title": "Physical Unclonable Functions", "title_en": "Physical Unclonable Functions", "credits": "5"}
+{"module_code": "EI71055", "found": true, "title": "Computational Materials Design", "title_en": "Computational Materials Design", "credits": "5"}
+{"module_code": "EI71060", "found": true, "title": "Security in Communications and Storage", "title_en": "Security in Communications and Storage", "credits": "5"}
+{"module_code": "EI71094", "found": true, "title": "Computational Methods for Nanoelectronics: Semiclassical Models", "title_en": "Computational Methods for Nanoelectronics: Semiclassical Models", "credits": "5"}
+{"module_code": "EI7210", "found": true, "title": "Humanoid Robotic Systems", "title_en": "Humanoid Robotic Systems", "credits": "6"}
+{"module_code": "EI7243", "found": true, "title": "Sichere Implementierung kryptographischer Verfahren", "title_en": "Secure Implementation of Cryptographic Algorithms", "credits": "6"}
+{"module_code": "EI7324", "found": false}
+{"module_code": "EI7345", "found": true, "title": "Informationstheoretische Sicherheit ", "title_en": "Information Theoretic Security", "credits": "5"}
+{"module_code": "EI73451", "found": true, "title": "Informationstheoretische Sicherheit", "title_en": "Information Theoretic Security", "credits": "5"}
+{"module_code": "EI7356", "found": true, "title": "Network Planning", "title_en": "Network Planning", "credits": "5"}
+{"module_code": "EI7368", "found": false}
+{"module_code": "EI7408", "found": true, "title": "Multi-Sensory Based Robot Dynamic Manipulation", "title_en": "Multi-Sensory Based Robot Dynamic Manipulation", "credits": "6"}
+{"module_code": "EI74351", "found": true, "title": "Convex Optimization", "title_en": "Convex Optimization", "credits": "6"}
+{"module_code": "EI74371", "found": true, "title": "Technik autonomer Systeme", "title_en": "Introduction to Autonomous Systems", "credits": "6"}
+{"module_code": "EI7469", "found": true, "title": "Computational Photonics Laboratory", "title_en": "Computational Photonics Laboratory", "credits": "5"}
+{"module_code": "EI75671", "found": true, "title": "Ringvorlesung Systemsicherheit", "title_en": "Lecture Series System Security", "credits": "3"}
+{"module_code": "EI7619", "found": true, "title": "Simulation of Quantum Devices", "title_en": "Simulation of Quantum Devices", "credits": "5"}
+{"module_code": "EI7623", "found": true, "title": "Fortgeschrittene Konzepte der Wahrnehmung für Robotersysteme", "title_en": "Advanced Robotic Perception", "credits": "3"}
+{"module_code": "EI7646", "found": true, "title": "Computational Neuroscience: Eine Ringvorlesung von Modellen bis zu Anwendungen", "title_en": "Computational Neuroscience: A Lecture Series from Models to Applications", "credits": "3"}
+{"module_code": "EI7649", "found": true, "title": "Approximate Dynamic Programming and Reinforcement Learning", "title_en": "Approximate Dynamic Programming and Reinforcement Learning", "credits": "6"}
+{"module_code": "EI77007", "found": true, "title": "Seminar on Robotics Science and Systems Intelligence", "title_en": "Seminar on Robotics Science and Systems Intelligence", "credits": "5"}
+{"module_code": "EI78077", "found": true, "title": "Dodo Alive! - Resurrecting the Dodo with Robotics and AI: Simulation & Control", "title_en": "Dodo Alive! - Resurrecting the Dodo with Robotics and AI: Simulation & Control", "credits": "6"}
+{"module_code": "EI8040", "found": false}
+{"module_code": "IN0004", "found": true, "title": "Einführung in die Rechnerarchitektur", "title_en": "Introduction to Computer Organization and Technology - Computer Architecture", "credits": "8"}
+{"module_code": "IN0005", "found": true, "title": "Grundlagenpraktikum: Rechnerarchitektur", "title_en": "Basic Practical Course: Computer Architecture", "credits": "5"}
+{"module_code": "IN0008", "found": true, "title": "Grundlagen: Datenbanken", "title_en": "Fundamentals of Databases", "credits": "6"}
+{"module_code": "IN0009", "found": true, "title": "Grundlagen: Betriebssysteme und Systemsoftware", "title_en": "Basic Principles: Operating Systems and System Software", "credits": "5"}
+{"module_code": "IN0012", "found": true, "title": "Bachelor-Praktikum", "title_en": "Bachelor Practical Course", "credits": "10"}
+{"module_code": "IN0014", "found": true, "title": "Seminar", "title_en": "Seminar Course", "credits": "5"}
+{"module_code": "IN0019", "found": true, "title": "Numerisches Programmieren", "title_en": "Numerical Programming", "credits": "6"}
+{"module_code": "IN0021", "found": true, "title": "Einführung in die Wirtschaftsinformatik", "title_en": "Introduction to Information Systems", "credits": "5"}
+{"module_code": "IN0033", "found": true, "title": "Interaktionsmethoden und -geräte", "title_en": "Interaction Methods and Devices", "credits": "6"}
+{"module_code": "IN0037", "found": true, "title": "Game Physics", "title_en": "Game Physics", "credits": "6"}
+{"module_code": "IN0042", "found": true, "title": "IT-Sicherheit", "title_en": "IT Security", "credits": "5"}
+{"module_code": "IN1503", "found": true, "title": "Advanced Programming", "title_en": "Advanced Programming", "credits": "5"}
+{"module_code": "IN2003", "found": true, "title": "Efficient Algorithms and Data Structures", "title_en": "Efficient Algorithms and Data Structures", "credits": "8"}
+{"module_code": "IN2005", "found": true, "title": "Scientific Computing I", "title_en": "Scientific Computing I", "credits": "5"}
+{"module_code": "IN2015", "found": true, "title": "Image Synthesis", "title_en": "Image Synthesis", "credits": "5"}
+{"module_code": "IN2017", "found": true, "title": "Computer Grafik", "title_en": "Computer Graphics", "credits": "6"}
+{"module_code": "IN2026", "found": true, "title": "Visual Data Analytics", "title_en": "Visual Data Analytics", "credits": "5"}
+{"module_code": "IN2028", "found": true, "title": "Business Analytics and Machine Learning", "title_en": "Business Analytics and Machine Learning", "credits": "5"}
+{"module_code": "IN2030", "found": true, "title": "Data Mining und Knowledge Discovery", "title_en": "Data Mining and Knowledge Discovery", "credits": "3"}
+{"module_code": "IN2041", "found": true, "title": "Automata and Formal Languages", "title_en": "Automata and Formal Languages", "credits": "8"}
+{"module_code": "IN2053", "found": true, "title": "Programmoptimierung", "title_en": "Program Optimization", "credits": "8"}
+{"module_code": "IN2060", "found": true, "title": "Echtzeitsysteme ", "title_en": "Real-Time Systems", "credits": "6"}
+{"module_code": "IN2064", "found": true, "title": "Machine Learning", "title_en": "Machine Learning", "credits": "8"}
+{"module_code": "IN2067", "found": true, "title": "Robotics", "title_en": "Robotics", "credits": "6"}
+{"module_code": "IN2076", "found": true, "title": "Advanced Computer Architecture", "title_en": "Advanced Computer Architecture", "credits": "6"}
+{"module_code": "IN2081", "found": true, "title": "Muster in der Softwaretechnik", "title_en": "Patterns in Software Engineering", "credits": "5"}
+{"module_code": "IN2085", "found": true, "title": "Software Engineering für betriebliche Anwendungen - Bachelorkurs", "title_en": "Software Engineering for Business Applications - Bachelor's Course", "credits": "5"}
+{"module_code": "IN2093", "found": true, "title": "eLearning - Techniken und Infrastrukturen", "title_en": "eLearning - Techniques and Infrastructures", "credits": "3"}
+{"module_code": "IN2097", "found": true, "title": "Advanced Computer Networking", "title_en": "Advanced Computer Networking", "credits": "5"}
+{"module_code": "IN2101", "found": true, "title": "Network Security", "title_en": "Network Security", "credits": "5"}
+{"module_code": "IN2106", "found": true, "title": "Master-Praktikum", "title_en": "Advanced Practical Course", "credits": "10"}
+{"module_code": "IN2107", "found": true, "title": "Master-Seminar", "title_en": "Advanced Seminar Course", "credits": "5"}
+{"module_code": "IN2126", "found": true, "title": "Software Engineering I: Softwaretechnik", "title_en": "Software Engineering I: Software Technology", "credits": "6"}
+{"module_code": "IN2128", "found": true, "title": "Entwicklungspraktikum Unternehmenssoftware", "title_en": "Practical Course Enterprise Software", "credits": "10"}
+{"module_code": "IN212801", "found": false}
+{"module_code": "IN212802", "found": false}
+{"module_code": "IN212810", "found": false}
+{"module_code": "IN2129", "found": true, "title": "Entwicklungspraktikum Software Engineering für betriebliche Informationssysteme", "title_en": "Practical Course Software Engineering for Business Information Systems", "credits": "10"}
+{"module_code": "IN2130", "found": true, "title": "Entwicklungspraktikum Realisierung prozessorientierter Anwendungen", "title_en": "Practical Course Realization of Process-oriented Applications", "credits": "10"}
+{"module_code": "IN2133", "found": true, "title": "Grundlagen von Computer Vision", "title_en": "Principles of Computer Vision", "credits": "4"}
+{"module_code": "IN2140", "found": true, "title": "Fortgeschrittene Konzepte verteilter Datenbanken - Programming Database Web Applications", "title_en": "Advanced Concepts of Distributed Databases - Programming Database Web Applications", "credits": "4"}
+{"module_code": "IN2152", "found": false}
+{"module_code": "IN2156", "found": true, "title": "Numerische Programmierung (CSE)", "title_en": "Numerical Programming (CSE)", "credits": "8"}
+{"module_code": "IN2157", "found": true, "title": "Grundlegende Algorithmen (CSE)", "title_en": "Fundamental Algorithms", "credits": "5"}
+{"module_code": "IN2175", "found": true, "title": "Vertiefendes Master-Praktikum ", "title_en": "Continuing Master Practical Course", "credits": "10"}
+{"module_code": "IN2182", "found": true, "title": "Praktikum Scientific Computing (CSE)", "title_en": "Scientific Computing Lab", "credits": "6"}
+{"module_code": "IN2183", "found": true, "title": "CSE Seminar Scientific Computing", "title_en": "CSE Seminar Course Scientific Computing", "credits": "5"}
+{"module_code": "IN218308", "found": false}
+{"module_code": "IN2219", "found": true, "title": "Query Optimization", "title_en": "Query Optimization", "credits": "6"}
+{"module_code": "IN2230", "found": true, "title": "Protein Prediction II for Bioinformaticians", "title_en": "Protein Prediction II for Bioinformaticians", "credits": "8"}
+{"module_code": "IN2235", "found": true, "title": "Software-Engineering in der industriellen Praxis", "title_en": "Software Engineering in an Industrial Setting", "credits": "3"}
+{"module_code": "IN2236", "found": true, "title": "Virtuelle Physik: Moderne Modellierungstechnik und ihr Einsatz in der Computersimulation", "title_en": "Virtual Physics: Using Modern Modeling Methodologies for Computer Simulation", "credits": "4"}
+{"module_code": "IN2257", "found": true, "title": "Zusätzliches Master-Praktikum", "title_en": "Additional Advanced Practical Course", "credits": "10"}
+{"module_code": "IN2290", "found": true, "title": "Geschichtswelten", "title_en": "Story Worlds", "credits": "5"}
+{"module_code": "IN2291", "found": true, "title": "Protein Prediction II for Computer Scientists", "title_en": "Protein Prediction II for Computer Scientists", "credits": "8"}
+{"module_code": "IN2292", "found": true, "title": "Introduction to Surgical Robotics", "title_en": "Introduction to Surgical Robotics", "credits": "6"}
+{"module_code": "IN2294", "found": true, "title": "Praktische Arbeit Bioinformatik", "title_en": "Practical Research Project in Bioinformatics", "credits": "6"}
+{"module_code": "IN2296", "found": true, "title": "Games on Graphs", "title_en": "Games on Graphs", "credits": "5"}
+{"module_code": "IN2300", "found": true, "title": "Business-Simulationen gestalten", "title_en": "Design of Business Simulations", "credits": "5"}
+{"module_code": "IN2308", "found": true, "title": "Programmierung und Regelung für Mensch-Roboterinteraktion", "title_en": "Programming and Control for Human-Robot Interaction", "credits": "5"}
+{"module_code": "IN2309", "found": true, "title": "Advanced Topics of Software Engineering", "title_en": "Advanced Topics of Software Engineering", "credits": "8"}
+{"module_code": "IN2326", "found": true, "title": "Foundations in Data Engineering", "title_en": "Foundations in Data Engineering", "credits": "8"}
+{"module_code": "IN2328", "found": true, "title": "Anwendungsprojekt", "title_en": "Application Project", "credits": "10"}
+{"module_code": "IN2342", "found": true, "title": "Einführung in die Informatik für Bioinformatiker", "title_en": "Introduction into Informatics for Bioinformatics", "credits": "10"}
+{"module_code": "IN2343", "found": true, "title": "Problembasiertes Lernen Bioinformatik", "title_en": "Problem Based Learning Bioinformatics", "credits": "9"}
+{"module_code": "IN2346", "found": true, "title": "Introduction to Deep Learning", "title_en": "Introduction to Deep Learning", "credits": "6"}
+{"module_code": "IN2354", "found": true, "title": "3D Scanning & Motion Capture", "title_en": "3D Scanning & Motion Capture", "credits": "6"}
+{"module_code": "IN2361", "found": true, "title": "Natural Language Processing", "title_en": "Natural Language Processing", "credits": "6"}
+{"module_code": "IN2365", "found": true, "title": "Parallel Programming Systems", "title_en": "Parallel Programming Systems", "credits": "3"}
+{"module_code": "IN2369", "found": true, "title": "Industrielle Bildverarbeitung", "title_en": "Machine Vision", "credits": "6"}
+{"module_code": "IN2373", "found": true, "title": "Regelung moderner Leichtbauroboter", "title_en": "Control of Modern Lightweight Robots", "credits": "3"}
+{"module_code": "IN2375", "found": true, "title": "Computer Vision III: Detection, Segmentation, and Tracking", "title_en": "Computer Vision III: Detection, Segmentation, and Tracking", "credits": "6"}
+{"module_code": "IN2379", "found": true, "title": "Fortgeschrittene Datenverarbeitungs- und Visualisierungstechniken", "title_en": "Advanced Data Handling and Visualization Techniques", "credits": "6"}
+{"module_code": "IN2381", "found": true, "title": "Einführung in Quantum Computing", "title_en": "Introduction to Quantum Computing", "credits": "5"}
+{"module_code": "IN2383", "found": true, "title": "Formale Methoden für Cyber-Physical Systems", "title_en": "Formal Methods for Cyber-Physical Systems", "credits": "5"}
+{"module_code": "IN2390", "found": true, "title": "Advanced Deep Learning for Computer Vision: Visual Computing ", "title_en": "Advanced Deep Learning for Computer Vision: Visual Computing ", "credits": "8"}
+{"module_code": "IN2392", "found": true, "title": "Machine Learning for 3D Geometry", "title_en": "Machine Learning for 3D Geometry", "credits": "6"}
+{"module_code": "IN2396", "found": true, "title": "Master-Seminar Wirtschaftsinformatik", "title_en": "Advanced Seminar Information Systems", "credits": "5"}
+{"module_code": "IN2397", "found": true, "title": "Masterpraktikum Computational Science and Engineering", "title_en": "Advanced Practical Course Computational Science and Engineering", "credits": "10"}
+{"module_code": "IN2398", "found": true, "title": "Numerische Algorithmen im Hochleistungsrechnen", "title_en": "Numerical Algorithms for High Performance Computing", "credits": "8"}
+{"module_code": "IN2401", "found": true, "title": "Concept Art und Game Design", "title_en": "Concept Art and Game Design", "credits": "5"}
+{"module_code": "IN2403", "found": true, "title": "Artificial Intelligence in Medicine", "title_en": "Artificial Intelligence in Medicine", "credits": "5"}
+{"module_code": "IN2405", "found": true, "title": "Neuroprosthetics: Artificial Limbs", "title_en": "Neuroprosthetics: Artificial Limbs", "credits": "5"}
+{"module_code": "IN2406", "found": true, "title": "Fundamentals of Artificial Intelligence", "title_en": "Fundamentals of Artificial Intelligence", "credits": "6"}
+{"module_code": "IN3100", "found": true, "title": "Ausgewählte Themen aus dem Bereich Datenbanken und Informationssysteme", "title_en": "Selected Topics in Databases and Information Systems", "credits": "5"}
+{"module_code": "IN3350", "found": true, "title": "Ausgewählte Themen aus dem Bereich Formale Methoden und ihre Anwendungen", "title_en": "Selected Topics in Formal Methods and their Applications", "credits": "5"}
+{"module_code": "IN40002", "found": false}
+{"module_code": "IN40004", "found": false}
+{"module_code": "IN40008", "found": false}
+{"module_code": "IN40009", "found": false}
+{"module_code": "IN40010", "found": false}
+{"module_code": "IN40017", "found": false}
+{"module_code": "IN40018", "found": false}
+{"module_code": "IN40019", "found": false}
+{"module_code": "IN40020", "found": false}
+{"module_code": "IN40024", "found": false}
+{"module_code": "IN40029", "found": false}
+{"module_code": "IN40030", "found": false}
+{"module_code": "IN40031", "found": false}
+{"module_code": "IN40032", "found": false}
+{"module_code": "IN40036", "found": false}
+{"module_code": "IN40038", "found": false}
+{"module_code": "IN40043", "found": false}
+{"module_code": "IN40045", "found": false}
+{"module_code": "IN40046", "found": false}
+{"module_code": "IN40047", "found": false}
+{"module_code": "IN40048", "found": false}
+{"module_code": "IN40049", "found": false}
+{"module_code": "IN40050", "found": false}
+{"module_code": "IN40051", "found": false}
+{"module_code": "IN40052", "found": false}
+{"module_code": "IN40053", "found": false}
+{"module_code": "IN40054", "found": false}
+{"module_code": "IN40055", "found": false}
+{"module_code": "IN40056", "found": false}
+{"module_code": "IN40057", "found": false}
+{"module_code": "IN40058", "found": false}
+{"module_code": "IN40059", "found": false}
+{"module_code": "IN40060", "found": false}
+{"module_code": "IN40061", "found": false}
+{"module_code": "IN40062", "found": false}
+{"module_code": "IN40063", "found": false}
+{"module_code": "IN4049", "found": false}
+{"module_code": "IN4060", "found": false}
+{"module_code": "IN4073", "found": false}
+{"module_code": "IN4097", "found": false}
+{"module_code": "IN4120", "found": false}
+{"module_code": "IN4124", "found": false}
+{"module_code": "IN4135", "found": false}
+{"module_code": "IN4138", "found": false}
+{"module_code": "IN4142", "found": false}
+{"module_code": "IN4146", "found": false}
+{"module_code": "IN4153", "found": false}
+{"module_code": "IN4161", "found": false}
+{"module_code": "IN4174", "found": false}
+{"module_code": "IN4205", "found": false}
+{"module_code": "IN4206", "found": false}
+{"module_code": "IN4212", "found": false}
+{"module_code": "IN4221", "found": false}
+{"module_code": "IN4224", "found": false}
+{"module_code": "IN4229", "found": false}
+{"module_code": "IN4230", "found": false}
+{"module_code": "IN4234", "found": false}
+{"module_code": "IN4235", "found": false}
+{"module_code": "IN4240", "found": false}
+{"module_code": "IN4249", "found": false}
+{"module_code": "IN4263", "found": false}
+{"module_code": "IN4267", "found": false}
+{"module_code": "IN4282", "found": false}
+{"module_code": "IN4294", "found": false}
+{"module_code": "IN4303", "found": false}
+{"module_code": "IN4308", "found": false}
+{"module_code": "IN4313", "found": false}
+{"module_code": "IN4314", "found": false}
+{"module_code": "IN4316", "found": false}
+{"module_code": "IN4317", "found": false}
+{"module_code": "IN4319", "found": false}
+{"module_code": "IN4324", "found": false}
+{"module_code": "IN4325", "found": true, "title": "Master-Praktikum - Computational Surgineering", "title_en": "Master-Praktikum - Computational Surgineering", "credits": "10"}
+{"module_code": "IN4328", "found": false}
+{"module_code": "IN4336", "found": false}
+{"module_code": "IN4338", "found": false}
+{"module_code": "IN4356", "found": false}
+{"module_code": "IN4357", "found": false}
+{"module_code": "IN4358", "found": false}
+{"module_code": "IN4365", "found": false}
+{"module_code": "IN4375", "found": false}
+{"module_code": "IN4385", "found": false}
+{"module_code": "IN4386", "found": false}
+{"module_code": "IN4388", "found": false}
+{"module_code": "IN4391", "found": false}
+{"module_code": "IN4394", "found": false}
+{"module_code": "IN4395", "found": false}
+{"module_code": "IN4396", "found": false}
+{"module_code": "IN4397", "found": false}
+{"module_code": "IN4421", "found": false}
+{"module_code": "IN4422", "found": false}
+{"module_code": "IN4424", "found": false}
+{"module_code": "IN4429", "found": false}
+{"module_code": "IN4440", "found": false}
+{"module_code": "IN4443", "found": false}
+{"module_code": "IN4449", "found": false}
+{"module_code": "IN4485", "found": false}
+{"module_code": "IN4493", "found": false}
+{"module_code": "IN45011", "found": false}
+{"module_code": "IN45016", "found": false}
+{"module_code": "IN45033", "found": false}
+{"module_code": "IN45036", "found": false}
+{"module_code": "IN45054", "found": false}
+{"module_code": "IN45064", "found": false}
+{"module_code": "IN45066", "found": false}
+{"module_code": "IN45075", "found": false}
+{"module_code": "IN45082", "found": false}
+{"module_code": "IN45083", "found": false}
+{"module_code": "IN45088", "found": false}
+{"module_code": "IN45092", "found": false}
+{"module_code": "IN45094", "found": false}
+{"module_code": "IN45095", "found": false}
+{"module_code": "IN45107", "found": false}
+{"module_code": "IN45110", "found": false}
+{"module_code": "IN45111", "found": false}
+{"module_code": "IN45116", "found": false}
+{"module_code": "IN45120", "found": false}
+{"module_code": "IN45123", "found": false}
+{"module_code": "IN45134", "found": false}
+{"module_code": "IN45135", "found": false}
+{"module_code": "IN45138", "found": false}
+{"module_code": "IN4514", "found": false}
+{"module_code": "IN45140", "found": false}
+{"module_code": "IN45143", "found": false}
+{"module_code": "IN45148", "found": false}
+{"module_code": "IN45150", "found": false}
+{"module_code": "IN45156", "found": false}
+{"module_code": "IN45157", "found": false}
+{"module_code": "IN45160", "found": false}
+{"module_code": "IN45161", "found": false}
+{"module_code": "IN45166", "found": false}
+{"module_code": "IN45167", "found": false}
+{"module_code": "IN45168", "found": false}
+{"module_code": "IN45169", "found": false}
+{"module_code": "IN45172", "found": false}
+{"module_code": "IN45175", "found": false}
+{"module_code": "IN45176", "found": false}
+{"module_code": "IN45177", "found": false}
+{"module_code": "IN45178", "found": false}
+{"module_code": "IN45179", "found": false}
+{"module_code": "IN45180", "found": false}
+{"module_code": "IN45181", "found": false}
+{"module_code": "IN45182", "found": false}
+{"module_code": "IN45183", "found": false}
+{"module_code": "IN45184", "found": false}
+{"module_code": "IN45185", "found": false}
+{"module_code": "IN45186", "found": false}
+{"module_code": "IN45187", "found": false}
+{"module_code": "IN45188", "found": false}
+{"module_code": "IN45189", "found": false}
+{"module_code": "IN45190", "found": false}
+{"module_code": "IN45191", "found": false}
+{"module_code": "IN45192", "found": false}
+{"module_code": "IN45193", "found": false}
+{"module_code": "IN45194", "found": false}
+{"module_code": "IN45195", "found": false}
+{"module_code": "IN45196", "found": false}
+{"module_code": "IN45197", "found": false}
+{"module_code": "IN45198", "found": false}
+{"module_code": "IN45199", "found": false}
+{"module_code": "IN45200", "found": false}
+{"module_code": "IN45201", "found": false}
+{"module_code": "IN45202", "found": false}
+{"module_code": "IN45203", "found": false}
+{"module_code": "IN45204", "found": false}
+{"module_code": "IN45205", "found": false}
+{"module_code": "IN45206", "found": false}
+{"module_code": "IN45207", "found": false}
+{"module_code": "IN45208", "found": false}
+{"module_code": "IN4561", "found": false}
+{"module_code": "IN4572", "found": false}
+{"module_code": "IN4595", "found": false}
+{"module_code": "IN4684", "found": false}
+{"module_code": "IN4741", "found": false}
+{"module_code": "IN4764", "found": false}
+{"module_code": "IN4778", "found": false}
+{"module_code": "IN4808", "found": false}
+{"module_code": "IN4813", "found": false}
+{"module_code": "IN4824", "found": false}
+{"module_code": "IN4831", "found": false}
+{"module_code": "IN4858", "found": false}
+{"module_code": "IN4860", "found": false}
+{"module_code": "IN4872", "found": false}
+{"module_code": "IN4875", "found": false}
+{"module_code": "IN4892", "found": false}
+{"module_code": "IN4893", "found": false}
+{"module_code": "IN4939", "found": false}
+{"module_code": "IN4940", "found": false}
+{"module_code": "IN7106", "found": false}
+{"module_code": "IN710616", "found": false}
+{"module_code": "IN8014", "found": true, "title": "Eingebettete Vernetzte Systeme", "title_en": "Embedded Networked Systems", "credits": "5"}
+{"module_code": "IN8016", "found": true, "title": "Internetpraktikum für EI", "title_en": "Internet Lab for EI", "credits": "9"}
+{"module_code": "IN8018", "found": true, "title": "Internetpraktikum 2 für EI", "title_en": "Internet Lab 2 for EI", "credits": "10"}
+{"module_code": "IN8019", "found": true, "title": "Wissenschaftliche Visualisierung", "title_en": "Scientific Visualization", "credits": "4"}
+{"module_code": "IN8029", "found": true, "title": "Informatik Bachelor-Praktika für Management", "title_en": "Informatics Bachelor Practical Courses for Management", "credits": "10"}
+{"module_code": "IN8030", "found": true, "title": "Informatik Master-Praktika für Management", "title_en": "Informatics Advanced Practical Courses for Management", "credits": "10"}
+{"module_code": "IN8031", "found": true, "title": "Informatik Master-Seminare für Management", "title_en": "Informatics Advanced Seminar Courses for Management", "credits": "5"}
+{"module_code": "IN8032", "found": true, "title": "Informatik Bachelor-Seminare für Management", "title_en": "Informatics Bachelor Seminar Courses for Management", "credits": "5"}
+{"module_code": "IN9010", "found": true, "title": "Seminar Wissenschaft und Ethik", "title_en": "Seminar: Science and Ethics", "credits": "4"}
+{"module_code": "IN901002", "found": false}
+{"module_code": "IN9011", "found": true, "title": "Seminar Projektmanagement", "title_en": "Seminar: Project Management", "credits": "4"}
+{"module_code": "IN9026", "found": true, "title": "Trendseminar CDTM", "title_en": "Trendseminar CDTM", "credits": "8"}
+{"module_code": "IN9028", "found": true, "title": "Didaktisches und pädagogisches Training für Tutoren", "title_en": "Pedagogical Training in Didactics for Tutors", "credits": "4"}
+{"module_code": "IN9036", "found": true, "title": "Master Your Thesis!", "title_en": "Master Your Thesis!", "credits": "4"}
+{"module_code": "IN9049", "found": true, "title": "Technik und Recht", "title_en": "Technology and Law", "credits": "5"}
+{"module_code": "IN9050", "found": true, "title": "Einführung in das Datenschutzrecht", "title_en": "Introduction to Data Protection Law", "credits": "5"}
+{"module_code": "INHN0021", "found": true, "title": "Bachelor-Praktikum", "title_en": "Bachelor Practical Course", "credits": "10"}
+{"module_code": "INHN4055", "found": false}
+{"module_code": "LRG6300", "found": false}
+{"module_code": "LS20007", "found": true, "title": "Introduction to Computational Neuroscience", "title_en": "Introduction to Computational Neuroscience", "credits": "7"}
+{"module_code": "LS20037", "found": false}
+{"module_code": "LS20043", "found": false}
+{"module_code": "LS20053", "found": false}
+{"module_code": "LS20056", "found": true, "title": "Computational Neuroscience", "title_en": "Computational Neuroscience", "credits": "5"}
+{"module_code": "LS30003", "found": false}
+{"module_code": "LS30027", "found": false}
+{"module_code": "LS30033", "found": false}
+{"module_code": "LS30036", "found": false}
+{"module_code": "LS30074", "found": false}
+{"module_code": "LS40001", "found": false}
+{"module_code": "LS50040", "found": true, "title": "Geospatial Intelligence for Managing Fires in Europe's Wildland Urban Interface", "title_en": "Geospatial Intelligence for Managing Fires in Europe's Wildland Urban Interface", "credits": "5"}
+{"module_code": "LS70001", "found": true, "title": "Lebensmittelmikrobiologie und Lebensmittelhygiene", "title_en": "Food Microbiology and Food Hygiene", "credits": "3"}
+{"module_code": "LS70002", "found": false}
+{"module_code": "LS99999", "found": false}
+{"module_code": "MA0001", "found": true, "title": "Analysis 1", "title_en": "Analysis 1", "credits": "9"}
+{"module_code": "MA0003", "found": true, "title": "Analysis 3", "title_en": "Analysis 3", "credits": "9"}
+{"module_code": "MA0004", "found": true, "title": "Lineare Algebra 1", "title_en": "Linear Algebra 1", "credits": "9"}
+{"module_code": "MA0902", "found": true, "title": "Analysis für Informatik", "title_en": "Analysis for Informatics", "credits": "8"}
+{"module_code": "MA1001", "found": true, "title": "Analysis 1", "title_en": "Analysis 1", "credits": "10"}
+{"module_code": "MA1101", "found": true, "title": "Lineare Algebra und Diskrete Strukturen 1", "title_en": "Linear Algebra and Discrete Structures 1", "credits": "10"}
+{"module_code": "MA2101", "found": true, "title": "Algebra", "title_en": "Algebra", "credits": "9"}
+{"module_code": "MA2103", "found": true, "title": "Algebra für LG ", "title_en": "Algebra ", "credits": "11"}
+{"module_code": "MA2409", "found": true, "title": "Probability Theory", "title_en": "Probability Theory", "credits": "9"}
+{"module_code": "MA3001", "found": true, "title": "Funktionalanalysis", "title_en": "Functional Analysis", "credits": "9"}
+{"module_code": "MA3080", "found": true, "title": "Nichtlineare Dynamik: Grundlagen", "title_en": "Introduction to Nonlinear Dynamics", "credits": "5"}
+{"module_code": "MA3082", "found": true, "title": "Nichtlineare Dynamik", "title_en": "Nonlinear Dynamics", "credits": "5"}
+{"module_code": "MA3203", "found": true, "title": "Projektive Geometrie 1", "title_en": "Projective Geometry 1", "credits": "9"}
+{"module_code": "MA3205", "found": true, "title": "Differential Geometry", "title_en": "Differential Geometry", "credits": "9"}
+{"module_code": "MA3301", "found": true, "title": "Numerik der Differentialgleichungen", "title_en": "Numerics of Differential Equations", "credits": "9"}
+{"module_code": "MA3305", "found": true, "title": "Numerische Programmierung 1 (CSE)", "title_en": "Numerical Programming 1 (CSE)", "credits": "8"}
+{"module_code": "MA3407", "found": true, "title": "Financial Mathematics 1", "title_en": "Financial Mathematics 1", "credits": "9"}
+{"module_code": "MA3409", "found": true, "title": "Applied Regression", "title_en": "Applied Regression", "credits": "5"}
+{"module_code": "MA3503", "found": true, "title": "Nichtlineare Optimierung", "title_en": "Nonlinear Optimization", "credits": "5"}
+{"module_code": "MA3601", "found": true, "title": "Mathematical Models in Biology ", "title_en": "Mathematical Models in Biology ", "credits": "9"}
+{"module_code": "MA4304", "found": true, "title": "Computational Plasma Physics", "title_en": "Computational Plasma Physics", "credits": "5"}
+{"module_code": "MA4802", "found": true, "title": "Statistical Learning", "title_en": "Statistical Learning", "credits": "6"}
+{"module_code": "MA4803", "found": true, "title": "Probabilistic Techniques and Algorithms in Data Analysis", "title_en": "Probabilistic Techniques and Algorithms in Data Analysis", "credits": "6"}
+{"module_code": "MA5120", "found": true, "title": "Algebra 2", "title_en": "Algebra 2", "credits": "9"}
+{"module_code": "MA5417", "found": true, "title": "Large Deviations", "title_en": "Large Deviations", "credits": "5"}
+{"module_code": "MA5441", "found": true, "title": "Fundamentals of Mathematical Statistics", "title_en": "Fundamentals of Mathematical Statistics", "credits": "9"}
+{"module_code": "MA5617", "found": true, "title": "Computational Methods for Single-cell Biology", "title_en": "Computational Methods for Single-cell Biology", "credits": "6"}
+{"module_code": "MA8113", "found": true, "title": "TUM Data Innovation Lab", "title_en": "TUM Data Innovation Lab", "credits": "10"}
+{"module_code": "MA9304", "found": true, "title": "Einführung in die Funktionalanalysis (BV/COME)", "title_en": "Introduction to Functional Analysis (BV/COME)", "credits": "5"}
+{"module_code": "MA9711", "found": true, "title": "Mathematische Behandlung der Natur- und Wirtschaftswissenschaften 1", "title_en": "Mathematics in Natural and Economic Science 1 ", "credits": "6"}
+{"module_code": "MA9803", "found": true, "title": "Modellierung und Simulation mit gewöhnlichen Differentialgleichungen ", "title_en": "Modeling and Simulation with Ordinary Differential Equations ", "credits": "5"}
+{"module_code": "MCTS0036", "found": true, "title": "Moderation (RESET)", "title_en": "Moderation (RESET)", "credits": "3"}
+{"module_code": "MCTS0055", "found": false}
+{"module_code": "ME0156", "found": true, "title": "Bildgebende Verfahren, Nuklearmedizin", "title_en": "Medical Imaging Techniques, Nuclear Medicine", "credits": "5"}
+{"module_code": "ME25666", "found": true, "title": "Introduction to Bioengineering", "title_en": "Introduction to Bioengineering", "credits": "5"}
+{"module_code": "MGT000159", "found": true, "title": "Start-up Launchpad - Business Plan Basics", "title_en": "Start-up Launchpad - Business Plan Basics", "credits": "6"}
+{"module_code": "MGT001299", "found": true, "title": "Introduction to Deep Reinforcement Learning", "title_en": "Introduction to Deep Reinforcement Learning", "credits": "6"}
+{"module_code": "MGT001347", "found": true, "title": "Innovation Facilitator", "title_en": "Innovation Facilitator", "credits": "6"}
+{"module_code": "MGT001348", "found": true, "title": "Innovation Sprint", "title_en": "Innovation Sprint", "credits": "6"}
+{"module_code": "MGT001370", "found": false}
+{"module_code": "MGT001372", "found": true, "title": "Foundations of Entrepreneurial Business", "title_en": "Foundations of Entrepreneurial Business", "credits": "3"}
+{"module_code": "MGT001410", "found": true, "title": "ChangeMakers: Entrepreneurial and Design Competencies for Societal Transformation", "title_en": "ChangeMakers: Entrepreneurial and Design Competencies for Societal Transformation", "credits": "6"}
+{"module_code": "MGT001472", "found": true, "title": "Applied Strategy and Organization: Strategies for international Corporations", "title_en": "Applied Strategy and Organization: Strategies for international Corporations", "credits": "3"}
+{"module_code": "MGT001523", "found": false}
+{"module_code": "MGT001529", "found": true, "title": "Project Week (TUM Bio Entrepreneurship): Venture Building with TUM Venture Labs", "title_en": "Project Week (TUM Bio Entrepreneurship): Venture Building with TUM Venture Labs", "credits": "3"}
+{"module_code": "MGT100180", "found": false}
+{"module_code": "MH210002", "found": true, "title": "Psychologische und pädagogische Basiskompetenz", "title_en": "Fundamental Competences in Psychology and Pedagogy", "credits": "6"}
+{"module_code": "MHP00004", "found": true, "title": "Football Analytics Hackathon", "title_en": "Football Analytics Hackathon", "credits": "5"}
+{"module_code": "MHP00008", "found": true, "title": "Projektwoche: Nachhaltige Gruppenreisen für Kinder und Jugendliche im Winter", "title_en": "Project Week: Sustainable Group Travels in Winter for Children and Adolescents", "credits": "4"}
+{"module_code": "MHP00011", "found": true, "title": "Community Dance Projektwoche TUM tanzt!", "title_en": "Community Dance Project Week TUM tanzt!", "credits": "1"}
+{"module_code": "MHP00015", "found": true, "title": "Sports Analytics Hackathon", "title_en": "Sports Analytics Hackathon", "credits": "5"}
+{"module_code": "MHP01001", "found": true, "title": "Project Week: Assessment in Neurological Diseases and Disorders", "title_en": "Project Week: Assessment in Neurological Diseases and Disorders", "credits": "3"}
+{"module_code": "MHP01011", "found": true, "title": "TUM tanzt! – Community Dance Projektwoche", "title_en": "TUM tanzt! – Community Dance Project-Week", "credits": null}
+{"module_code": "MW0002", "found": false}
+{"module_code": "MW0003", "found": true, "title": "Methods of Product Development", "title_en": "Methods of Product Development", "credits": "5"}
+{"module_code": "MW0038", "found": false}
+{"module_code": "MW0080", "found": true, "title": "Mikrotechnische Sensoren/Aktoren", "title_en": "Microsensors/Actuators", "credits": "5"}
+{"module_code": "MW0084", "found": true, "title": "Montage, Handhabung und Industrieroboter", "title_en": "Assembly Technologies", "credits": "5"}
+{"module_code": "MW0102", "found": true, "title": "Produktionsergonomie", "title_en": "Production Ergonomics", "credits": "5"}
+{"module_code": "MW0125", "found": false}
+{"module_code": "MW0141", "found": true, "title": "Model Based Systems Engineering", "title_en": "Model Based Systems Engineering", "credits": "3"}
+{"module_code": "MW0201", "found": false}
+{"module_code": "MW0262", "found": false}
+{"module_code": "MW0272", "found": false}
+{"module_code": "MW0539", "found": true, "title": "Moderne Methoden der Regelungstechnik 2", "title_en": "Modern Control 2", "credits": "5"}
+{"module_code": "MW0612", "found": true, "title": "Finite Elemente", "title_en": "Finite Elements", "credits": "5"}
+{"module_code": "MW0696", "found": false}
+{"module_code": "MW0832", "found": false}
+{"module_code": "MW0837", "found": false}
+{"module_code": "MW0850", "found": true, "title": "Nichtlineare Kontinuumsmechanik", "title_en": "Non-linear Continuum Mechanics", "credits": "5"}
+{"module_code": "MW1108", "found": false}
+{"module_code": "MW1277", "found": true, "title": "Simulation of Thermofluids with Open Source Tools", "title_en": "Simulation of Thermofluids with Open Source Tools", "credits": "4"}
+{"module_code": "MW1340", "found": false}
+{"module_code": "MW1408", "found": true, "title": "Engineering Thermodynamics", "title_en": "Engineering Thermodynamics", "credits": "5"}
+{"module_code": "MW1420", "found": true, "title": "Advanced Control", "title_en": "Advanced Control", "credits": "5"}
+{"module_code": "MW1530", "found": false}
+{"module_code": "MW1586", "found": false}
+{"module_code": "MW1619", "found": false}
+{"module_code": "MW1628", "found": true, "title": "Angewandte CFD", "title_en": "Applied CFD", "credits": "5"}
+{"module_code": "MW1847", "found": false}
+{"module_code": "MW1848", "found": false}
+{"module_code": "MW1902", "found": true, "title": "Automatisierungstechnik", "title_en": "Industrial Automation", "credits": "5"}
+{"module_code": "MW1907", "found": false}
+{"module_code": "MW1911", "found": false}
+{"module_code": "MW1929", "found": false}
+{"module_code": "MW2016", "found": false}
+{"module_code": "MW2022", "found": true, "title": "Regelungstechnik", "title_en": "Automatic Control", "credits": "5"}
+{"module_code": "MW2130", "found": false}
+{"module_code": "MW2134", "found": false}
+{"module_code": "MW2142", "found": true, "title": "Biotechnologie für Ingenieure", "title_en": "Biotechnology for Engineers", "credits": "5"}
+{"module_code": "MW2245", "found": true, "title": "Think. Make. Start.", "title_en": "Think. Make. Start.", "credits": "6"}
+{"module_code": "MW2249", "found": true, "title": "Optimierung in der Biotechnologie", "title_en": "Optimization in Biotechnology", "credits": "5"}
+{"module_code": "MW2323", "found": true, "title": "Computational Acoustics ", "title_en": "Computational Acoustics ", "credits": "5"}
+{"module_code": "MW2337", "found": false}
+{"module_code": "MW2352", "found": false}
+{"module_code": "MW2360", "found": false}
+{"module_code": "MW2384", "found": false}
+{"module_code": "MW2385", "found": false}
+{"module_code": "MW2400", "found": false}
+{"module_code": "MW2411", "found": true, "title": "Konzepte und Software Design für Cyber-Physische Systeme", "title_en": "Concepts and Software Design for Cyber-Physical Systems", "credits": "5"}
+{"module_code": "MW2439", "found": false}
+{"module_code": "MW2472", "found": false}
+{"module_code": "MW9020", "found": true, "title": "Regelungstechnik", "title_en": "Automatic Control", "credits": "5"}
+{"module_code": "NAT0144", "found": true, "title": "Physikalische Chemie mit Chemischen Praktikum", "title_en": "Physical Chemistry with Chemical Laboratory Course", "credits": "7"}
+{"module_code": "NAT0317", "found": true, "title": "Physikalische Chemie für Bachelor mit UF Chemie (Theorie und Praxis)", "title_en": "Physical Chemistry for Bachelor Students (Theory and Practice)", "credits": "10"}
+{"module_code": "NAT5040M", "found": false}
+{"module_code": "NAT9001", "found": true, "title": "Experimentalphysik 1 kompakt", "title_en": "Essentials of Experimental Physics 1", "credits": "4"}
+{"module_code": "NAT9007", "found": true, "title": "Anfängerpraktikum Teil 2 für berufliches Lehramt", "title_en": "Basic Lab Course 2 for Vocational Education", "credits": "6"}
+{"module_code": "NAT9008", "found": true, "title": "Anfängerpraktikum Teil 3 für berufliches Lehramt", "title_en": "Basic Lab Course Part 3 for Students of Vocational Education", "credits": "7"}
+{"module_code": "NAT9021", "found": true, "title": "Physik für Ingenieurwissenschaften", "title_en": "Physics for Engineering Science", "credits": "9"}
+{"module_code": "PH0001", "found": true, "title": "Experimentalphysik 1", "title_en": "Experimental Physics 1", "credits": "9"}
+{"module_code": "PH0003", "found": true, "title": "Experimentalphysik 3", "title_en": "Experimental Physics 3", "credits": "8"}
+{"module_code": "PH0006", "found": true, "title": "Theoretische Physik 2 (Elektrodynamik)", "title_en": "Theoretical Physics 2 (Electrodynamics)", "credits": "8"}
+{"module_code": "PH0008", "found": true, "title": "Theoretische Physik 4A (Statistische Mechanik und Thermodynamik)", "title_en": "Theoretical Physics 4A (Statistical Mechanics and Thermodynamics)", "credits": "9"}
+{"module_code": "PH0009", "found": true, "title": "Anfängerpraktikum Teil 1", "title_en": "Lab Course Part 1", "credits": "5"}
+{"module_code": "PH0010", "found": true, "title": "Anfängerpraktikum Teil 2", "title_en": "Lab Course Part 2", "credits": "5"}
+{"module_code": "PH0011", "found": true, "title": "Anfängerpraktikum Teil 3", "title_en": "Lab Course Part 3", "credits": "5"}
+{"module_code": "PH2073", "found": true, "title": "Astroteilchenphysik 1", "title_en": "Astro Particle Physics 1", "credits": "5"}
+{"module_code": "PH2181", "found": true, "title": "Bildverarbeitung in der Physik", "title_en": "Image Processing in Physics", "credits": "5"}
+{"module_code": "PH8114", "found": true, "title": "Experimentalphysik 3 kompakt", "title_en": "Essentials of Experimental Physics 3", "credits": "3"}
+{"module_code": "PH9021", "found": true, "title": "Physik (MSE)", "title_en": "Physics (MSE)", "credits": "9"}
+{"module_code": "PH9052", "found": true, "title": "Biophysik", "title_en": "Biophysics", "credits": "7"}
+{"module_code": "PH9126", "found": true, "title": "Anfängerpraktikum Teil 1 für berufliches Lehramt", "title_en": "Basic Lab Course 1 for Vocational Education", "credits": "6"}
+{"module_code": "PIM2025", "found": false}
+{"module_code": "POL10100", "found": true, "title": "Methoden der empirischen Sozialforschung", "title_en": "Methods of Empirical Social Research", "credits": "6"}
+{"module_code": "POL23200", "found": true, "title": "Umweltpolitik im internationalen Vergleich", "title_en": "Environmental Politics in International Comparison", "credits": "6"}
+{"module_code": "POL60402", "found": true, "title": "Technology and Development", "title_en": "Technology and Development", "credits": "6"}
+{"module_code": "POL60900", "found": true, "title": "Information Technologies, Protest, and Conflict", "title_en": "Information Technologies, Protest, and Conflict", "credits": "6"}
+{"module_code": "POL70027", "found": true, "title": "Grundkurs Soziologie II (Soziologische Theorien)", "title_en": "Basic Sociology II", "credits": "3"}
+{"module_code": "POL70028", "found": true, "title": "Einführung in die Soziologie", "title_en": "Basic Sociology", "credits": "5"}
+{"module_code": "POL70029", "found": true, "title": "Grundkurs Soziologie III (Sozialstruktur)", "title_en": "Basic Sociology III (Social Structure)", "credits": "3"}
+{"module_code": "POL70036", "found": true, "title": "Masterkurs Spezielle Soziologie (3.So.14)", "title_en": "Master Course Special Sociology (3.So.14)", "credits": "6"}
+{"module_code": "POL70041", "found": false}
+{"module_code": "POL70044", "found": true, "title": "Unternehmensethik", "title_en": "Business Ethics", "credits": "3"}
+{"module_code": "POL70045", "found": true, "title": "Masterseminar Wirtschaftsethik", "title_en": "Master Seminar Business Ethics", "credits": "3"}
+{"module_code": "POL700450", "found": false}
+{"module_code": "POL7004501", "found": false}
+{"module_code": "POL7004511", "found": false}
+{"module_code": "POL70077", "found": false}
+{"module_code": "POL70078", "found": false}
+{"module_code": "SG120021", "found": true, "title": "Psychologische und pädagogische Basiskompetenz", "title_en": "Fundamental Competences in Psychology and Pedagogy", "credits": "6"}
+{"module_code": "SG8000160", "found": true, "title": "Sponsorship-linked Marketing (Online-Kurs)", "title_en": "Sponsorship-linked Marketing (Online-course)", "credits": "6"}
+{"module_code": "SG860024", "found": true, "title": "Football Analytics Hackathon", "title_en": "Football Analytics Hackathon", "credits": "5"}
+{"module_code": "SOT10057", "found": true, "title": "Psychology of Learning and Instructional Design of AI-based Systems", "title_en": "Psychology of Learning and Instructional Design of AI-based Systems", "credits": "6"}
+{"module_code": "SOT10061", "found": false}
+{"module_code": "SOT10069", "found": true, "title": "Introduction to Psychology and Human Behavior", "title_en": "Introduction to Psychology and Human Behavior", "credits": "3"}
+{"module_code": "SOT10078", "found": true, "title": "Introduction to Psychology and Human Behavior (Data & Society)", "title_en": "Introduction to Psychology and Human Behavior (Data & Society)", "credits": "6"}
+{"module_code": "SOT10081", "found": true, "title": "Projektwochen: Neugier vermitteln - Eine Pop-Up-Ausstellung zur Wissenschaftskommunikation", "title_en": "Project Weeks: Communicating Curiosity - A Science Outreach Pop-Up Exhibition", "credits": "5"}
+{"module_code": "SOT10082", "found": true, "title": "Projektwochen: Data Design Studio for AI-Powered EdTech", "title_en": "Project Weeks: Data Design Studio for AI-Powered EdTech", "credits": "3"}
+{"module_code": "SOT10083", "found": true, "title": "Projektwochen: Decision Education", "title_en": "Project Weeks: Decision Education", "credits": "5"}
+{"module_code": "SOT10138", "found": true, "title": "Projektwochen: Medienwelt und Mediennutzung", "title_en": "Project Weeks: Media World and Media Use", "credits": "3"}
+{"module_code": "SOT10144", "found": false}
+{"module_code": "SOT10162", "found": true, "title": "Projektwochen: STEAM Studio: Science, Technology & Society through Creative Inquiry", "title_en": "Project Weeks: STEAM Studio: Science, Technology & Society through Creative Inquiry", "credits": "3"}
+{"module_code": "SOT10163", "found": true, "title": "Projektwochen: Auf dem Weg zu vielfältigen Zukunftsvisionen: Gemeinsam(e) technologische und gesellschaftliche Lösungen entwickeln", "title_en": "Project Weeks: A Variety of Futures: Imagining Technological and Societal Solutions Together", "credits": "3"}
+{"module_code": "SOT10164", "found": false}
+{"module_code": "SOT10166", "found": true, "title": "Projektwochen: Designing for Creativity: AI Ethics Through Creative Practice", "title_en": "Project Weeks: Designing for Creativity: AI Ethics Through Creative Practice", "credits": "3"}
+{"module_code": "SOT46401", "found": true, "title": "Data Ethics and Governance", "title_en": "Data Ethics and Governance", "credits": "6"}
+{"module_code": "SOT53200", "found": true, "title": "Verantwortung im Ingenieurberuf", "title_en": "Responsibility in the Engineering Profession", "credits": "3"}
+{"module_code": "SOT53406", "found": true, "title": "Open Data - Open Science (Introduction)", "title_en": "Open Data - Open Science (Introduction)", "credits": "3"}
+{"module_code": "SOT53502", "found": true, "title": "Diversity Hackathon", "title_en": "Diversity Hackathon", "credits": "3"}
+{"module_code": "SOT53503", "found": true, "title": "Applied Philosophy of AI: Public Dialog on Future Practices", "title_en": "Applied Philosophy of AI: Public Dialog on Future Practices", "credits": "3"}
+{"module_code": "SOT53504", "found": true, "title": "Responsible Quantum Computing", "title_en": "Responsible Quantum Computing", "credits": "3"}
+{"module_code": "SOT55201", "found": false}
+{"module_code": "SOT552011", "found": false}
+{"module_code": "SOT55202", "found": false}
+{"module_code": "SOT55203", "found": false}
+{"module_code": "SOT552031", "found": false}
+{"module_code": "SOT55301", "found": false}
+{"module_code": "SOT55303", "found": false}
+{"module_code": "SOT55305", "found": false}
+{"module_code": "SOT56307", "found": true, "title": "Philosophie der Künstlichen Intelligenz: Schlüsseltexte", "title_en": "Philosophy of Artificial Intelligence: Key Readings", "credits": "6"}
+{"module_code": "SOT56603", "found": true, "title": "Actors, Environments and Technologies – Experimenting with Ways of Knowing and Doing STS", "title_en": "Actors, Environments and Technologies – Experimenting with Ways of Knowing and Doing STS", "credits": "6"}
+{"module_code": "SOT58302", "found": false}
+{"module_code": "SOT60300", "found": false}
+{"module_code": "SOT60301", "found": false}
+{"module_code": "SOT603012", "found": false}
+{"module_code": "SOT603013", "found": false}
+{"module_code": "SOT603016", "found": false}
+{"module_code": "SOT60302", "found": false}
+{"module_code": "SOT603021", "found": false}
+{"module_code": "SOT603022", "found": false}
+{"module_code": "SOT603023", "found": false}
+{"module_code": "SOT60303", "found": false}
+{"module_code": "SOT603031", "found": false}
+{"module_code": "SOT603032", "found": false}
+{"module_code": "SOT603033", "found": false}
+{"module_code": "SOT60304", "found": false}
+{"module_code": "SOT603041", "found": false}
+{"module_code": "SOT603042", "found": false}
+{"module_code": "SOT603043", "found": false}
+{"module_code": "SOT603045", "found": false}
+{"module_code": "SOT60305", "found": false}
+{"module_code": "SOT603051", "found": false}
+{"module_code": "SOT603052", "found": false}
+{"module_code": "SOT603053", "found": false}
+{"module_code": "SOT60306", "found": false}
+{"module_code": "SOT603061", "found": false}
+{"module_code": "SOT603062", "found": false}
+{"module_code": "SOT603063", "found": false}
+{"module_code": "SOT603065", "found": false}
+{"module_code": "SOT60501", "found": false}
+{"module_code": "SOT60501B", "found": false}
+{"module_code": "SOT60501C", "found": false}
+{"module_code": "SOT60501D", "found": false}
+{"module_code": "SOT60502", "found": false}
+{"module_code": "SOT60502A", "found": false}
+{"module_code": "SOT60502C", "found": false}
+{"module_code": "SOT60502D", "found": false}
+{"module_code": "SOT60502F", "found": false}
+{"module_code": "SOT60503", "found": false}
+{"module_code": "SOT60503A", "found": false}
+{"module_code": "SOT60503D", "found": false}
+{"module_code": "SOT60504", "found": false}
+{"module_code": "SOT60504B", "found": false}
+{"module_code": "SOT60504D", "found": false}
+{"module_code": "SOT60601", "found": false}
+{"module_code": "SOT60602", "found": false}
+{"module_code": "SOT60603", "found": false}
+{"module_code": "SOT60604", "found": false}
+{"module_code": "SOT62303", "found": true, "title": "Geschichte und Erinnerung", "title_en": "History and Remembrance", "credits": "2"}
+{"module_code": "SOT62401", "found": true, "title": "Interkulturelle Begegnungen", "title_en": "Intercultural Encounters", "credits": "2"}
+{"module_code": "SOT62403", "found": true, "title": "Projektwoche: Creative Mind Change. Eine Kreativitätswerkstatt", "title_en": "Project Week: Creative Mind Change. A Creativity Workshop", "credits": "2"}
+{"module_code": "SOT62607", "found": true, "title": "Kreativität: Methoden zur Ideenfindung und Problemlösung", "title_en": "Creativity: How to Find Ideas and Solve Problems", "credits": "2"}
+{"module_code": "SOT63201", "found": true, "title": "Game Jam. Wissenschaft, Technologie und Gesellschaft durch Spieldesign reflektieren", "title_en": "Game Jam. Reflecting Science, Technology and Society through Game Design", "credits": "3"}
+{"module_code": "SOT63306", "found": true, "title": "Projekt: Verantwortungsethik im Bereich interdisziplinärer Forschungsaktivitäten", "title_en": "Project: Ethics of Responsibility in the Field of Interdisciplinary Research Activities", "credits": "3"}
+{"module_code": "SOT63402", "found": true, "title": "Utopien und Dystopien in Kultur, Literatur und Film", "title_en": "Utopias and Dystopias in Culture, Literature and Film", "credits": "3"}
+{"module_code": "SOT63502", "found": true, "title": "Arts & Technology. Eine praxisnahe Einführung in angewandte Kulturwissenschaften", "title_en": "Arts & Technology. A Practice-oriented Introduction to Applied Cultural Studies", "credits": "3"}
+{"module_code": "SOT63601", "found": true, "title": "Science trifft Fiction. Literatur erleben im Kontext von Wissenschaft, Technologie und Gesellschaft", "title_en": "Science Meets Fiction. Experiencing Literature in the Context of Science, Technology and Society", "credits": "3"}
+{"module_code": "SOT63606", "found": true, "title": "Performative Wissensvermittlung: Entwicklung einer Lecture-Performance", "title_en": "Performative Knowledge Transfer: Developing a Lecture-Performance", "credits": "3"}
+{"module_code": "SOT63608", "found": true, "title": "Comic Projekt", "title_en": "Comic Project", "credits": "3"}
+{"module_code": "SOT65201", "found": true, "title": "Entwicklung eines Game Prototypen. Wissenschaft, Technologie und Gesellschaft durch Spieldesign reflektieren", "title_en": "Developing a Game Prototype. Reflecting Science, Technology and Society through Game Design", "credits": "5"}
+{"module_code": "SOT65606", "found": false}
+{"module_code": "SOT82136", "found": false}
+{"module_code": "SOT82509", "found": false}
+{"module_code": "SOT825112", "found": false}
+{"module_code": "SOT82521", "found": false}
+{"module_code": "SOT82531", "found": false}
+{"module_code": "SOT82533", "found": false}
+{"module_code": "SOT86060", "found": true, "title": "Data Regulation & Law (3 ECTS)", "title_en": "Data Regulation & Law (3 ECTS)", "credits": "3"}
+{"module_code": "SOT86061", "found": true, "title": "Data Regulation & Law (6 ECTS)", "title_en": "Data Regulation & Law (6 ECTS)", "credits": "6"}
+{"module_code": "SOT86072", "found": true, "title": "Project Week: Application Project: Public Sector", "title_en": "Project Week: Application Project: Public Sector", "credits": "6"}
+{"module_code": "SOT86074", "found": true, "title": "Aligning Generative AI to Social Values (6 ECTS)", "title_en": "Aligning Generative AI to Social Values (6 ECTS)", "credits": "6"}
+{"module_code": "SOT86076", "found": true, "title": "Open Data - Open Science", "title_en": "Open Data - Open Science", "credits": "6"}
+{"module_code": "SOT86080", "found": true, "title": "Risk & Crisis Communication (6 ECTS)", "title_en": "Risk & Crisis Communication (6 ECTS)", "credits": "6"}
+{"module_code": "SOT86083", "found": true, "title": "Start-up Skills - Legal Fundamentals", "title_en": "Start-up Skills - Legal Fundamentals", "credits": "6"}
+{"module_code": "SOT86087", "found": true, "title": "Technology and the Public Interest", "title_en": "Technology and the Public Interest", "credits": "6"}
+{"module_code": "SOT86097", "found": true, "title": "Aligning Generative AI to Social Values (3 ECTS)", "title_en": "Aligning Generative AI to Social Values (3 ECTS)", "credits": "3"}
+{"module_code": "SOT86102", "found": true, "title": "Risk & Crisis Communication (3 ECTS)", "title_en": "Risk & Crisis Communication (3 ECTS)", "credits": "3"}
+{"module_code": "SOT86144", "found": true, "title": "Regulating EU Digital Markets amidst Geopolitical Turmoil", "title_en": "Regulating EU Digital Markets amidst Geopolitical Turmoil", "credits": "6"}
+{"module_code": "SOT86145", "found": true, "title": "Project Week: Create Your Own Format - Public Engagement Prototyping and Piloting", "title_en": "Project Week: Create Your Own Format - Public Engagement Prototyping and Piloting", "credits": "6"}
+{"module_code": "SOT86611", "found": true, "title": "Sustainability Politics and Policy", "title_en": "Sustainability Politics and Policy", "credits": "6"}
+{"module_code": "SOT87316", "found": true, "title": "Introduction to Business Ethics  ", "title_en": "Introduction to Business Ethics  ", "credits": "3"}
+{"module_code": "SOT90001", "found": false}
+{"module_code": "SOT90002", "found": false}
+{"module_code": "SOT90003", "found": false}
+{"module_code": "SOT90004", "found": false}
+{"module_code": "SOT90005", "found": false}
+{"module_code": "SOT90006", "found": false}
+{"module_code": "SOT90007", "found": false}
+{"module_code": "SOT90008", "found": false}
+{"module_code": "SOT90009", "found": false}
+{"module_code": "SOT90010", "found": false}
+{"module_code": "SOT90011", "found": false}
+{"module_code": "SOT90013", "found": false}
+{"module_code": "SOT90014", "found": false}
+{"module_code": "SOT90015", "found": false}
+{"module_code": "SOT90017", "found": false}
+{"module_code": "SOT90018", "found": false}
+{"module_code": "SOT90019", "found": false}
+{"module_code": "SOT90020", "found": false}
+{"module_code": "SOT90022", "found": false}
+{"module_code": "SOT90024", "found": false}
+{"module_code": "SOT90025", "found": false}
+{"module_code": "SOT90026", "found": false}
+{"module_code": "SOT90027", "found": false}
+{"module_code": "SOT90028", "found": false}
+{"module_code": "SZ0002", "found": false}
+{"module_code": "SZ0003", "found": false}
+{"module_code": "SZ0118", "found": true, "title": "Arabisch A1.1", "title_en": "Arabic A1.1", "credits": "3"}
+{"module_code": "SZ0119", "found": true, "title": "Arabisch A1.2", "title_en": "Arabic A1.2", "credits": "3"}
+{"module_code": "SZ0120", "found": true, "title": "Arabisch A2.1", "title_en": "Arabic A2.1", "credits": "3"}
+{"module_code": "SZ0123", "found": true, "title": "Arabisch Kommunikation A1", "title_en": "Arabic Communication A1", "credits": "1"}
+{"module_code": "SZ0209", "found": true, "title": "Chinesisch A1.1", "title_en": "Chinese A1.1", "credits": "3"}
+{"module_code": "SZ0210", "found": true, "title": "Chinesisch A1.2", "title_en": "Chinese A1.2", "credits": "3"}
+{"module_code": "SZ0211", "found": true, "title": "Chinesisch A2.1", "title_en": "Chinese A2.1", "credits": "3"}
+{"module_code": "SZ0212", "found": true, "title": "Chinesisch A2.2", "title_en": "Chinese A2.2", "credits": "3"}
+{"module_code": "SZ0214", "found": true, "title": "Chinesisch B1.2", "title_en": "Chinese B1.2", "credits": "3"}
+{"module_code": "SZ0219", "found": true, "title": "Chinesisch A2.1 - Kommunikation am Arbeitsplatz", "title_en": "Chinese A2.1 - Communication at Work", "credits": "3"}
+{"module_code": "SZ0223", "found": true, "title": "Kantonesisch A1.2", "title_en": "Cantonese A1.2", "credits": "3"}
+{"module_code": "SZ0224", "found": true, "title": "Chinesisch B2.2 - Wirtschaftschinesisch", "title_en": "Chinese B2.2 - Chinese in Business", "credits": "3"}
+{"module_code": "SZ0226", "found": true, "title": "Chinesisch - Chinesische Landeskunde und interkulturelles Training", "title_en": "Chinese - Regional studies and intercultural trainings", "credits": "3"}
+{"module_code": "SZ0303", "found": true, "title": "Deutsch als Fremdsprache A2.1", "title_en": "German as a Foreign Language A2.1", "credits": "6"}
+{"module_code": "SZ0304", "found": true, "title": "Deutsch als Fremdsprache A2.2", "title_en": "German as a Foreign Language A2.2", "credits": "6"}
+{"module_code": "SZ0324", "found": true, "title": "Deutsch im Bachelorstudium - Informatik: Wissenschaftliche Texte verstehen und schreiben", "title_en": "German for Bachelor's Students - Informatics: Understanding and Writing Scientific Texts", "credits": "3"}
+{"module_code": "SZ0325", "found": true, "title": "Deutsch im Masterstudium C1: Elektrotechnik und Informationstechnik (EI)", "title_en": "German for Master's Students C1: Electrical and Computer Engineering (EI)", "credits": "3"}
+{"module_code": "SZ0330", "found": true, "title": "Deutsch für Ingenieur/innen B2", "title_en": "German for Engineers B2", "credits": "3"}
+{"module_code": "SZ0331", "found": true, "title": "Deutsch für Ingenieur/innen C1", "title_en": "German for Engineers C1", "credits": "3"}
+{"module_code": "SZ0332", "found": true, "title": "Deutsch als Fremdsprache B2+C1: Interkulturelle Kommunikation - Als IngenieurIn in Deutschland arbeiten", "title_en": "German as a Foreign Language B2+C1 - Intercultural Communication Skills - \"Working as an Engineer in Germany\"", "credits": "1"}
+{"module_code": "SZ0338", "found": true, "title": "Deutsch als Fremdsprache A1.2", "title_en": "German as a Foreign Language A1.2", "credits": "4"}
+{"module_code": "SZ0339", "found": true, "title": "Deutsch als Fremdsprache B2.1", "title_en": "German as a Foreign Language B2.1", "credits": "3"}
+{"module_code": "SZ0340", "found": true, "title": "Deutsch als Fremdsprache B2.2", "title_en": "German as a Foreign Language B2.2", "credits": "3"}
+{"module_code": "SZ0341", "found": true, "title": "Deutsch als Fremdsprache C1.1", "title_en": "German as a Foreign Language C1.1", "credits": "3"}
+{"module_code": "SZ0343", "found": true, "title": "Deutsch als Fremdsprache B2.2 - Kommunikation im Unternehmen", "title_en": "German as a Foreign Language B2.2 - Communication in Companies", "credits": "3"}
+{"module_code": "SZ0345", "found": true, "title": "Deutsch als Fremdsprache C1 - Kontrovers: Was Wissenschaft und Gesellschaft bewegt", "title_en": "German as a Foreign Language C1: Controversial Topics in Science and Society", "credits": "3"}
+{"module_code": "SZ0346", "found": true, "title": "Deutsch als Fremdsprache C1.2 - Professionell kommunizieren in Wissenschaft und Beruf", "title_en": "German as a Foreign Language C1.2: Communicating Professionally in Science and Business", "credits": "3"}
+{"module_code": "SZ0347", "found": true, "title": "Deutsch als Fremdsprache C1 - Sicherheit in Wortschatz und Grammatik", "title_en": "German as a Foreign Language Training C1 - Writing and Grammar Skills", "credits": "3"}
+{"module_code": "SZ0350", "found": true, "title": "Deutsch als Fremdsprache B1.1", "title_en": "German as a Foreign Language B1.1", "credits": "4"}
+{"module_code": "SZ0351", "found": true, "title": "Deutsch als Fremdsprache B1.2", "title_en": "German as a Foreign Language B1.2", "credits": "4"}
+{"module_code": "SZ0355", "found": true, "title": "Deutsch als Fremdsprache B2 - Grammatik Kompakt", "title_en": "German as a Foreign Language B2 - Grammar compact", "credits": "3"}
+{"module_code": "SZ0356", "found": true, "title": "Deutsch als Fremdsprache B2.1 - Einstieg ins Unternehmen", "title_en": "German as a Foreign Language B2.1 - Start at Companies", "credits": "3"}
+{"module_code": "SZ0358", "found": false}
+{"module_code": "SZ0359", "found": true, "title": "Deutsch als Fremdsprache B2.2 - Einstieg ins Unternehmen", "title_en": "German as a Foreign Language B2.2 - Start at Companies", "credits": "3"}
+{"module_code": "SZ0403", "found": true, "title": "Englisch - Academic Presentation Skills C1 - C2", "title_en": "English - Academic Presentation Skills C1 - C2", "credits": "3"}
+{"module_code": "SZ0404", "found": true, "title": "Englisch - English for Architects C1", "title_en": "English - English for Architects C1", "credits": "3"}
+{"module_code": "SZ0406", "found": true, "title": "Englisch - Writing Academic Research Papers C2", "title_en": "English - Writing Academic Research Papers C2", "credits": "3"}
+{"module_code": "SZ04103", "found": true, "title": "Englisch - English for Computer Science and the Tech Industry C1", "title_en": "English - English for Computer Science and the Tech Industry C1", "credits": "3"}
+{"module_code": "SZ04105", "found": true, "title": "Englisch - English Grammar Advanced C1", "title_en": "English - English Grammar Advanced C1", "credits": "3"}
+{"module_code": "SZ04107", "found": true, "title": "Englisch - Key Issues in Business and Technology B2 + C1", "title_en": "English - Key Issues in Business and Technology B2 + C1", "credits": "3"}
+{"module_code": "SZ04108", "found": true, "title": "Englisch - Professional English for Business and Technology C1", "title_en": "English - Professional English for Business and Technology C1", "credits": "3"}
+{"module_code": "SZ0411", "found": true, "title": "Englisch - Management and Shakespeare C1", "title_en": "English - Management and Shakespeare C1", "credits": "3"}
+{"module_code": "SZ04110", "found": true, "title": "Englisch - English for Technical Purposes C1", "title_en": "English - English for Technical Purposes C1", "credits": "3"}
+{"module_code": "SZ04111", "found": true, "title": "Englisch - Selected Readings in Popular Science B2+C1", "title_en": "English - Selected Readings in Popular Science B2+C1", "credits": "3"}
+{"module_code": "SZ0414", "found": true, "title": "Englisch - Intercultural Communication C1", "title_en": "English - Intercultural Communication C1", "credits": "3"}
+{"module_code": "SZ0418", "found": true, "title": "Englisch - English Through Cinema C1", "title_en": "English - English Through Cinema C1", "credits": "2"}
+{"module_code": "SZ0421", "found": true, "title": "Englisch - English Writing for Social Scientists C2", "title_en": "English - English Writing for Social Scientists C2", "credits": "3"}
+{"module_code": "SZ0425", "found": true, "title": "Englisch - Introduction to Academic Writing C1", "title_en": "English - Introduction to Academic Writing C1", "credits": "3"}
+{"module_code": "SZ0427", "found": true, "title": "Englisch - Academic Writing C2", "title_en": "English - Academic Writing C2", "credits": "3"}
+{"module_code": "SZ0430", "found": true, "title": "Englisch - English in Science and Technology C1", "title_en": "English - English in Science and Technology C1", "credits": "3"}
+{"module_code": "SZ0442", "found": true, "title": "Englisch - The Science of Science Fiction C1", "title_en": "English - The Science of Science Fiction C1", "credits": "3"}
+{"module_code": "SZ0453", "found": true, "title": "Englisch - Scientific Presentation and Writing C2", "title_en": "English - Scientific Presentation and Writing C2", "credits": "3"}
+{"module_code": "SZ0458", "found": true, "title": "Englisch - Literature, Technology and Society C1", "title_en": "English - Literature, Technology and Society C1", "credits": "5"}
+{"module_code": "SZ0471", "found": true, "title": "Englisch - Intensive Thesis Writers' Workshop C2", "title_en": "English - Intensive Thesis Writers' Workshop C2", "credits": "3"}
+{"module_code": "SZ0480", "found": true, "title": "Englisch - Controversial Topics in Science and Technology C1", "title_en": "English - Controversial Topics in Science and Technology C1", "credits": "3"}
+{"module_code": "SZ0488", "found": true, "title": "Englisch - Gateway to English Master's C1", "title_en": "English - Gateway to English Master's C1", "credits": "3"}
+{"module_code": "SZ0495", "found": true, "title": "Englisch - English Conversation Partners Program B1-C1+", "title_en": "English - English Conversation Partners Program B1-C1+", "credits": "2"}
+{"module_code": "SZ0497", "found": true, "title": "Englisch - Creative Writing C1: Introduction to Narrative Strategies and Literary Forms\t ", "title_en": "English - Creative Writing C1: Introduction to Narrative Strategies and Literary Forms\t ", "credits": "3"}
+{"module_code": "SZ0501", "found": true, "title": "Französisch A1.1", "title_en": "French A1.1", "credits": "3"}
+{"module_code": "SZ0502", "found": true, "title": "Französisch A1.2", "title_en": "French A1.2", "credits": "3"}
+{"module_code": "SZ0503", "found": true, "title": "Französisch A2.1", "title_en": "French A2.1", "credits": "3"}
+{"module_code": "SZ0504", "found": true, "title": "Französisch A2.2", "title_en": "French A2.2", "credits": "3"}
+{"module_code": "SZ0505", "found": true, "title": "Französisch B1.1", "title_en": "French B1.1", "credits": "3"}
+{"module_code": "SZ05061", "found": true, "title": "Französisch B1.2", "title_en": "French B1.2", "credits": "3"}
+{"module_code": "SZ0507", "found": true, "title": "Französisch B2 - Le français pour la profession", "title_en": "French B2 - French for the profession", "credits": "3"}
+{"module_code": "SZ0511", "found": true, "title": "Französisch B2/C1 - La France actuelle", "title_en": "French B2/C1 - France currently", "credits": "3"}
+{"module_code": "SZ0514", "found": true, "title": "Französisch B2 - Cours de conversation", "title_en": "French B2 - Communication Course", "credits": "3"}
+{"module_code": "SZ0517", "found": true, "title": "Französisch B2 - Cours de préparation à un échange universitaire", "title_en": "French B2 - Preparation Course for University Exchange", "credits": "3"}
+{"module_code": "SZ0522", "found": true, "title": "Französisch A1.1 + A1.2", "title_en": "French A1.1 + A1.2", "credits": "6"}
+{"module_code": "SZ0527", "found": true, "title": "Französisch A2.1 + A2.2", "title_en": "French A2.1 + A2.2", "credits": "6"}
+{"module_code": "SZ0528", "found": true, "title": "Französisch C1 - s'exprimer à l'écrit comme à l'oral\t", "title_en": "French C1 - oral and written expression", "credits": "3"}
+{"module_code": "SZ0601", "found": true, "title": "Italienisch A1.1 + A1.2 - Intensiv", "title_en": "Italian A1.1 + A1.2 - Intensive", "credits": "6"}
+{"module_code": "SZ0602", "found": true, "title": "Italienisch A1.1", "title_en": "Italian A1.1", "credits": "3"}
+{"module_code": "SZ0605", "found": true, "title": "Italienisch A1.2", "title_en": "Italian A1.2", "credits": "3"}
+{"module_code": "SZ0606", "found": true, "title": "Italienisch A2.1", "title_en": "Italian A2.1", "credits": "3"}
+{"module_code": "SZ0607", "found": true, "title": "Italienisch A2.1 + A2.2 - Intensiv", "title_en": "Italian A2.1 + A2.2 - Intensive", "credits": "6"}
+{"module_code": "SZ0608", "found": true, "title": "Italienisch A2.2", "title_en": "Italian A2.2", "credits": "3"}
+{"module_code": "SZ0609", "found": true, "title": "Italienisch B1.1", "title_en": "Italian B1.1", "credits": "3"}
+{"module_code": "SZ06091", "found": true, "title": "Italienisch B1.2", "title_en": "Italian B1.2", "credits": "3"}
+{"module_code": "SZ0618", "found": true, "title": "Italienisch B2.1", "title_en": "Italian B2.1", "credits": "3"}
+{"module_code": "SZ0620", "found": true, "title": "Italienisch B2.2", "title_en": "Italian B2.2", "credits": "3"}
+{"module_code": "SZ0632", "found": true, "title": "Italienisch B1/B2 – Grammatica compatta ", "title_en": "Italian B1/B2 – Grammar Compact", "credits": "3"}
+{"module_code": "SZ0705", "found": true, "title": "Japanisch A1.1", "title_en": "Japanese A1.1", "credits": "3"}
+{"module_code": "SZ07052", "found": true, "title": "Japanisch A1.1 + A1.2", "title_en": "Japanese A1.1 + A1.2", "credits": "6"}
+{"module_code": "SZ0706", "found": true, "title": "Japanisch A1.2", "title_en": "Japanese A1.2", "credits": "3"}
+{"module_code": "SZ0707", "found": true, "title": "Japanisch A1.3", "title_en": "Japanese A1.3", "credits": "3"}
+{"module_code": "SZ0708", "found": true, "title": "Japanisch A2.1", "title_en": "Japanese A2.1", "credits": "3"}
+{"module_code": "SZ0709", "found": true, "title": "Japanisch A1.4", "title_en": "Japanese A1.4", "credits": "3"}
+{"module_code": "SZ0711", "found": true, "title": "Japanisch A2 Kommunikation", "title_en": "Japanese A2 Communication Course", "credits": "3"}
+{"module_code": "SZ0716", "found": true, "title": "Japanisch A2.3 + A2.4 ", "title_en": "Japanese A2.3 + A2.4", "credits": "6"}
+{"module_code": "SZ0717", "found": true, "title": "Japanisch B1 Kommunikation", "title_en": "Japanese B1 Communication", "credits": "3"}
+{"module_code": "SZ0718", "found": true, "title": "Japanisch A1.3 + A1.4", "title_en": "Japanese A1.3 + A1.4", "credits": "6"}
+{"module_code": "SZ0719", "found": true, "title": "Japanisch A2.1 + A2.2", "title_en": "Japanese A2.1 + A2.2", "credits": "6"}
+{"module_code": "SZ0721", "found": true, "title": "Japanisch B1.2", "title_en": "Japanese B1.2", "credits": "3"}
+{"module_code": "SZ0801", "found": true, "title": "Portugiesisch A1", "title_en": "Portuguese A1", "credits": "3"}
+{"module_code": "SZ0806", "found": true, "title": "Portugiesisch A2.1", "title_en": "Portuguese A2.1", "credits": "3"}
+{"module_code": "SZ0807", "found": true, "title": "Portugiesisch A2.2", "title_en": "Portuguese A2.2", "credits": "3"}
+{"module_code": "SZ0808", "found": true, "title": "Portugiesisch B1.2", "title_en": "Portuguese B1.2", "credits": "3"}
+{"module_code": "SZ0809", "found": true, "title": "Portugiesisch B1.1", "title_en": "Portuguese B1.1", "credits": "3"}
+{"module_code": "SZ0818", "found": true, "title": "Portugiesisch - Português para hispanofalantes A1", "title_en": "Portuguese - Portuguese for Spanish Speakers A1", "credits": "3"}
+{"module_code": "SZ0819", "found": true, "title": "Portugiesisch - Português para hispanofalantes A2", "title_en": "Portuguese - Portuguese for Spnish Speakers A2", "credits": "3"}
+{"module_code": "SZ1001", "found": true, "title": "Schwedisch A1", "title_en": "Swedish A1", "credits": "3"}
+{"module_code": "SZ1002", "found": true, "title": "Schwedisch A2", "title_en": "Swedish A2", "credits": "3"}
+{"module_code": "SZ1003", "found": true, "title": "Schwedisch B1", "title_en": "Swedish B1", "credits": "3"}
+{"module_code": "SZ1004", "found": true, "title": "Schwedisch B2", "title_en": "Swedish B2", "credits": "3"}
+{"module_code": "SZ1102", "found": true, "title": "EuroTeQ Intercultural Workshop – Intercultural competencies for working in multicultural teams", "title_en": "EuroTeQ Intercultural Workshop – Intercultural competencies for working in multicultural teams", "credits": "1"}
+{"module_code": "SZ1202", "found": true, "title": "Spanisch A2.1", "title_en": "Spanish A2.1", "credits": "3"}
+{"module_code": "SZ1203", "found": true, "title": "Spanisch A2.2", "title_en": "Spanish A2.2", "credits": "3"}
+{"module_code": "SZ12031", "found": true, "title": "Spanisch A2.1 + A2.2", "title_en": "Spanish A2.1 + A2.2", "credits": "6"}
+{"module_code": "SZ1216", "found": true, "title": "Spanisch B1.2", "title_en": "Spanish B1.2", "credits": "3"}
+{"module_code": "SZ1217", "found": true, "title": "Spanisch B2.2", "title_en": "Spanish B2.2", "credits": "3"}
+{"module_code": "SZ1218", "found": true, "title": "Spanisch B1.1", "title_en": "Spanish B1.1", "credits": "3"}
+{"module_code": "SZ1219", "found": true, "title": "Spanisch B2.1", "title_en": "Spanish B2.1", "credits": "3"}
+{"module_code": "SZ1225", "found": true, "title": "Spanisch B1.1 + B1.2", "title_en": "Spanish B1.1 + B1.2", "credits": "6"}
+{"module_code": "SZ1227", "found": true, "title": "Spanisch C1.1", "title_en": "Spanish C1.1", "credits": "3"}
+{"module_code": "SZ1231", "found": true, "title": "Spanisch A2 plus - Sicherheit in Wortschatz und Grammatik", "title_en": "Spanish A2 plus - Writing and Grammar Skills", "credits": "3"}
+{"module_code": "SZ1234", "found": true, "title": "Spanisch C1.1 - Más allá de los límites", "title_en": "Spsnish C1.1", "credits": "3"}
+{"module_code": "SZ1237", "found": true, "title": "Spanisch A1.1", "title_en": "Spanish A1.1", "credits": "3"}
+{"module_code": "SZ1238", "found": true, "title": "Spanisch A1.2", "title_en": "Spanish A1.2", "credits": "3"}
+{"module_code": "SZ1239", "found": true, "title": "Spanisch A1.1 + A1.2", "title_en": "Spanish A1.1 + A1.2", "credits": "6"}
+{"module_code": "SZ1304", "found": true, "title": "Hebräisch A1.1", "title_en": "Hebrew A1.1", "credits": "3"}
+{"module_code": "SZ1402", "found": true, "title": "Türkisch A2.1", "title_en": "Turkish A2.1", "credits": "3"}
+{"module_code": "SZ1404", "found": true, "title": "Türkisch A1.1", "title_en": "Turkish A1.1", "credits": "3"}
+{"module_code": "SZ1405", "found": true, "title": "Türkisch A1.2", "title_en": "Turkish A1.2", "credits": "3"}
+{"module_code": "SZ1408", "found": true, "title": "Türkisch - Kommunikation A2", "title_en": "Turkish - Communication A2", "credits": "1"}
+{"module_code": "SZ1501", "found": true, "title": "Dänisch A1", "title_en": "Danish A1", "credits": "3"}
+{"module_code": "SZ1502", "found": true, "title": "Dänisch A2", "title_en": "Danish A2", "credits": "3"}
+{"module_code": "SZ1601", "found": true, "title": "Niederländisch A1", "title_en": "Dutch A1", "credits": "3"}
+{"module_code": "SZ1602", "found": true, "title": "Niederländisch A2", "title_en": "Dutch A2", "credits": "3"}
+{"module_code": "SZ1701", "found": true, "title": "Norwegisch A1", "title_en": "Norwegian A1", "credits": "3"}
+{"module_code": "SZ1702", "found": true, "title": "Norwegisch A2", "title_en": "Norwegian A2", "credits": "3"}
+{"module_code": "SZ1804", "found": true, "title": "Koreanisch A2.1", "title_en": "Korean A2.1", "credits": "3"}
+{"module_code": "SZ1805", "found": true, "title": "Koreanisch A2.2", "title_en": "Korean A2.2", "credits": "3"}
+{"module_code": "SZ1808", "found": true, "title": "Koreanisch A1.1", "title_en": "Korean A1.1", "credits": "3"}
+{"module_code": "SZ1809", "found": true, "title": "Koreanisch A1.2", "title_en": "Korean A1.2", "credits": "3"}
+{"module_code": "SZ1810", "found": true, "title": "Koreanisch B1.1", "title_en": "Korean B1.1", "credits": "3"}
+{"module_code": "SZ1814", "found": true, "title": "Koreanisch: Korean Conversation Practice for Intermediate level", "title_en": "Korean: Korean Conversation Practice for Intermediate level", "credits": "1"}
+{"module_code": "WI000021", "found": true, "title": "Volkswirtschaftslehre I - Mikroökonomie", "title_en": "Economics I - Microeconomics", "credits": "6"}
+{"module_code": "WI000027", "found": true, "title": "Wirtschaftsprivatrecht I (inkl. jurist. Fallbearb.)", "title_en": "German Business Law I", "credits": "6"}
+{"module_code": "WI000030", "found": true, "title": "Wirtschaftsprivatrecht II (inkl. jurist. Fallbearb.)", "title_en": "German Business Law II", "credits": "6"}
+{"module_code": "WI000233", "found": false}
+{"module_code": "WI000258", "found": true, "title": "Empirical Research in Economics and Management", "title_en": "Empirical Research in Economics and Management", "credits": "6"}
+{"module_code": "WI000729", "found": true, "title": "Grundlagen der Betriebswirtschaftslehre 2 (Nebenfach)", "title_en": "Foundations of Business Administration 2", "credits": "3"}
+{"module_code": "WI000739", "found": true, "title": "Consumer Behavior", "title_en": "Consumer Behavior", "credits": "6"}
+{"module_code": "WI000813", "found": true, "title": "Technology Entrepreneurship Lab", "title_en": "Technology Entrepreneurship Lab", "credits": "6"}
+{"module_code": "WI000969", "found": true, "title": "Entrepreneurship für Wirtschaftsinformatiker", "title_en": "Entrepreneurship for Students of Information Systems", "credits": "3"}
+{"module_code": "WI000977", "found": false}
+{"module_code": "WI000984", "found": true, "title": "Entrepreneurship", "title_en": "Entrepreneurship", "credits": "3"}
+{"module_code": "WI001028", "found": false}
+{"module_code": "WI001083", "found": true, "title": "Controlling", "title_en": "Controlling", "credits": "6"}
+{"module_code": "WI001088", "found": false}
+{"module_code": "WI001090", "found": false}
+{"module_code": "WI001141", "found": true, "title": "Principled Entrepreneurial Decisions", "title_en": "Principled Entrepreneurial Decisions", "credits": "6"}
+{"module_code": "WI001185", "found": false}
+{"module_code": "WI001192", "found": true, "title": "Evidenzbasierte Entscheidungen auf der Grundlage von Big Data Analytics", "title_en": "Evidence Based Decisions Using Big Data Analytics", "credits": "6"}
+{"module_code": "WI001195", "found": false}
+{"module_code": "WI001198", "found": true, "title": "Communication Skills", "title_en": "Communication Skills", "credits": "3"}
+{"module_code": "WI001214", "found": false}
+{"module_code": "WI001231", "found": true, "title": "Leadership and Strategy in the 21st Century ", "title_en": "Leadership and Strategy in the 21st Century ", "credits": "3"}
+{"module_code": "WI001291", "found": true, "title": "Competition Law and Entrepreneurial Strategies", "title_en": "Competition Law and Entrepreneurial Strategies", "credits": "6"}
+{"module_code": "WI200541", "found": false}
+{"module_code": "WI900005", "found": false}
+{"module_code": "WIB01811", "found": true, "title": "Advanced Seminar Innovation & Entrepreneurship: Current Issues in Technology Management", "title_en": "Advanced Seminar Innovation & Entrepreneurship: Current Issues in Technology Management", "credits": "6"}
+{"module_code": "WIB01832", "found": false}
+{"module_code": "WIB26001", "found": false}
+{"module_code": "WIB26004", "found": false}
+{"module_code": "WIB26995", "found": false}
+{"module_code": "WZ0019", "found": false}
+{"module_code": "WZ0144", "found": false}
+{"module_code": "WZ0332", "found": false}
+{"module_code": "WZ0402", "found": true, "title": "Strukturbioinformatik", "title_en": "Structural Bioinformatics", "credits": "5"}
+{"module_code": "WZ0453", "found": true, "title": "Methoden der Proteinbiochemie", "title_en": "Methods in Protein Biochemistry", "credits": "2"}
+{"module_code": "WZ0601", "found": false}
+{"module_code": "WZ0700", "found": false}
+{"module_code": "WZ0812", "found": true, "title": "Kulturelle Kompetenz: Chor- und Orchester", "title_en": "Cultural Competence: Choir and Orchestra", "credits": "3"}
+{"module_code": "WZ1339", "found": false}
+{"module_code": "WZ2002", "found": true, "title": "Einführung in die Genetik", "title_en": "Introduction to Genetics", "credits": "5"}
+{"module_code": "WZ2016", "found": true, "title": "Proteine: Struktur, Funktion und Engineering", "title_en": "Proteins: Structure, Function, and Engineering", "credits": "3"}
+{"module_code": "WZ2033", "found": false}
+{"module_code": "WZ2048", "found": false}
+{"module_code": "WZ2235", "found": true, "title": "Modellierung und Simulation biologischer Makromoleküle", "title_en": "Modelling and Simulation of Biological Macromolecules", "credits": "3"}
+{"module_code": "WZ2297", "found": true, "title": "Praktikum Protein- und Wirkstoffmodellierung", "title_en": "Protein and Drug Design", "credits": "3"}
+{"module_code": "WZ2372", "found": false}
+{"module_code": "WZ2420", "found": false}
+{"module_code": "WZ2457", "found": true, "title": "Neurobiologie", "title_en": "Neurobiology", "credits": "3"}
+{"module_code": "WZ2595", "found": true, "title": "Angewandte Molekulare Biotechnologie", "title_en": "Applied Molecular Biotechnology", "credits": "5"}
+{"module_code": "WZ2621", "found": false}
+{"module_code": "WZ2646", "found": false}
+{"module_code": "WZ3010", "found": true, "title": "Grundlagen der Immunologie", "title_en": "Introduction to Immunology", "credits": "3"}
+{"module_code": "WZ3011", "found": true, "title": "Grundlagen der Immunologie (für Ernährungswissenschaft)", "title_en": "Introduction to Immunology (for Nutritional Sciences)", "credits": "5"}
+{"module_code": "WZ5029", "found": false}
+{"module_code": "WZ5039", "found": true, "title": "Molekulare Biotechnologie", "title_en": "Molecular Biotechnology", "credits": "3"}
+{"module_code": "WZ5121", "found": false}
+{"module_code": "WZ5162", "found": false}
+{"module_code": "WZ5231", "found": false}
+{"module_code": "WZ5293", "found": false}
+{"module_code": "WZ5315", "found": false}
+{"module_code": "WZ5322", "found": false}
+{"module_code": "WZ5426", "found": false}
+{"module_code": "WZ8001", "found": false}
+{"module_code": "WZ8008", "found": false}
+{"module_code": "WZ8057", "found": false}
+{"module_code": "WZ8063", "found": false}
+{"module_code": "SZ0337", "found": true, "title": "Deutsch als Fremdsprache A1.1", "title_en": "German as a Foreign Language A1.1", "credits": "4"}
+{"module_code": "IN0015", "found": true, "title": "Diskrete Strukturen", "title_en": "Discrete Structures", "credits": "8"}

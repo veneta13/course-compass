@@ -57,9 +57,32 @@ CREATE TABLE IF NOT EXISTS fetch_errors (
   PRIMARY KEY (course_id, resource)
 );
 
+CREATE TABLE IF NOT EXISTS tum_modules (
+    module_code TEXT PRIMARY KEY,
+    title TEXT,
+    title_en TEXT,
+    credits DOUBLE PRECISION CHECK (credits >= 0)
+);
+
+-- Module codes of each course: the module nodes of its curriculum positions,
+-- plus codes written in its title such as "(IN2361)".
+CREATE OR REPLACE VIEW course_module_codes AS
+SELECT c.course_id, upper(btrim(d #>> '{}')) AS module_code
+FROM courses AS c, jsonb_path_query(c.curriculum_json, 'strict $.**.designation') AS d
+WHERE upper(btrim(d #>> '{}')) ~ '^[A-Z]{2,4}[0-9]{4,7}[A-Z]?$'
+UNION
+SELECT c.course_id, m[1]
+FROM courses AS c,
+     regexp_matches(concat_ws(' ', c.title, c.title_en, c.title_de), '\m([A-Z]{2,4}[0-9]{4,7}[A-Z]?)\M', 'g') AS m;
+
+CREATE TABLE IF NOT EXISTS course_module_ects (
+    course_id BIGINT PRIMARY KEY REFERENCES courses(course_id) ON DELETE CASCADE,
+    ects DOUBLE PRECISION NOT NULL
+);
+
 CREATE OR REPLACE VIEW course_catalog AS
 SELECT c.course_id, c.semester_id, c.number, c.title,
-       c.title_de, c.title_en, c.ects, c.course_type,
+       c.title_de, c.title_en, COALESCE(c.ects, e.ects) AS ects, c.course_type,
        c.organisation, c.lecturers, c.languages, c.sws,
        c.examination_method, c.registration_info,
        (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
@@ -71,7 +94,8 @@ SELECT c.course_id, c.semester_id, c.number, c.title,
        (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
         AND t.field='previousKnowledge' AND t.language='en') AS prerequisites_en,
        c.detail_fetched_at
-FROM courses c;
+FROM courses c
+LEFT JOIN course_module_ects e ON e.course_id = c.course_id;
 
 CREATE TABLE IF NOT EXISTS course_degrees (
     course_id BIGINT NOT NULL

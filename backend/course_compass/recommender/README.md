@@ -65,7 +65,7 @@ On a machine with 16 GB of RAM or more, `REC_CHAT_MODEL=llama3.1:8b` gives somew
 
 | Message or symptom | What to do |
 |---|---|
-| `Ollama isn't running` | `brew services start ollama` (macOS) or `ollama serve` (Linux) |
+| `Ollama isn't running` | `brew services start ollama` (macOS), start the Ollama app (Windows), or `ollama serve` |
 | `The Ollama model '…' isn't downloaded` | `ollama pull <model>` |
 | `No courses for degree '…'` | Run `build`, and check that `DATABASE_URL` points at the database with the courses |
 | The first answer for a new text takes 10–30 s | Expected: the model reads the text once, then it's cached. A running `enrich` makes it slower, because requests wait in line. |
@@ -115,7 +115,7 @@ All weights and thresholds are in [config.py](config.py).
 | Topic | Status |
 |---|---|
 | Semesters | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one. |
-| ECTS and assessment types | `courses.ects` and `courses.examination_method` are almost empty. Until they're imported, the format term uses the LLM's reading of the description, and the semester plan can't check the ECTS target. If they end up in another table, change `COURSES_SQL` in [items.py](items.py). |
+| ECTS and assessment types | ECTS come from the module handbook (`course_module_ects`, joined in `COURSES_SQL` in [items.py](items.py)); 717 of 868 items have them. `courses.examination_method` is almost empty, so the format term uses the LLM's reading of the description. |
 | Workload and rating | No data yet, so both count as neutral. They switch on when reviews have workloads and ratings. |
 | Priorities from the text | The 3B model sometimes misreads them, e.g. "I'm not good at math" read as "low workload: top priority". An explicit "What matters most?" control in the UI, sent as `priorities`, is more reliable. |
 | Speed | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`. |
@@ -123,7 +123,7 @@ All weights and thresholds are in [config.py](config.py).
 ## Notes for the frontend
 
 - `review_summary` is always `null` for now. `RecommendationCard` and `CourseDetailPage` read `course.review_summary.oneLiner` and crash on `null`.
-- `ects` and `workload` are `null` for most courses until ECTS are imported, so the card shows "null ECTS".
+- `ects` is `null` for courses whose module isn't in the handbook, and `workload` until reviews report it.
 - `profile_insights` calls the LLM for every new text. Asking only when the student has finished typing (a button, or when the text field loses focus) avoids a queue of half-typed texts.
 
 ## Tests
