@@ -20,7 +20,7 @@ You need Python 3.10 or newer and a running PostgreSQL server. The frontend also
 
 3. Fill the database. Either restore the shared dump, or create the tables and import the data yourself.
 
-   **Restore the dump (quickest).** `database/dumps/tum_courses_with_grades.dump` contains the TUMonline courses of winter semester 2026/27 for ten degree programs, plus the TUM Info grade statistics. Restore it into a new, empty database:
+   **Restore the dump (quickest).** `database/dumps/tum_courses_with_grades.dump` contains the TUMonline courses of winter semester 2026/27 for ten degree programs, plus the TUM Info grade statistics and the tum-rating.de student reviews. Restore it into a new, empty database:
 
    ```
    createdb course_compass

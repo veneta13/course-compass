@@ -261,6 +261,13 @@ ALTER TABLE reviews ADD COLUMN IF NOT EXISTS rating SMALLINT CHECK (rating BETWE
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS workload TEXT CHECK (workload IN ('light', 'medium', 'heavy'));
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS semester TEXT;
 
+-- Set on reviews copied from tum-rating.de by importers/tum_rating_reviews.py,
+-- which replaces those copies on every run.
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS tum_rating_review_id TEXT
+    REFERENCES tum_rating_reviews(review_id) ON DELETE CASCADE;
+CREATE UNIQUE INDEX IF NOT EXISTS reviews_tum_rating_review_idx
+    ON reviews(tum_rating_review_id);
+
 CREATE INDEX IF NOT EXISTS idx_reviews_course_id ON reviews(course_id);
 
 -- Screenshots of official grade statistics uploaded by students. Someone (or a
