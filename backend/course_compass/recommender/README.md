@@ -101,7 +101,7 @@ await profile_insights(profile)                                       # POST /ap
    | format | share of stated preferences the course meets: project vs. exam, math, programming | 0.20 |
    | readiness | prerequisite topics covered by the transcript: good grade 1, grade 3.5 or worse 0.5, nothing 0 | 0.15 |
    | grades | pass rate and average grade of the last endterm exams, small exams pulled to the average | 0.10 |
-   | workload | hours students report compared with the ECTS | 0.10 |
+   | workload | the workload students report in reviews (light, medium, heavy) | 0.10 |
    | rating | average star rating, pulled to the overall average when there are few ratings | 0.05 |
 
    The student's priorities multiply the weights: not important ×0, normal ×1, important ×2, top priority ×5. A term the student gave no input for (e.g. no transcript) gets weight 0. A course without data for a term gets the neutral 0.5; for interest, a course without a description gets the median. A clash with a fixed commitment subtracts 0.15.
@@ -116,14 +116,14 @@ All weights and thresholds are in [config.py](config.py).
 |---|---|
 | Semesters | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one. |
 | ECTS and assessment types | `courses.ects` and `courses.examination_method` are almost empty. Until they're imported, the format term uses the LLM's reading of the description, and the semester plan can't check the ECTS target. If they end up in another table, change `COURSES_SQL` in [items.py](items.py). |
-| Workload and rating | No data yet, so both count as neutral. They switch on when reviews have hours and ratings. |
+| Workload and rating | No data yet, so both count as neutral. They switch on when reviews have workloads and ratings. |
 | Priorities from the text | The 3B model sometimes misreads them, e.g. "I'm not good at math" read as "low workload: top priority". An explicit "What matters most?" control in the UI, sent as `priorities`, is more reliable. |
 | Speed | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`. |
 
 ## Notes for the frontend
 
 - `review_summary` is always `null` for now. `RecommendationCard` and `CourseDetailPage` read `course.review_summary.oneLiner` and crash on `null`.
-- `ects` and `workload_hours_per_week` are `null` for most courses until ECTS are imported, so the card shows "null ECTS".
+- `ects` and `workload` are `null` for most courses until ECTS are imported, so the card shows "null ECTS".
 - `profile_insights` calls the LLM for every new text. Asking only when the student has finished typing (a button, or when the text field loses focus) avoids a queue of half-typed texts.
 
 ## Tests

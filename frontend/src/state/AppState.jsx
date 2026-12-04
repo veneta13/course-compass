@@ -27,7 +27,6 @@ const EMPTY_PROFILE = {
     // Recommendation inputs
     interestText: '',
     targetEcts: 30,
-    maxHoursPerWeek: null,
     languagePref: 'any',
     files: [],
     completedCourses: [],

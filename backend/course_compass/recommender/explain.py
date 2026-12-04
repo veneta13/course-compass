@@ -77,12 +77,11 @@ def reasons(ev: Evaluation) -> list[dict]:
                     + (f" with an average of {avg:.1f}" if avg else "") + ".",
             "sources": ["grade statistics (TUM Info)"],
         })
-    if (s.get("workload") or 0) >= 0.75 and item.reported_hours is not None:
+    if (s.get("workload") or 0) >= 0.75 and item.reported_workload:
         add("workload", {
             "title": "Manageable workload",
-            "short": f"Students report about {item.reported_hours:.0f} h per week.",
-            "text": f"Students report about {item.reported_hours:.0f} hours per week, "
-                    f"no more than its {item.ects:g} ECTS suggest.",
+            "short": f"Students call the workload {item.reported_workload}.",
+            "text": f"Most reviewers call the workload {item.reported_workload}.",
             "sources": ["student reviews"],
         })
     if (s.get("rating") or 0) >= 0.7 and item.rating_average is not None:

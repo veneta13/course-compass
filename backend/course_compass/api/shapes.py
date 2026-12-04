@@ -7,10 +7,6 @@ from decimal import Decimal
 LANGUAGE_NAMES = {"EN": "English", "DE": "German", "FR": "French", "ES": "Spanish", "IT": "Italian"}
 BAND_KEYS = ("very_good", "good", "satisfactory", "sufficient", "failed")
 
-# One ECTS is about 30 hours of work, spread over a 14-week lecture period.
-HOURS_PER_ECTS = 30
-LECTURE_WEEKS = 14
-
 
 def num(value):
     """asyncpg returns NUMERIC as Decimal, which JSON can't encode."""
@@ -85,8 +81,7 @@ def course_summary(row, grades_row=None, rating_row=None) -> dict:
         "language": language_name(row["languages"]),
         "assessment_type": row["examination_method"],
         "exam_style": exam_style(row["examination_method"], row["course_type"]),
-        # Estimated from the ECTS until students report hours in reviews.
-        "workload_hours_per_week": round(ects * HOURS_PER_ECTS / LECTURE_WEEKS) if ects else None,
+        "workload": rating_row["workload"] if rating_row else None,
         "module_description": first_text(row["content_en"], row["objectives_en"], row["content_de"]),
         "topics": [],
         "degree_groups": [],
@@ -103,7 +98,7 @@ def review(row) -> dict:
         "review_id": row["review_id"],
         "course_id": str(row["course_id"]),
         "rating": row["rating"],
-        "workload_hours": num(row["workload_hours"]),
+        "workload": row["workload"],
         "semester": row["semester"],
         "review_text": row["review_text"],
         "created_at": row["created_at"].date().isoformat(),

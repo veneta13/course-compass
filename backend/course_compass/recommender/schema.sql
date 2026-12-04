@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS rec_items (
     grade_stats        JSONB,                   -- summary of recent endterm exams, NULL without data
     rating_average     DOUBLE PRECISION,        -- NULL until reviews have ratings
     rating_count       INTEGER NOT NULL DEFAULT 0,
-    reported_hours     DOUBLE PRECISION,        -- hours per week from reviews, NULL until available
+    reported_workload  TEXT,                    -- 'light', 'medium' or 'heavy': what reviews say most, NULL until available
     text_hash          TEXT NOT NULL,           -- changes when the texts change
 
     -- Filled by `python -m course_compass.recommender enrich` (Ollama).
@@ -38,6 +38,9 @@ CREATE TABLE IF NOT EXISTS rec_items (
     attributes_hash    TEXT,                    -- text_hash the attributes were made from
     built_at           TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Tables built before reported_workload existed.
+ALTER TABLE rec_items ADD COLUMN IF NOT EXISTS reported_workload TEXT;
 
 -- Which degrees an item counts toward, and in which areas.
 CREATE TABLE IF NOT EXISTS rec_item_degrees (

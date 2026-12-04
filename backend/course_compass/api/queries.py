@@ -58,24 +58,28 @@ DISTRIBUTIONS_SQL = f"""
     ORDER BY d.year, d.semester, d.exam_type
 """
 
+# Also the workload most reviewers chose; on a tie, the lighter one.
 RATINGS_SQL = """
-    SELECT course_id, AVG(rating) AS average, COUNT(rating)::INT AS count
+    SELECT course_id, AVG(rating) AS average, COUNT(rating)::INT AS count,
+           (ARRAY['light', 'medium', 'heavy'])[
+               MODE() WITHIN GROUP (ORDER BY array_position(ARRAY['light', 'medium', 'heavy'], workload))
+           ] AS workload
     FROM reviews
     WHERE course_id = ANY($1::BIGINT[])
     GROUP BY course_id
 """
 
 REVIEWS_SQL = """
-    SELECT review_id, course_id, rating, workload_hours, semester, review_text, created_at
+    SELECT review_id, course_id, rating, workload, semester, review_text, created_at
     FROM reviews
     WHERE course_id = $1
     ORDER BY created_at DESC
 """
 
 INSERT_REVIEW_SQL = """
-    INSERT INTO reviews (course_id, rating, workload_hours, semester, review_text)
+    INSERT INTO reviews (course_id, rating, workload, semester, review_text)
     VALUES ($1, $2, $3, $4, $5)
-    RETURNING review_id, course_id, rating, workload_hours, semester, review_text, created_at
+    RETURNING review_id, course_id, rating, workload, semester, review_text, created_at
 """
 
 INSERT_GRADE_UPLOAD_SQL = """

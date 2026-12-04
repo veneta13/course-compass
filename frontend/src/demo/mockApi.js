@@ -3,7 +3,7 @@
 // docs/frontend-api.md, backed by the fixtures in this folder. Contributions
 // (reviews, grade uploads) are kept in localStorage.
 import {COURSES, SAMPLE_CV_SKILLS, SAMPLE_TRANSCRIPT, SEED_REVIEWS} from './fixtures';
-import {gradeSummary, ratingSummary} from './stats';
+import {gradeSummary, ratingSummary, reportedWorkload} from './stats';
 import {profileInsights, recommend, scoreCourse} from './recommender';
 import {storage} from '../lib/storage';
 import {ApiError} from '../api/http';
@@ -31,7 +31,8 @@ function enrich(raw) {
     return {
         ...raw,
         grade_summary: gradeSummary(raw.distributions),
-        rating: ratingSummary(raw.review_stats, userReviews)
+        rating: ratingSummary(raw.review_stats, userReviews),
+        workload: reportedWorkload(raw.review_stats, userReviews),
     };
 }
 
@@ -45,7 +46,7 @@ function toSummary(c) {
         language: c.language,
         assessment_type: c.assessment_type,
         exam_style: c.exam_style,
-        workload_hours_per_week: c.workload_hours_per_week,
+        workload: c.workload,
         module_description: c.module_description,
         topics: c.topics,
         degree_groups: c.degree_groups,
@@ -93,7 +94,6 @@ function fromPayload(p) {
     return {
         interestText: p.interest_text,
         targetEcts: p.target_ects,
-        maxHoursPerWeek: p.max_hours_per_week,
         languagePref: p.language_pref,
         completedCourses: p.completed_courses.map((c) => ({
             id: c.module_id,

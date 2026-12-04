@@ -4,7 +4,6 @@ export function toProfilePayload(profile) {
     return {
         interest_text: profile.interestText,
         target_ects: profile.targetEcts ?? null,
-        max_hours_per_week: profile.maxHoursPerWeek ?? null,
         language_pref: profile.languagePref || 'any',
         completed_courses: profile.completedCourses.map(toCompletedCoursePayload),
         skills: profile.skills.map((skill) => skill.name),

@@ -2,7 +2,7 @@
 import {useEffect, useState} from 'react';
 import {CheckCircle2, ImageUp, X} from 'lucide-react';
 import {api} from '../api/client';
-import {formatSemester, plural} from '../lib/format';
+import {WORKLOADS, formatSemester, plural, workloadLabel} from '../lib/format';
 import {useFileDrop} from '../lib/useFileDrop';
 import {DropZone, Field, StarIcon} from './ui';
 
@@ -10,7 +10,7 @@ const SEMESTERS = ['SS2026', 'WS2025', 'SS2025', 'WS2024', 'SS2024', 'WS2023'];
 const DEFAULT_SEMESTER = 'WS2025';
 
 const MIN_REVIEW_LENGTH = 20;
-const EMPTY_REVIEW = {rating: 0, workload_hours: '', semester: DEFAULT_SEMESTER, review_text: ''};
+const EMPTY_REVIEW = {rating: 0, workload: '', semester: DEFAULT_SEMESTER, review_text: ''};
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -95,7 +95,7 @@ export function ReviewForm({courseId, onSubmitted}) {
         if (!valid) return;
         const saved = await submission.run(() => api.submitReview(courseId, {
             rating: review.rating,
-            workload_hours: review.workload_hours ? Number(review.workload_hours) : null,
+            workload: review.workload || null,
             semester: review.semester,
             review_text: review.review_text.trim(),
         }));
@@ -119,16 +119,11 @@ export function ReviewForm({courseId, onSubmitted}) {
                 <Field label="Semester you took it">
                     <SemesterSelect value={review.semester} onChange={(semester) => update({semester})}/>
                 </Field>
-                <Field label="Hours per week (optional)">
-                    <input
-                        type="number"
-                        min="0"
-                        max="60"
-                        value={review.workload_hours}
-                        onChange={(e) => update({workload_hours: e.target.value})}
-                        className="input"
-                        placeholder="e.g. 10"
-                    />
+                <Field label="Workload (optional)">
+                    <select value={review.workload} onChange={(e) => update({workload: e.target.value})} className="input">
+                        <option value="">Not sure</option>
+                        {WORKLOADS.map((level) => <option key={level} value={level}>{workloadLabel(level)}</option>)}
+                    </select>
                 </Field>
             </div>
             <div>

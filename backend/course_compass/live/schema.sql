@@ -258,7 +258,7 @@ CREATE TABLE IF NOT EXISTS reviews (
 -- Added for the review form in the frontend. ADD COLUMN IF NOT EXISTS lets
 -- setup_db upgrade databases that already have the table.
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS rating SMALLINT CHECK (rating BETWEEN 1 AND 5);
-ALTER TABLE reviews ADD COLUMN IF NOT EXISTS workload_hours NUMERIC(4, 1) CHECK (workload_hours >= 0);
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS workload TEXT CHECK (workload IN ('light', 'medium', 'heavy'));
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS semester TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_reviews_course_id ON reviews(course_id);

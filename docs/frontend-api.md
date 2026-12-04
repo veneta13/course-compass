@@ -54,7 +54,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
   "language": "English",
   "assessment_type": "Written exam (90 min)",
   "exam_style": "written",
-  "workload_hours_per_week": 9,
+  "workload": "medium",
   "module_description": "…",
   "topics": ["nlp", "transformers"],
   "degree_groups": ["Machine Learning and Analytics"],
@@ -72,7 +72,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 - `exam_style` is one of `written`, `oral`, `project` or `seminar`.
 - Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`. With the current data, `ects` and `exam_style` are often missing.
 - `exam_style` is read from TUMonline's free-text examination method.
-- `workload_hours_per_week` is estimated from the ECTS (30 hours per ECTS over 14 weeks) until reviews report hours.
+- `workload` is `light`, `medium` or `heavy`: the answer most reviews give (the lighter one on a tie), or `null` before any review says. It is independent of `ects`.
 - `offering.schedule` is empty, because lecture times aren't imported from TUMonline yet. The plan page then can't check clashes for that course.
 - `topics` and `degree_groups` are empty lists for now.
 - `rating.average` is `null` when there are no ratings.
@@ -120,7 +120,6 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
 {
   "interest_text": "I want to go deeper into NLP …",
   "target_ects": 24,
-  "max_hours_per_week": 35,
   "language_pref": "any",
   "completed_courses": [{ "module_id": "MA0911", "name": "Probability and Statistics", "ects": 6, "grade": 1.3, "semester": "WS2022", "course_type": "Lecture + exercise", "exam_style": "written" }],
   "skills": ["Python", "SQL"],
@@ -128,7 +127,7 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
 }
 ```
 
-`language_pref` is `any` or `english`. `max_hours_per_week` and `grade` may be `null`. `commitments` are the student's fixed weekly slots: the recommender should rank courses that clash with them lower and add a caution.
+`language_pref` is `any` or `english`. `grade` may be `null`. `commitments` are the student's fixed weekly slots: the recommender should rank courses that clash with them lower and add a caution.
 
 ### RecommendationResponse and Recommendation
 
@@ -143,7 +142,6 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
     "course_ids": ["IN2106-LLM", "IN2361", "IN2107-PML"],
     "ects": 21,
     "target_ects": 24,
-    "hours_per_week": 29,
     "clashes": 0,
     "note": "3 ECTS under your target and only one heavy course, …"
   }
@@ -207,16 +205,16 @@ This is the result of reading a transcript or CV. The backend extracts the text 
 `ReviewIn`:
 
 ```json
-{ "rating": 4, "workload_hours": 10, "semester": "WS2025", "review_text": "…" }
+{ "rating": 4, "workload": "medium", "semester": "WS2025", "review_text": "…" }
 ```
 
 - `rating` is a whole number from 1 to 5.
-- `workload_hours` may be `null`.
+- `workload` is `light`, `medium`, `heavy` or `null`.
 - `review_text` has at least 20 characters.
 
 `Review` is the saved `ReviewIn` plus `review_id`, `course_id` and `created_at` (`YYYY-MM-DD`).
 
-`reviews` has `rating`, `workload_hours` and `semester` columns for this, added by [schema.sql](../backend/course_compass/live/schema.sql). Run `python -m course_compass.live.setup_db` once to add them to an existing database.
+`reviews` has `rating`, `workload` and `semester` columns for this, added by [schema.sql](../backend/course_compass/live/schema.sql). Run `python -m course_compass.live.setup_db` once to add them to an existing database.
 
 ### GradeUpload
 

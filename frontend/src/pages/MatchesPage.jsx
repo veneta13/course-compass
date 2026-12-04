@@ -7,18 +7,17 @@ import {BackLink, ErrorBox, Loading} from '../components/ui';
 import {Link} from '../lib/router';
 import RecommendationCard from '../components/RecommendationCard';
 import {coursesClash} from '../lib/schedule';
-import {plural, shortCourseName} from '../lib/format';
+import {byWorkload, plural, shortCourseName} from '../lib/format';
 
 const MIN_MATCH = 55;
 const MAX_SHOWN = 8;
-const NO_DATA = 99;
 
 const VIEWS = [
     {key: 'match', label: 'Best match', apply: (results) => results},
     {
         key: 'workload',
         label: 'Lowest workload',
-        apply: (results) => [...results].sort((a, b) => (a.course.workload_hours_per_week ?? NO_DATA) - (b.course.workload_hours_per_week ?? NO_DATA)),
+        apply: (results) => [...results].sort((a, b) => byWorkload(a.course, b.course)),
     },
     {
         key: 'rating',
@@ -104,15 +103,15 @@ function CombinationBanner({combination}) {
             <div className="min-w-0">
                 <div className="caps-label">Suggested combination</div>
                 <div className="text-base sm:text-lg font-bold mt-1">
-                    {combination.title} · {combination.ects} ECTS
+                    {combination.title}
                 </div>
                 <p className="text-xs text-slate-300 mt-1.5 leading-relaxed max-w-2xl">{combination.note}</p>
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 shrink-0">
                 <div className="flex gap-8">
                     <div>
-                        <div className="text-2xl font-extrabold">~{combination.hours_per_week} h</div>
-                        <div className="text-2xs text-slate-400">expected per week</div>
+                        <div className="text-2xl font-extrabold">{combination.ects} / {combination.target_ects}</div>
+                        <div className="text-2xs text-slate-400">ECTS of your target</div>
                     </div>
                     <div>
                         <div className="text-2xl font-extrabold">{combination.clashes}</div>

@@ -48,17 +48,25 @@ export function initialsOf(person, fallback) {
     return initials || fallback;
 }
 
+export const WORKLOADS = ['light', 'medium', 'heavy'];
+
 export function isHeavy(course) {
-    return course.workload_hours_per_week >= 12;
+    return course.workload === 'heavy';
+}
+
+export function workloadLabel(workload) {
+    return workload ? workload[0].toUpperCase() + workload.slice(1) : MISSING;
+}
+
+// light < medium < heavy < unknown, for sorting
+export function byWorkload(a, b) {
+    const rank = (course) => (course.workload ? WORKLOADS.indexOf(course.workload) : WORKLOADS.length);
+    return rank(a) - rank(b);
 }
 
 // Fields the real database often doesn't have yet (ECTS, workload, times).
 export function ectsLabel(ects) {
     return ects == null ? null : `${ects} ECTS`;
-}
-
-export function hoursLabel(hours, suffix = ' h / week') {
-    return hours == null ? MISSING : `~${hours}${suffix}`;
 }
 
 export function sumOf(list, key) {

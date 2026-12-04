@@ -56,7 +56,7 @@ export function readPreferences(profile) {
         text,
         wantsProjects: /project|hands-on|practical/.test(text),
         dislikesExams: /dislike[^.]*exam|only slides|multiple-choice|no (written )?exam/.test(text),
-        lowWorkload: /low workload|part-time|part time|job|not more than one[^.]*heavy/.test(text) || (profile.maxHoursPerWeek && profile.maxHoursPerWeek <= 30),
+        lowWorkload: /low workload|part-time|part time|job|not more than one[^.]*heavy/.test(text),
         english: /english/.test(text) || profile.languagePref === 'english',
         research: /research/.test(text),
         industry: /industry/.test(text),
@@ -175,7 +175,6 @@ export function scoreCourse(course, profile) {
 
     let workload = 1;
     if (prefs.lowWorkload && isHeavy(course)) workload = 0.4;
-    if (profile.maxHoursPerWeek && course.workload_hours_per_week > profile.maxHoursPerWeek / 2) workload -= 0.3;
 
     const rating = course.rating.average ?? 3;
     const ratingCount = course.rating.count;
@@ -222,11 +221,11 @@ export function scoreCourse(course, profile) {
             sources: ['your transcript', ...((profile.skills || []).length ? ['your CV'] : [])],
         });
     }
-    if (prefs.lowWorkload && course.workload_hours_per_week <= 6) {
+    if (prefs.lowWorkload && course.workload === 'light') {
         addUnique(reasons, {
             title: 'Light workload',
-            short: `Around ${course.workload_hours_per_week} h per week, so it balances heavier courses.`,
-            text: `Students report about ${course.workload_hours_per_week} hours per week, which leaves room next to a job or a heavier course.`,
+            short: 'Students call the workload light, so it balances heavier courses.',
+            text: 'Most reviewers call the workload light, which leaves room next to a job or a heavier course.',
             sources: ['student reviews'],
         });
     }
@@ -297,7 +296,7 @@ export function scoreCourse(course, profile) {
         addUnique(cautions, {
             level: 'medium',
             title: 'Heavy workload',
-            text: `About ${course.workload_hours_per_week} hours per week; avoid pairing it with another heavy course.`
+            text: 'Most reviewers call the workload heavy; avoid pairing it with another heavy course.'
         });
     }
     if (ratingCount < 30) {
@@ -324,7 +323,6 @@ export function passesConstraints(course, profile) {
     const prefs = readPreferences(profile);
     if ((profile.completedCourses || []).some((c) => c.id === course.course_id)) return false;
     if (prefs.english && course.language !== 'English') return false;
-    if (profile.maxHoursPerWeek && course.workload_hours_per_week > profile.maxHoursPerWeek) return false;
     return true;
 }
 
@@ -340,10 +338,8 @@ export function suggestCombination(ranked, profile) {
         const c = r.course;
         const ects = chosen.reduce((s, x) => s + x.course.ects, 0);
         const heavy = chosen.filter((x) => isHeavy(x.course)).length;
-        const hours = chosen.reduce((s, x) => s + x.course.workload_hours_per_week, 0);
         if (r.blocked_by.length) continue;
         if (ects + c.ects > target) continue;
-        if (profile.maxHoursPerWeek && hours + c.workload_hours_per_week > profile.maxHoursPerWeek) continue;
         const clash = chosen.find((x) => coursesClash(x.course, c));
         if (clash) {
             skipped.push(`${shortName(c.course_name)} clashes with ${shortName(clash.course.course_name)} and fits better next semester.`);
@@ -358,7 +354,6 @@ export function suggestCombination(ranked, profile) {
         if (chosen.length >= 4) break;
     }
     const ects = chosen.reduce((s, x) => s + x.course.ects, 0);
-    const hours = chosen.reduce((s, x) => s + x.course.workload_hours_per_week, 0);
     const heavyCount = chosen.filter((x) => isHeavy(x.course)).length;
     const parts = [ects < target ? `${target - ects} ECTS under your target` : `Hits your ${target} ECTS target`];
     if (prefs.lowWorkload) parts.push(`only ${heavyCount === 1 ? 'one heavy course' : `${heavyCount} heavy courses`}, which leaves room for your other commitments`);
@@ -367,7 +362,6 @@ export function suggestCombination(ranked, profile) {
         course_ids: chosen.map((x) => x.course.course_id),
         ects,
         target_ects: target,
-        hours_per_week: hours,
         clashes: 0,
         note: `${parts.join(' and ')}.${skipped.length ? ` ${skipped[0]}` : ''}`,
     };

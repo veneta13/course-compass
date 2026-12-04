@@ -6,7 +6,7 @@ import {useAppState} from '../state/AppState';
 import {Link} from '../lib/router';
 import {ALL_DAYS, findClashes, formatSchedule, sessionsOf, toMinutes, WEEKDAYS} from '../lib/schedule';
 import {CURRENT_SEMESTER} from '../config';
-import {ectsLabel, hoursLabel, plural, sumOf} from '../lib/format';
+import {ectsLabel, isHeavy, plural, sumOf, workloadLabel} from '../lib/format';
 import {ErrorBox, Field, Loading, Tag} from '../components/ui';
 
 const FIRST_HOUR = 8;
@@ -286,8 +286,7 @@ function PlannedCoursesCard({courses, clashingIds}) {
                                 </Link>
                                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                                     {course.ects != null && <Tag>{ectsLabel(course.ects)}</Tag>}
-                                    {course.workload_hours_per_week != null &&
-                                        <Tag>{hoursLabel(course.workload_hours_per_week, ' h')}</Tag>}
+                                    {course.workload && <Tag>{workloadLabel(course.workload)} workload</Tag>}
                                     {clashingIds.has(course.course_id) && <Tag tone="amber">Clash</Tag>}
                                 </div>
                                 <div
@@ -331,10 +330,10 @@ export default function PlanPage() {
     if (loading) return <Loading/>;
     if (error) return <ErrorBox error={error} onRetry={reload}/>;
 
-    const {commitments, targetEcts, maxHoursPerWeek} = profile;
+    const {commitments, targetEcts} = profile;
     const planned = courses.filter((c) => plan.includes(c.course_id));
     const ects = sumOf(planned, 'ects');
-    const hours = sumOf(planned, 'workload_hours_per_week');
+    const heavyCount = planned.filter(isHeavy).length;
     const incompleteCount = planned.filter((c) => c.ects == null || !c.offering.schedule?.length).length;
     const clashes = findClashes(planned, commitments);
     const clashingIds = new Set(clashes.flatMap((c) => c.ids));
@@ -362,12 +361,10 @@ export default function PlanPage() {
                         />
                     </div>
                 </SummaryTile>
-                <SummaryTile label="Expected workload">
-                    <div className="text-2xl font-extrabold text-slate-900 mt-1">
-                        ~{hours} <span className="text-sm font-semibold text-slate-400">h / week</span>
-                    </div>
-                    {maxHoursPerWeek > 0 && hours > maxHoursPerWeek && (
-                        <p className="text-xs text-amber-700 mt-2">Above your limit of {maxHoursPerWeek} h.</p>
+                <SummaryTile label="Heavy courses">
+                    <div className="text-2xl font-extrabold text-slate-900 mt-1">{heavyCount}</div>
+                    {heavyCount > 1 && (
+                        <p className="text-xs text-amber-700 mt-2">Students call {heavyCount} of these heavy; that is a lot for one semester.</p>
                     )}
                 </SummaryTile>
                 <SummaryTile label="Timetable clashes">

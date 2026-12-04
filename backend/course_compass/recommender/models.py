@@ -6,7 +6,6 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import config
 from .items import assessment_label
 
 
@@ -33,7 +32,7 @@ class Item:
     grade_stats: dict | None = None
     rating_average: float | None = None
     rating_count: int = 0
-    reported_hours: float | None = None
+    reported_workload: str | None = None    # 'light', 'medium' or 'heavy', from reviews
     areas: list[str] = field(default_factory=list)
     embedding: np.ndarray | None = None    # normalized
     attributes: dict | None = None         # LLM categories (enrich.CourseAttributes)
@@ -58,7 +57,7 @@ class Item:
             lecturers=row["lecturers"], description=row["description"],
             prerequisites_text=row["prerequisites_text"], slots=_json(row["slots"]) or [],
             grade_stats=_json(row["grade_stats"]), rating_average=row["rating_average"],
-            rating_count=row["rating_count"] or 0, reported_hours=row["reported_hours"],
+            rating_count=row["rating_count"] or 0, reported_workload=row["reported_workload"],
             areas=list(row["areas"] or []),
             embedding=normalize(np.asarray(row["embedding"], dtype=np.float32)) if row["embedding"] else None,
             attributes=attributes,
@@ -90,15 +89,6 @@ class Item:
         two thirds of all courses, plain lectures included.
         """
         return any(t in ("Praktikum", "Projekt") for t in self.course_types)
-
-    @property
-    def expected_hours(self) -> float | None:
-        """Hours per week: reported by students if available, else estimated from ECTS."""
-        if self.reported_hours is not None:
-            return self.reported_hours
-        if self.ects:
-            return round(self.ects * config.HOURS_PER_ECTS_PER_WEEK, 1)
-        return None
 
     @property
     def prerequisite_topics(self) -> list[str]:
@@ -139,7 +129,6 @@ class Student:
     commitments: list[dict] = field(default_factory=list)
     english_only: bool = False
     target_ects: float | None = None
-    max_hours: float | None = None
     notes: list[str] = field(default_factory=list)
 
     def inputs(self) -> set[str]:

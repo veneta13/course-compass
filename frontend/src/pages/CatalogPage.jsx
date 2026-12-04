@@ -4,14 +4,13 @@ import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {hasRecommendationInputs, useAppState} from '../state/AppState';
 import {Link} from '../lib/router';
-import {formatGrade, formatPercent, hoursLabel} from '../lib/format';
+import {WORKLOADS, byWorkload, formatGrade, formatPercent, workloadLabel} from '../lib/format';
 import {formatSchedule} from '../lib/schedule';
 import {CURRENT_SEMESTER, DEGREE} from '../config';
 import {CourseTags, ErrorBox, Field, Loading, PlanToggleButton} from '../components/ui';
 
 const PAGE_SIZE = 30;
-const NO_DATA = 99; // sorts courses without workload data last
-const DEFAULT_FILTERS = {type: 'all', language: 'all', group: 'all', maxHours: 'all', ects: 'all', sort: 'name'};
+const DEFAULT_FILTERS = {type: 'all', language: 'all', group: 'all', workload: 'all', ects: 'all', sort: 'name'};
 
 const ECTS_RANGES = {
     small: (ects) => ects <= 5,
@@ -23,7 +22,7 @@ const SORTERS = {
     name: (a, b) => a.course.course_name.localeCompare(b.course.course_name),
     match: (a, b) => (b.match ?? -1) - (a.match ?? -1),
     rating: (a, b) => (b.course.rating.average ?? 0) - (a.course.rating.average ?? 0),
-    workload: (a, b) => (a.course.workload_hours_per_week ?? NO_DATA) - (b.course.workload_hours_per_week ?? NO_DATA),
+    workload: (a, b) => byWorkload(a.course, b.course),
     passRate: (a, b) => (b.course.grade_summary.pass_rate ?? 0) - (a.course.grade_summary.pass_rate ?? 0),
 };
 
@@ -43,9 +42,8 @@ function matchesFilters(course, filters) {
     if (filters.type !== 'all' && course.course_type !== filters.type) return false;
     if (filters.language !== 'all' && course.language !== filters.language) return false;
     if (filters.group !== 'all' && !course.degree_groups.includes(filters.group)) return false;
-    // Courses without workload or ECTS data drop out once these filters are used.
-    const hours = course.workload_hours_per_week;
-    if (filters.maxHours !== 'all' && !(hours != null && hours <= Number(filters.maxHours))) return false;
+    if (filters.workload !== 'all' && course.workload !== filters.workload) return false;
+    // Courses without ECTS data drop out once this filter is used.
     if (filters.ects !== 'all' && !(course.ects != null && ECTS_RANGES[filters.ects](course.ects))) return false;
     return true;
 }
@@ -147,11 +145,9 @@ export default function CatalogPage() {
                     <option value="medium">6 to 8</option>
                     <option value="large">9 or more</option>
                 </FilterSelect>
-                <FilterSelect label="Workload" value={filters.maxHours} onChange={setFilter('maxHours')}>
+                <FilterSelect label="Workload" value={filters.workload} onChange={setFilter('workload')}>
                     <option value="all">Any</option>
-                    <option value="6">Up to 6 h / week</option>
-                    <option value="10">Up to 10 h / week</option>
-                    <option value="13">Up to 13 h / week</option>
+                    {WORKLOADS.map((level) => <option key={level} value={level}>{workloadLabel(level)}</option>)}
                 </FilterSelect>
                 <FilterSelect label="Sort by" value={filters.sort} onChange={setFilter('sort')}>
                     <option value="name">Name</option>
@@ -216,7 +212,7 @@ function CourseCard({course, match}) {
     const stats = [
         ['Pass rate', formatPercent(grades.pass_rate)],
         ['Avg grade', formatGrade(grades.average_grade)],
-        ['Workload', hoursLabel(course.workload_hours_per_week, ' h')],
+        ['Workload', workloadLabel(course.workload)],
         ['Rating', rating.average == null ? '—' : `${rating.average.toFixed(1)} (${rating.count})`],
     ];
     return (

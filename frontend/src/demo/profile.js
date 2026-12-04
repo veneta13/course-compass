@@ -20,7 +20,6 @@ export const DEMO_PROFILE = {
     interestText:
         'I want to go deeper into NLP and how large language models work, ideally with a practical project. I enjoy probability and theory but dislike courses that are only slides and a multiple-choice exam. Not more than one very heavy course alongside a part-time job.',
     targetEcts: 24,
-    maxHoursPerWeek: 35,
     languagePref: 'any',
     files: [
         {

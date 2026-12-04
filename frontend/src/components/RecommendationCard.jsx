@@ -1,6 +1,6 @@
 import {Check, ChevronRight} from 'lucide-react';
 import {Link} from '../lib/router';
-import {formatGrade, formatPercent, formatRating, hoursLabel} from '../lib/format';
+import {formatGrade, formatPercent, formatRating, workloadLabel} from '../lib/format';
 import {formatSchedule} from '../lib/schedule';
 import {CautionItem, CourseTags, MatchBadge, PlanToggleButton, StatTile, Tag} from './ui';
 
@@ -39,7 +39,7 @@ export default function RecommendationCard({rank, result, clashWith}) {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-5">
                 <StatTile label="Pass rate" value={formatPercent(grades.pass_rate)}/>
                 <StatTile label="Average grade" value={formatGrade(grades.average_grade)}/>
-                <StatTile label="Workload" value={hoursLabel(course.workload_hours_per_week)}/>
+                <StatTile label="Workload" value={workloadLabel(course.workload)}/>
                 <StatTile label="Student rating" value={formatRating(course.rating)}
                           sub={`${course.rating.count} reviews`}/>
             </div>

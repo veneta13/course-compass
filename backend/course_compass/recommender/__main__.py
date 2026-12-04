@@ -44,7 +44,6 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--transcript", help="JSON file: a list of completed courses as in ProfilePayload")
     p.add_argument("--english", action="store_true", help="English-taught courses only")
     p.add_argument("--target-ects", type=float, default=30)
-    p.add_argument("--max-hours", type=float)
     p.add_argument("--priority", action="append", default=[], metavar="TERM=LEVEL",
                    help="e.g. grades=top (overrides what the LLM reads from the text)")
     p.add_argument("--top", type=int, default=10)
@@ -61,7 +60,6 @@ def profile_from_args(args) -> dict:
     return {
         "interest_text": args.interests,
         "target_ects": args.target_ects,
-        "max_hours_per_week": args.max_hours,
         "language_pref": "english" if args.english else "any",
         "completed_courses": completed,
         "skills": [],

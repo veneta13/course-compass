@@ -21,7 +21,6 @@ erDiagram
         varchar language "e.g., English, German"
         varchar assessment_type "e.g., Project, Exam"
         text prerequisites "Recommended background"
-        numeric workload_hours_per_week "Estimated weekly effort"
     }
 
     DEGREES {
@@ -33,6 +32,9 @@ erDiagram
         serial review_id PK "Unique review identifier"
         varchar course_id FK "References courses(course_id)"
         text review_text "Student feedback text"
+        smallint rating "1 to 5"
+        text workload "light, medium or heavy"
+        text semester "e.g., WS2025"
         timestamp created_at "Submission timestamp"
     }
 

@@ -3,7 +3,7 @@ import {AlertTriangle, Check, CircleDashed, Minus, Plus, X} from 'lucide-react';
 import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {hasRecommendationInputs, useAppState} from '../state/AppState';
-import {ectsLabel, formatDate, formatSemester, plural, shortCourseName, sumOf} from '../lib/format';
+import {ectsLabel, formatDate, formatSemester, plural, shortCourseName, sumOf, workloadLabel} from '../lib/format';
 import {courseClashesWithSlot, coursesClash, formatSchedule} from '../lib/schedule';
 import {CURRENT_SEMESTER, DEGREE} from '../config';
 import {BackLink, CautionItem, CourseTags, ErrorBox, Loading, MatchBadge, Stars, Tag} from '../components/ui';
@@ -214,7 +214,7 @@ function ReviewsCard({course}) {
                                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
                                     {review.rating != null && <Stars value={review.rating} size="size-3.5"/>}
                                     <span>{formatSemester(review.semester)}</span>
-                                    {review.workload_hours ? <span>· ~{review.workload_hours} h / week</span> : null}
+                                    {review.workload && <span>· {workloadLabel(review.workload)} workload</span>}
                                 </div>
                                 <p className="text-slate-700 mt-1 leading-relaxed">{review.review_text}</p>
                             </li>
@@ -345,6 +345,7 @@ function FactsCard({course}) {
         offering.lecturer && ['Lecturer', offering.lecturer.replace(/; /g, ', ')],
         course.assessment_type && ['Assessment', course.assessment_type],
         course.ects != null && ['Credits', ectsLabel(course.ects)],
+        course.workload && ['Workload (students say)', workloadLabel(course.workload)],
         course.team_size && ['Team size', course.team_size],
         course.applications_close && ['Applications close', formatDate(course.applications_close)],
         ['Counts towards', degreeGroups],

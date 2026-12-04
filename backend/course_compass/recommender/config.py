@@ -72,9 +72,8 @@ GRADE_PRIOR_STUDENTS = 30
 # many extra ratings (Bayesian average).
 RATING_PRIOR_COUNT = 5
 
-# 1 ECTS = 30 hours, spread over about 14 lecture weeks.
-HOURS_PER_ECTS_PER_WEEK = 30 / 14
-HEAVY_HOURS_PER_WEEK = 12
+# Workload score per review category.
+WORKLOAD_SCORES = {"light": 1.0, "medium": 0.6, "heavy": 0.2}
 
 # Weekly time slots: an appointment must repeat at least this often.
 MIN_WEEKLY_REPEATS = 3

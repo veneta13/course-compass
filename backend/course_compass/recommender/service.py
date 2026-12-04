@@ -107,7 +107,7 @@ def evaluate(items: list[Item], student: Student) -> list[Evaluation]:
             "format": format_score(checks),
             "readiness": readiness_score(prereqs),
             "grades": grades_score(item.grade_stats, prior_pass, prior_average),
-            "workload": workload_score(item.ects, item.reported_hours),
+            "workload": workload_score(item.reported_workload),
             "rating": rating_score(item.rating_average, item.rating_count, prior_rating),
         }
         blocked = clashing_commitments(item.slots, student.commitments)
@@ -151,7 +151,7 @@ def course_summary(item: Item) -> dict:
         "language": language_name(item.languages),
         "assessment_type": assessment,
         "exam_style": "seminar" if item.is_seminar else EXAM_STYLES.get(kind),
-        "workload_hours_per_week": item.expected_hours,
+        "workload": item.reported_workload,
         "module_description": first_sentences(item.description, 600),
         "topics": [],
         "degree_groups": item.areas,

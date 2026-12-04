@@ -193,16 +193,9 @@ def grades_score(stats: dict | None, prior_pass_rate: float, prior_average: floa
     return 0.5 * pass_part + 0.5 * grade_part
 
 
-def workload_score(ects: float | None, reported_hours: float | None) -> float | None:
-    """1 if students report no more work than the ECTS suggest, 0 at twice as much.
-
-    ECTS alone can't tell courses apart here: hours estimated from ECTS are
-    always exactly what the ECTS suggest. ECTS are used for the semester plan.
-    """
-    if reported_hours is None or not ects:
-        return None
-    ratio = reported_hours / (ects * config.HOURS_PER_ECTS_PER_WEEK)
-    return clip(2.0 - ratio)
+def workload_score(reported_workload: str | None) -> float | None:
+    """From the workload reviewers report; None (neutral) until reviews say."""
+    return config.WORKLOAD_SCORES.get(reported_workload)
 
 
 def rating_score(average: float | None, count: int, prior_mean: float) -> float | None:

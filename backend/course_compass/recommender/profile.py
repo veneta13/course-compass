@@ -123,7 +123,6 @@ async def build_student(payload: dict, llm: OllamaLLM | None, *, embed: bool = T
     student = Student(
         english_only=payload.get("language_pref") == "english",
         target_ects=payload.get("target_ects"),
-        max_hours=payload.get("max_hours_per_week"),
         commitments=[c for c in payload.get("commitments") or []
                      if c.get("day") and c.get("start") and c.get("end")],
     )
@@ -197,8 +196,6 @@ def insights(student: Student, payload: dict) -> dict:
             constraints.append(f"Not important: {PRIORITY_TEXT[term].lower()}")
     if student.english_only:
         constraints.append("Taught in English")
-    if student.max_hours:
-        constraints.append(f"Up to {student.max_hours:g} h per week")
 
     transcript = [r for r in student.record if r.source == "transcript"]
     strong = [r.name for r in transcript if r.grade is not None and r.grade <= 1.5]

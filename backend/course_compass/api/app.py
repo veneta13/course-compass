@@ -116,7 +116,7 @@ SemesterCode = Field(pattern=r"^(WS|SS)\d{4}$")
 
 class ReviewIn(BaseModel):
     rating: int = Field(ge=1, le=5)
-    workload_hours: float | None = Field(default=None, ge=0, le=80)
+    workload: Literal["light", "medium", "heavy"] | None = None
     semester: str | None = SemesterCode
     review_text: str = Field(min_length=20, max_length=5000)
 
@@ -127,7 +127,7 @@ async def submit_review(request: Request, course_id: str, review: ReviewIn):
     db = pool(request)
     if await db.fetchval("SELECT 1 FROM courses WHERE course_id = $1", cid) is None:
         raise HTTPException(404, "Course not found.")
-    row = await db.fetchrow(queries.INSERT_REVIEW_SQL, cid, review.rating, review.workload_hours,
+    row = await db.fetchrow(queries.INSERT_REVIEW_SQL, cid, review.rating, review.workload,
                             review.semester, review.review_text.strip())
     return shapes.review(row)
 
