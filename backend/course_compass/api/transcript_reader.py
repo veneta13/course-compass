@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Local Transcript & CV Reader using Ollama + FastAPI
 Focused on extracting data useful for course recommendation.

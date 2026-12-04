@@ -1,52 +1,54 @@
-// Real implementation: calls the FastAPI backend at API_URL.
-import { API_URL } from '../config';
-import { ENDPOINTS } from './endpoints';
+// Calls the FastAPI backend at API_URL
+
+import {API_URL, CURRENT_SEMESTER, DEGREE} from '../config';
 
 export class ApiError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
+    constructor(status, message) {
+        super(message);
+        this.status = status;
+    }
 }
 
-async function call(endpoint, args = [], body) {
-  const isForm = body instanceof FormData;
-  const res = await fetch(`${API_URL}${endpoint.path(...args)}`, {
-    method: endpoint.method,
-    headers: body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
-    body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
-  });
-  if (!res.ok) {
-    // FastAPI puts error messages in `detail` (a string, or a list for 422s).
-    let message = res.statusText;
+
+async function readErrorMessage(response) {
     try {
-      const data = await res.json();
-      message = typeof data.detail === 'string' ? data.detail : data.detail?.[0]?.msg || message;
+        const {detail} = await response.json();
+        return typeof detail === 'string' ? detail : detail?.[0]?.msg || response.statusText;
     } catch {
-      // Not JSON; keep the status text.
+        return response.statusText;
     }
-    throw new ApiError(res.status, message);
-  }
-  return res.status === 204 ? null : res.json();
 }
+
+async function request(method, path, body) {
+    const isJson = body && !(body instanceof FormData);
+    const response = await fetch(`${API_URL}${path}`, {
+        method,
+        headers: isJson ? {'Content-Type': 'application/json'} : undefined,
+        body: isJson ? JSON.stringify(body) : body,
+    });
+    if (!response.ok) throw new ApiError(response.status, await readErrorMessage(response));
+    return response.status === 204 ? null : response.json();
+}
+
+const get = (path) => request('GET', path);
+const post = (path, body) => request('POST', path, body);
+
+function formData(fields) {
+    const form = new FormData();
+    for (const [name, value] of Object.entries(fields)) form.append(name, value);
+    return form;
+}
+
+const coursePath = (courseId) => `/courses/${encodeURIComponent(courseId)}`;
 
 export const httpApi = {
-  listCourses: () => call(ENDPOINTS.listCourses),
-  getCourse: (courseId) => call(ENDPOINTS.getCourse, [courseId]),
-  getRecommendations: (profilePayload) => call(ENDPOINTS.getRecommendations, [], { profile: profilePayload }),
-  getCourseMatch: (courseId, profilePayload) => call(ENDPOINTS.getCourseMatch, [courseId], { profile: profilePayload }),
-  getProfileInsights: (profilePayload) => call(ENDPOINTS.getProfileInsights, [], { profile: profilePayload }),
-  uploadDocument: (file) => {
-    const form = new FormData();
-    form.append('file', file);
-    return call(ENDPOINTS.uploadDocument, [], form);
-  },
-  submitReview: (courseId, review) => call(ENDPOINTS.submitReview, [courseId], review),
-  uploadGradeDistribution: (courseId, { file, semester, exam_type }) => {
-    const form = new FormData();
-    form.append('file', file);
-    form.append('semester', semester);
-    form.append('exam_type', exam_type);
-    return call(ENDPOINTS.uploadGradeDistribution, [courseId], form);
-  },
+    listCourses: () => get(`/courses?semester=${CURRENT_SEMESTER.semester}&degree_id=${DEGREE.degree_id}`),
+    getCourse: (courseId) => get(coursePath(courseId)),
+    getRecommendations: (profile) => post('/recommendations', {profile}),
+    getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {profile}),
+    getProfileInsights: (profile) => post('/profile/insights', {profile}),
+    uploadDocument: (file) => post('/profile/documents', formData({file})),
+    submitReview: (courseId, review) => post(`${coursePath(courseId)}/reviews`, review),
+    uploadGradeDistribution: (courseId, {file, semester, exam_type}) =>
+        post(`${coursePath(courseId)}/grade-distributions/uploads`, formData({file, semester, exam_type})),
 };

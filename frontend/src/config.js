@@ -14,14 +14,11 @@ export const API_URL = import.meta.env.VITE_API_URL || '/api';
 // Values the backend will eventually own (current semester, degree) live here
 // until there is an endpoint for them.
 export const CURRENT_SEMESTER = {
-  year: 2026,
-  semester: 'WS2026',
-  label: 'Winter semester 2026/27',
-  short: 'Winter 2026/27',
-  // Lecture period, used for the calendar export.
-  lecturesStart: '2026-10-19',
-  lecturesEnd: '2027-02-12',
+    year: 2026,
+    semester: 'WS2026',
+    label: 'Winter semester 2026/27',
+    short: 'Winter 2026/27',
 };
 
 // degree_id is the key used in course_degrees (see the TUMonline importer's DEGREES).
-export const DEGREE = { degree_id: 'master-informatics', degree_name: 'M.Sc. Informatics' };
+export const DEGREE = {degree_id: 'master-informatics', degree_name: 'M.Sc. Informatics'};

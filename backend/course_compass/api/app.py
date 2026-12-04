@@ -92,7 +92,6 @@ async def get_course(request: Request, course_id: str):
         "prerequisites_text": row["prerequisites_en"],
         "team_size": None,
         "applications_close": None,
-        "weekly_workload": None,
         "distributions": [
             {"semester": d["semester"], "year": d["year"], "exam_type": d["exam_type"],
              "grade_counts": _json(d["grade_counts"]), "grade5x": d["grade5x"]}

@@ -2,8 +2,7 @@
 
 The React frontend talks to the backend only through [`frontend/src/api/client.js`](../frontend/src/api/client.js). This page lists every endpoint it calls and the JSON it expects. The FastAPI routes should match it, so the frontend works without changes.
 
-- **Routes:** [`frontend/src/api/endpoints.js`](../frontend/src/api/endpoints.js)
-- **HTTP calls:** [`frontend/src/api/http.js`](../frontend/src/api/http.js)
+- **Routes and HTTP calls:** [`frontend/src/api/http.js`](../frontend/src/api/http.js) (`httpApi`)
 - **Backend:** [`../backend`](../backend/course_compass/api/app.py) serves these routes from the database.
 - **Demo implementation:** [`frontend/src/demo/mockApi.js`](../frontend/src/demo/mockApi.js) returns the same shapes from invented fixtures (`npm run demo`).
 
@@ -105,15 +104,13 @@ A `CourseSummary` with these extra fields:
   "prerequisites_text": "Linear algebra and probability theory.",
   "team_size": "3 to 4 students",
   "applications_close": "2026-10-19",
-  "weekly_workload": [9, 10, 8, …],
   "distributions": [{ "semester": "WS2024", "year": 2024, "exam_type": "endterm", "grade_counts": { "1.0": 12, "1.3": 20 }, "grade5x": 25 }],
   "reviews": [Review]
 }
 ```
 
 - `prerequisites` is a structured list. The backend returns `[]` for now and puts TUMonline's free text in `prerequisites_text`, which the course page shows instead.
-- `team_size`, `applications_close` and `weekly_workload` may be `null`.
-- `weekly_workload` is the average number of hours students report for each lecture week.
+- `team_size` and `applications_close` may be `null`.
 
 ### ProfilePayload
 

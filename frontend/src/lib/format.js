@@ -1,55 +1,66 @@
-// Display helpers. No business logic: numbers come from the API.
+const MISSING = '—';
 
 // Order and labels of GradeSummary.bands, matching the grade_distribution_bands view.
 export const GRADE_BANDS = [
-  { key: 'very_good', label: '1.0–1.5' },
-  { key: 'good', label: '1.6–2.5' },
-  { key: 'satisfactory', label: '2.6–3.5' },
-  { key: 'sufficient', label: '3.6–4.0' },
-  { key: 'failed', label: 'Failed' },
+    {key: 'very_good', label: '1.0–1.5'},
+    {key: 'good', label: '1.6–2.5'},
+    {key: 'satisfactory', label: '2.6–3.5'},
+    {key: 'sufficient', label: '3.6–4.0'},
+    {key: 'failed', label: 'Failed'},
 ];
 
-export function formatGrade(g) {
-  return g == null ? '—' : Number(g).toFixed(1);
+export function formatGrade(grade) {
+    return grade == null ? MISSING : Number(grade).toFixed(1);
 }
 
-export function formatPercent(p) {
-  return p == null ? '—' : `${Math.round(p * 100)}%`;
+export function formatPercent(share) {
+    return share == null ? MISSING : `${Math.round(share * 100)}%`;
 }
 
-export function formatRating(r) {
-  return r?.average == null ? '—' : `${r.average.toFixed(1)} / 5`;
+export function formatRating(rating) {
+    return rating?.average == null ? MISSING : `${rating.average.toFixed(1)} / 5`;
 }
 
 // 'WS2024' -> 'Winter 2024/25', 'SS2025' -> 'Summer 2025'
 export function formatSemester(code) {
-  if (!code) return '';
-  const year = Number(code.slice(2));
-  return code.startsWith('WS') ? `Winter ${year}/${String(year + 1).slice(2)}` : `Summer ${year}`;
+    if (!code) return '';
+    const year = Number(code.slice(2));
+    return code.startsWith('WS') ? `Winter ${year}/${String(year + 1).slice(2)}` : `Summer ${year}`;
 }
 
 export function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    return new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 }
 
 // 'Practical Course: Large Language Models' -> 'Large Language Models'
 export function shortCourseName(name) {
-  return name.replace(/^(Practical Course|Seminar):\s*/i, '').replace('Introduction to ', 'Intro to ');
+    return name.replace(/^(Practical Course|Seminar):\s*/i, '').replace('Introduction to ', 'Intro to ');
+}
+
+// plural(1, 'course') -> 'course', plural(3, 'course') -> 'courses'
+export function plural(count, singular, pluralForm = `${singular}s`) {
+    return count === 1 ? singular : pluralForm;
+}
+
+// {firstName: 'Lena', lastName: 'Maier'} -> 'LM'
+export function initialsOf(person, fallback) {
+    const initials = `${person.firstName?.[0] || ''}${person.lastName?.[0] || ''}`.toUpperCase();
+    return initials || fallback;
 }
 
 export function isHeavy(course) {
-  return course.workload_hours_per_week >= 12;
+    return course.workload_hours_per_week >= 12;
 }
 
 // Fields the real database often doesn't have yet (ECTS, workload, times).
 export function ectsLabel(ects) {
-  return ects == null ? null : `${ects} ECTS`;
+    return ects == null ? null : `${ects} ECTS`;
 }
 
 export function hoursLabel(hours, suffix = ' h / week') {
-  return hours == null ? '—' : `~${hours}${suffix}`;
+    return hours == null ? MISSING : `~${hours}${suffix}`;
 }
 
 export function sumOf(list, key) {
-  return list.reduce((s, x) => s + (Number(x[key]) || 0), 0);
+    return list.reduce((sum, item) => sum + (Number(item[key]) || 0), 0);
 }

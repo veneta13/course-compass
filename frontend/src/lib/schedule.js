@@ -1,42 +1,56 @@
-// Timetable helpers. Slots look like { day: 'Tue', start: '14:00', end: '18:00' }.
-// Commitments (the student's own calendar) use the same shape plus id and label.
+// timetable helpers
 
-export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-export const ALL_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+export const ALL_DAYS = [...WEEKDAYS, 'Sat', 'Sun'];
 
 export function toMinutes(time) {
-  const [h, m] = time.split(':').map(Number);
-  return h * 60 + m;
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+export function sessionsOf(course) {
+    return course.offering.schedule || [];
 }
 
 export function slotsClash(a, b) {
-  return a.day === b.day && toMinutes(a.start) < toMinutes(b.end) && toMinutes(b.start) < toMinutes(a.end);
+    return a.day === b.day && toMinutes(a.start) < toMinutes(b.end) && toMinutes(b.start) < toMinutes(a.end);
+}
+
+export function courseClashesWithSlot(course, slot) {
+    return sessionsOf(course).some((session) => slotsClash(session, slot));
 }
 
 export function coursesClash(a, b) {
-  return (a.offering.schedule || []).some((sa) => (b.offering.schedule || []).some((sb) => slotsClash(sa, sb)));
+    return sessionsOf(a).some((session) => courseClashesWithSlot(b, session));
 }
 
-// Every clash in a plan: course vs. course and course vs. commitment.
-// -> [{ a: label, b: label, ids: [course_id...] }]
+export function describeCommitment(commitment) {
+    return `your ${commitment.label} (${commitment.day} ${commitment.start}–${commitment.end})`;
+}
+
+
 export function findClashes(courses, commitments = []) {
-  const clashes = [];
-  for (let i = 0; i < courses.length; i++) {
-    for (let j = i + 1; j < courses.length; j++) {
-      if (coursesClash(courses[i], courses[j])) {
-        clashes.push({ a: courses[i].course_name, b: courses[j].course_name, ids: [courses[i].course_id, courses[j].course_id] });
-      }
-    }
-    for (const c of commitments) {
-      if ((courses[i].offering.schedule || []).some((s) => slotsClash(s, c))) {
-        clashes.push({ a: courses[i].course_name, b: `your ${c.label} (${c.day} ${c.start}–${c.end})`, ids: [courses[i].course_id, c.id] });
-      }
-    }
-  }
-  return clashes;
+    const clashes = [];
+    courses.forEach((course, i) => {
+        for (const other of courses.slice(i + 1)) {
+            if (coursesClash(course, other)) {
+                clashes.push({a: course.course_name, b: other.course_name, ids: [course.course_id, other.course_id]});
+            }
+        }
+        for (const commitment of commitments) {
+            if (courseClashesWithSlot(course, commitment)) {
+                clashes.push({
+                    a: course.course_name,
+                    b: describeCommitment(commitment),
+                    ids: [course.course_id, commitment.id]
+                });
+            }
+        }
+    });
+    return clashes;
 }
 
-export function formatSchedule(schedule = []) {
-  if (!schedule?.length) return 'Times not published yet';
-  return schedule.map((s) => `${s.day} ${s.start}–${s.end}`).join(' · ');
+export function formatSchedule(schedule) {
+    if (!schedule?.length) return 'Times not published yet';
+    return schedule.map((slot) => `${slot.day} ${slot.start}–${slot.end}`).join(' · ');
 }
