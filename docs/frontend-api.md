@@ -13,6 +13,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | Courses, course details, grade statistics | Served from the TUMonline and TUM Info tables |
 | Reviews, grade-statistics uploads | Saved in `reviews` and `grade_distribution_uploads` |
 | Transcript and CV upload | Uses [transcript_reader.py](../backend/course_compass/api/transcript_reader.py) and Ollama |
+| The current user's profile and plan | Saved in the `accounts` tables ([Database schema](database-schema.md#user-data)). There is no login yet: the backend acts as the user named in `COURSE_COMPASS_USER`. |
 | Recommendations, course match, profile insights | Computed by the [recommender](../backend/course_compass/recommender/README.md). They need Ollama running and `python -m course_compass.recommender build` and `enrich` run once; without Ollama they return `503`. Rating and workload come from the `reviews` table. |
 
 ## Conventions
@@ -37,6 +38,11 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | `uploadDocument` | `POST /api/profile/documents` | multipart: `file` (PDF) | `ParsedDocument` |
 | `submitReview` | `POST /api/courses/{course_id}/reviews` | `ReviewIn` | `Review` |
 | `uploadGradeDistribution` | `POST /api/courses/{course_id}/grade-distributions/uploads` | multipart: `file` (PNG/JPG/WEBP), `semester`, `exam_type` | `GradeUpload` |
+| `getUserData` | `GET /api/me` | | `UserData` |
+| `saveProfile` | `PUT /api/me/profile` | `SavedProfile` | `204`, no body |
+| `savePlan` | `PUT /api/me/plan` | `{ "course_ids": ["950945730"] }` | `{ "course_ids": [...] }` |
+
+`saveProfile` and `savePlan` replace what is stored. The frontend calls them about 600 ms after the last change. `savePlan` drops repeated ids, keeps the order, and answers `422` if a course doesn't exist. These three aren't in demo mode, which keeps the profile and plan in localStorage.
 
 `getProfileInsights` is called each time the student pauses typing, after about 400 ms, so it should respond quickly.
 
@@ -128,6 +134,34 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
 ```
 
 `language_pref` is `any` or `english`. `grade` may be `null`. `commitments` are the student's fixed weekly slots: the recommender should rank courses that clash with them lower and add a caution.
+
+### UserData and SavedProfile
+
+`GET /api/me` returns the current user's saved data. `profile` is a `SavedProfile`, the same shape `PUT /api/me/profile` takes. [`payload.js`](../frontend/src/api/payload.js) converts it to and from the frontend's profile.
+
+```json
+{
+  "username": "student",
+  "saved": true,
+  "profile": {
+    "first_name": "Ada", "last_name": "Lovelace", "email": "ada@tum.de",
+    "degree_program": "M.Sc. Informatics", "faculty": "", "current_semester": 2,
+    "target_graduation": "SS2028", "degree_ects": 120, "specialization": "",
+    "preferred_language": "English & German", "time_commitment": "Full-time Study (0h external work)",
+    "interest_text": "I want to go deeper into NLP …", "target_ects": 30, "language_pref": "any",
+    "documents": [{ "id": "transcript.pdf-48213-1764841234567", "name": "transcript.pdf", "size": 48213, "kind": "transcript", "description": "Read 12 modules · 72 ECTS · 12 with grades" }],
+    "completed_courses": [{ "module_id": "IN2064", "name": "Machine Learning", "ects": 8, "grade": 1.3, "semester": null, "course_type": null, "exam_style": null, "source": "transcript.pdf-48213-1764841234567" }],
+    "skills": [{ "name": "Python", "level": null, "source": null }],
+    "commitments": [{ "id": "7", "label": "Part-time job", "day": "Fri", "start": "09:00", "end": "17:00" }]
+  },
+  "plan": ["950945730"]
+}
+```
+
+- `saved` is `false` until the profile is saved once. The frontend then moves over what the browser saved before profiles were stored in the backend.
+- `source` is the `id` of the document a course or skill was read from, or `null` if the student added it. It must be one of `documents`.
+- `grade` is between 1.0 and 5.0 or `null`. Module ids and skill names (ignoring case) appear once.
+- Commitment `id`s are set by the backend and ignored when saving.
 
 ### RecommendationResponse and Recommendation
 

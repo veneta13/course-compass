@@ -19,12 +19,13 @@ async function readErrorMessage(response) {
     }
 }
 
-async function request(method, path, body) {
+async function request(method, path, body, {keepalive = false} = {}) {
     const isJson = body && !(body instanceof FormData);
     const response = await fetch(`${API_URL}${path}`, {
         method,
         headers: isJson ? {'Content-Type': 'application/json'} : undefined,
         body: isJson ? JSON.stringify(body) : body,
+        keepalive,
     });
     if (!response.ok) throw new ApiError(response.status, await readErrorMessage(response));
     return response.status === 204 ? null : response.json();
@@ -32,6 +33,7 @@ async function request(method, path, body) {
 
 const get = (path) => request('GET', path);
 const post = (path, body) => request('POST', path, body);
+const put = (path, body, options) => request('PUT', path, body, options);
 
 function formData(fields) {
     const form = new FormData();
@@ -51,4 +53,7 @@ export const httpApi = {
     submitReview: (courseId, review) => post(`${coursePath(courseId)}/reviews`, review),
     uploadGradeDistribution: (courseId, {file, semester, exam_type}) =>
         post(`${coursePath(courseId)}/grade-distributions/uploads`, formData({file, semester, exam_type})),
+    getUserData: () => get('/me'),
+    saveProfile: (profile, options) => put('/me/profile', profile, options),
+    savePlan: (courseIds, options) => put('/me/plan', {course_ids: courseIds}, options),
 };

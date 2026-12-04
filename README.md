@@ -57,7 +57,7 @@ The frontend talks to a FastAPI app in `backend`. It needs the database from [Ge
    pip install -e ".[documents]"
    ```
 
-2. Add the review and upload tables to the database. This is safe to run again:
+2. Add the review, upload and user tables to the database. This is safe to run again:
 
    ```
    python -m course_compass.live.setup_db
@@ -68,6 +68,8 @@ The frontend talks to a FastAPI app in `backend`. It needs the database from [Ge
    ```
    uvicorn course_compass.api.app:app --reload --port 8000
    ```
+
+The backend stores the student's profile and plan in the database. There is no login yet. It acts as the user named by `COURSE_COMPASS_USER` in `.env` (default `student`), and creates that user the first time. Change the name to switch to another student's data.
 
 Uploading a transcript or CV also needs Ollama with `llama3.1:8b`; see [Transcript & CV Reader](#transcript--cv-reader). Recommendations answer "not available yet" until the recommender is merged. [Frontend API contract](docs/frontend-api.md) lists every route.
 
@@ -108,6 +110,7 @@ backend/course_compass/
     live/               The database the app uses now
         database.py     Database connection pool
         schema.sql      Tables, indexes and views
+        accounts.sql    User data: profiles and plans (schema accounts)
         setup_db.py     Creates the database and applies the schema
     stale/              Run once to fill the database
         scrapers/       Fetch data from TUMonline and tum-rating
@@ -119,6 +122,15 @@ database/
 ```
 
 See [Database schema](docs/database-schema.md) for how the tables relate to each other.
+
+## User data
+
+Profiles and plans are in the `accounts` schema of the same database; see [Database schema](docs/database-schema.md#user-data). Restoring a course dump into a new database doesn't bring them along. To keep them, dump them first and restore them after `setup_db`:
+
+```
+pg_dump --data-only -n accounts -Fc -f accounts.dump course_compass
+pg_restore --data-only -d course_compass_new accounts.dump
+```
 
 ## Recommender
 

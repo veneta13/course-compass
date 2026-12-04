@@ -11,7 +11,7 @@ const TABS = [
 ];
 
 export default function Navbar({route}) {
-    const {profile, plan} = useAppState();
+    const {profile, plan, username} = useAppState();
     // no profile -> Matches opens the finder
     const tabTarget = (tab) => (tab.key === 'matches' && !hasRecommendationInputs(profile) ? '/' : tab.to);
     const isActive = (tab) => tab.routes.includes(route.name) || undefined;
@@ -53,7 +53,7 @@ export default function Navbar({route}) {
                         <Link
                             to="/profile"
                             className="size-8 sm:size-9 rounded-full bg-slate-900 text-white font-semibold text-xs flex items-center justify-center hover:ring-2 hover:ring-blue-500/30 transition"
-                            title="Your profile"
+                            title={username ? `Your profile (${username})` : 'Your profile'}
                         >
                             {initialsOf(profile, 'ME')}
                         </Link>

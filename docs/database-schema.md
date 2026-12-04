@@ -81,6 +81,33 @@ erDiagram
 
 The diagram shows tables only. The `grade_distribution_bands` view is described in [Grade distributions](grade-distributions.md#reading-grade-bands-and-averages).
 
+## User data
+
+Student profiles and semester plans are in [accounts.sql](../backend/course_compass/live/accounts.sql), in a separate `accounts` schema in the same database. `setup_db` creates them. The plan has a foreign key to `courses`, which needs both in one database. The separate schema lets you back up and restore the user data on its own (see [README](../README.md#user-data)).
+
+```mermaid
+erDiagram
+    USERS ||--o{ USER_DOCUMENTS : "uploaded"
+    USERS ||--o{ USER_COMPLETED_COURSES : "passed"
+    USERS ||--o{ USER_SKILLS : "has"
+    USERS ||--o{ USER_COMMITMENTS : "is busy at"
+    USERS ||--o{ USER_PLAN_COURSES : "plans"
+    USER_DOCUMENTS |o--o{ USER_COMPLETED_COURSES : "read from"
+    USER_DOCUMENTS |o--o{ USER_SKILLS : "read from"
+    COURSES ||--o{ USER_PLAN_COURSES : "planned in"
+```
+
+| Table | Contents |
+|---|---|
+| `accounts.users` | One row per student: username (unique, ignoring case), profile fields and recommendation preferences. `password_hash` is unused until logging in is added. |
+| `accounts.user_documents` | Uploaded transcripts and CVs: file name, size, kind and what the reader found. The PDF isn't kept. |
+| `accounts.user_completed_courses` | Passed modules with ECTS and grade (1.0 to 5.0). `module_id` is a module code or course id, not a foreign key, because transcripts list modules that may not be in `courses`. |
+| `accounts.user_skills` | Skills, unique per user ignoring case |
+| `accounts.user_commitments` | Weekly fixed slots: day, start and end time |
+| `accounts.user_plan_courses` | Courses in the semester plan, in order, with a foreign key to `courses` |
+
+Courses and skills read from a document reference it, so deleting the document deletes them. Deleting a user deletes all of their rows.
+
 ## tum-rating reviews
 
 Student reviews from [tum-rating.de](https://tum-rating.de) live in their own tables, because tum-rating rates older offerings whose TUMonline course ids aren't in `courses`:

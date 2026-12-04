@@ -1,5 +1,5 @@
 import {httpApi} from './http';
-import {toProfilePayload} from './payload';
+import {fromUserData, toProfilePayload, toSavedProfilePayload} from './payload';
 
 // if demo mode is enabled no BE
 const demo = import.meta.env.VITE_DEMO === 'true' ? await import('../demo') : null;
@@ -14,10 +14,17 @@ export const api = {
     uploadDocument: (file) => backend.uploadDocument(file),
     submitReview: (courseId, review) => backend.submitReview(courseId, review),
     uploadGradeDistribution: (courseId, upload) => backend.uploadGradeDistribution(courseId, upload),
+    getUserData: async () => fromUserData(await backend.getUserData()),
+    saveProfile: (profile, options) => backend.saveProfile(toSavedProfilePayload(profile), options),
+    savePlan: (courseIds, options) => backend.savePlan(courseIds, options),
 };
 
 export function profileKey(profile) {
     return JSON.stringify(toProfilePayload(profile));
+}
+
+export function savedProfileKey(profile) {
+    return JSON.stringify(toSavedProfilePayload(profile));
 }
 
 export const demoState = demo ? {profile: demo.DEMO_PROFILE, plan: demo.DEMO_PLAN} : null;

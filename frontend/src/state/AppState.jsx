@@ -1,10 +1,12 @@
 // App-wide state: the student profile (interests, documents, completed courses,
-// skills, preferences) and the semester plan. Persisted in localStorage until the
-// backend stores profiles.
-import {createContext, useContext, useEffect, useState} from 'react';
-import {api, demoState} from '../api/client';
+// skills, preferences) and the semester plan.
+//
+import {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
+import {api, demoState, savedProfileKey} from '../api/client';
 import {storage} from '../lib/storage';
 import {sumOf} from '../lib/format';
+
+const SAVE_DELAY_MS = 600;
 
 // Demo and normal runs keep separate saved state, so demo data never leaks into real use.
 const STORAGE_PREFIX = demoState ? 'cc.demo' : 'cc';
@@ -42,6 +44,12 @@ function loadProfile() {
     // Files still "processing" when the page closed never finished; drop them.
     const files = (saved.files || []).filter((file) => file.status === 'processed');
     return {...INITIAL_PROFILE, ...saved, files};
+}
+
+function savedInBrowser() {
+    const saved = storage.get(PROFILE_KEY, null);
+    if (!saved) return null;
+    return {profile: loadProfile(), plan: storage.get(PLAN_KEY, [])};
 }
 
 // True once the student told us enough to recommend courses.
@@ -92,16 +100,104 @@ function updateFile(files, fileId, patch) {
     return files.map((file) => (file.id === fileId ? {...file, ...patch} : file));
 }
 
+function useAutosave(value, key, save, enabled) {
+    const lastSavedKey = useRef(null);
+    const pending = useRef(null);
+    const queue = useRef(Promise.resolve());
+    const [error, setError] = useState(null);
+    const [attempt, setAttempt] = useState(0);
+
+    useEffect(() => {
+        if (!enabled || key === lastSavedKey.current) return;
+        pending.current = value;
+        const timer = setTimeout(() => {
+            pending.current = null;
+            queue.current = queue.current
+                .then(() => save(value))
+                .then(() => {
+                    lastSavedKey.current = key;
+                    setError(null);
+                })
+                .catch(setError);
+        }, SAVE_DELAY_MS);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [key, enabled, attempt]);
+
+    useEffect(() => {
+        const flush = () => {
+            if (pending.current) save(pending.current, {keepalive: true}).catch(() => {});
+        };
+        window.addEventListener('pagehide', flush);
+        return () => window.removeEventListener('pagehide', flush);
+    }, [save]);
+
+    const markSaved = useCallback((savedKey) => {
+        lastSavedKey.current = savedKey;
+    }, []);
+    const retry = useCallback(() => setAttempt((n) => n + 1), []);
+    return {error, retry, markSaved};
+}
+
 // --- Provider ----------------------------------------------------------------
 
 const AppStateContext = createContext(null);
 
 export function AppStateProvider({children}) {
-    const [profile, setProfile] = useState(loadProfile);
-    const [plan, setPlan] = useState(() => storage.get(PLAN_KEY, INITIAL_PLAN));
+    const [profile, setProfile] = useState(() => (demoState ? loadProfile() : INITIAL_PROFILE));
+    const [plan, setPlan] = useState(() => (demoState ? storage.get(PLAN_KEY, INITIAL_PLAN) : []));
+    const [username, setUsername] = useState(null);
+    const [load, setLoad] = useState(demoState ? {status: 'ready'} : {status: 'loading'});
+    const [loadAttempt, setLoadAttempt] = useState(0);
+    const useBackend = !demoState && load.status === 'ready';
 
-    useEffect(() => storage.set(PROFILE_KEY, profile), [profile]);
-    useEffect(() => storage.set(PLAN_KEY, plan), [plan]);
+    const profileSave = useAutosave(profile, savedProfileKey(profile), api.saveProfile, useBackend);
+    const planSave = useAutosave(plan, JSON.stringify(plan), api.savePlan, useBackend);
+
+    // if demo
+    useEffect(() => {
+        if (demoState) storage.set(PROFILE_KEY, profile);
+    }, [profile]);
+    useEffect(() => {
+        if (demoState) storage.set(PLAN_KEY, plan);
+    }, [plan]);
+
+    // if not demo
+    useEffect(() => {
+        if (demoState) return;
+        let cancelled = false;
+        setLoad({status: 'loading'});
+        api.getUserData()
+            .then((me) => {
+                if (cancelled) return;
+                // Never saved in the backend: take over what this browser saved
+                // earlier. It isn't marked as saved, so it gets saved now.
+                const fromBrowser = me.saved ? null : savedInBrowser();
+                if (fromBrowser) {
+                    setProfile(fromBrowser.profile);
+                    setPlan(fromBrowser.plan);
+                } else {
+                    const loaded = {...EMPTY_PROFILE, ...me.profile};
+                    profileSave.markSaved(savedProfileKey(loaded));
+                    planSave.markSaved(JSON.stringify(me.plan));
+                    setProfile(loaded);
+                    setPlan(me.plan);
+                }
+                setUsername(me.username);
+                setLoad({status: 'ready'});
+            })
+            .catch((error) => !cancelled && setLoad({status: 'error', error}));
+        return () => {
+            cancelled = true;
+        };
+    }, [loadAttempt]);
+
+    const reload = () => setLoadAttempt((n) => n + 1);
+    const saveError = profileSave.error || planSave.error;
+    const retrySave = () => {
+        profileSave.retry();
+        planSave.retry();
+    };
 
     const updateProfile = (patch) => setProfile((p) => ({...p, ...patch}));
 
@@ -149,6 +245,11 @@ export function AppStateProvider({children}) {
     };
 
     const state = {
+        username,
+        load,
+        reload,
+        saveError,
+        retrySave,
         profile,
         updateProfile,
         addDocument,

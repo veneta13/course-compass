@@ -24,6 +24,9 @@ else:
     DB_NAME = os.getenv("DB_NAME", "course_compass")
 
 
+SCHEMA_FILES = ("schema.sql", "accounts.sql")
+
+
 def create_database_if_not_exists():
     try:
         with psycopg.connect(
@@ -61,12 +64,10 @@ def initialize_schema():
             dbname=DB_NAME,
         ) as conn:
             with conn.cursor() as cur:
-                schema_path = os.path.join(
-                    os.path.dirname(__file__), "schema.sql"
-                )
-                with open(schema_path, "r", encoding="utf-8") as f:
-                    schema_sql = f.read()
-                cur.execute(schema_sql)
+                for name in SCHEMA_FILES:
+                    schema_path = os.path.join(os.path.dirname(__file__), name)
+                    with open(schema_path, "r", encoding="utf-8") as f:
+                        cur.execute(f.read())
                 conn.commit()
                 print("Database schema and tables initialized successfully.")
     except Exception as e:

@@ -364,8 +364,8 @@ function AddCourseForm({completedIds, onAdd, onCancel}) {
                     <Field label="Course">{courseInput}</Field>
                 </div>
                 <Field label="Grade (optional)">
-                    <input value={grade} onChange={(e) => setGrade(e.target.value)} className="input"
-                           placeholder="e.g. 1.3"/>
+                    <input type="number" min="1" max="5" step="0.1" value={grade}
+                           onChange={(e) => setGrade(e.target.value)} className="input" placeholder="e.g. 1.3"/>
                 </Field>
             </div>
             <div className="flex justify-end gap-2 pt-2">

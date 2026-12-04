@@ -28,7 +28,7 @@ dev = ["pytest>=8"]
 where = ["backend"]
 
 [tool.setuptools.package-data]
-course_compass = ["live/schema.sql", "recommender/schema.sql"]
+course_compass = ["live/schema.sql", "live/accounts.sql", "recommender/schema.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

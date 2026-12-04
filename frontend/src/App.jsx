@@ -7,6 +7,7 @@ import CatalogPage from './pages/CatalogPage';
 import CourseDetailPage from './pages/CourseDetailPage';
 import PlanPage from './pages/PlanPage';
 import {AppStateProvider, useAppState} from './state/AppState';
+import {ErrorBox, Loading} from './components/ui';
 import {Link, useRoute} from './lib/router';
 import {CURRENT_SEMESTER, DEMO} from './config';
 
@@ -56,6 +57,30 @@ function DemoBanner() {
     );
 }
 
+function Content({route}) {
+    const {load, reload} = useAppState();
+    if (load.status === 'loading') return <Loading label="Loading your profile…"/>;
+    if (load.status === 'error') return <ErrorBox error={load.error} onRetry={reload}/>;
+    return <Page route={route}/>;
+}
+
+function SaveErrorBanner() {
+    const {saveError, retrySave} = useAppState();
+    if (!saveError) return null;
+    return (
+        <div className="bg-rose-50 text-rose-800 text-xs border-b border-rose-200" role="alert">
+            <div className="page-container py-1.5 flex items-center justify-between gap-3">
+                <span>
+                    <strong>Your last changes aren't saved.</strong> {saveError.message}
+                </span>
+                <button type="button" onClick={retrySave} className="font-semibold underline shrink-0 cursor-pointer">
+                    Try again
+                </button>
+            </div>
+        </div>
+    );
+}
+
 function Footer() {
     return (
         <footer className="border-t border-slate-200/80 bg-white py-6 mt-12 pb-24 md:pb-6">
@@ -76,9 +101,10 @@ export default function App() {
         <AppStateProvider>
             <div className="min-h-screen flex flex-col">
                 {DEMO && <DemoBanner/>}
+                <SaveErrorBanner/>
                 <Navbar route={route}/>
                 <main className="page-container flex-1 py-6 sm:py-10">
-                    <Page route={route}/>
+                    <Content route={route}/>
                 </main>
                 <Footer/>
             </div>

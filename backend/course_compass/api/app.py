@@ -12,14 +12,15 @@ from __future__ import annotations
 from contextlib import asynccontextmanager, contextmanager
 from typing import Literal
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .. import recommender
 from ..live import database
 from ..recommender.llm import LLMUnavailable
-from . import queries, shapes
+from . import queries, shapes, user_data
+from .current_user import current_user_id
 from .documents import read_document
 from .semesters import term_id
 
@@ -173,6 +174,25 @@ async def upload_document(file: UploadFile = File(...)):
         raise HTTPException(413, "The file is larger than 10 MB.")
     # The reader calls Ollama synchronously, so keep it off the event loop.
     return await run_in_threadpool(read_document, content)
+
+
+# --------------------------------------------------------------------------
+# The current user's saved data (accounts.* tables)
+# --------------------------------------------------------------------------
+
+@app.get("/api/me")
+async def get_me(request: Request, user_id: int = Depends(current_user_id)):
+    return await user_data.load_user_data(pool(request), user_id)
+
+
+@app.put("/api/me/profile", status_code=204)
+async def put_profile(request: Request, profile: user_data.Profile, user_id: int = Depends(current_user_id)):
+    await user_data.save_profile(pool(request), user_id, profile)
+
+
+@app.put("/api/me/plan")
+async def put_plan(request: Request, body: user_data.PlanIn, user_id: int = Depends(current_user_id)):
+    return {"course_ids": await user_data.save_plan(pool(request), user_id, body.course_ids)}
 
 
 # --------------------------------------------------------------------------
