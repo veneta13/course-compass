@@ -1,6 +1,6 @@
 # Database schema
 
-The tables are defined in [schema.sql](../backend/course_compass/schema.sql). To create them, follow [Getting started](../README.md#getting-started).
+The tables are defined in [schema.sql](../backend/course_compass/live/schema.sql). To create them, follow [Getting started](../README.md#getting-started).
 
 ```mermaid
 erDiagram
@@ -90,4 +90,4 @@ Student reviews from [tum-rating.de](https://tum-rating.de) live in their own ta
 | `tum_rating_reviews` | One row per review: both ratings (0.5 to 5), comment, semester taken (`WS2023`) and dates |
 | `tum_rating_candidate_course_matches` | Possible links to `courses`: the module code is the course number or appears in its title |
 
-Usernames and user ids from tum-rating are not stored. `python -m course_compass.importers.tum_rating_reviews` fills the tables and can be run again; it updates existing rows.
+Usernames and user ids from tum-rating are not stored. `python -m course_compass.stale.importers.tum_rating_reviews` fills the tables and can be run again; it updates existing rows.

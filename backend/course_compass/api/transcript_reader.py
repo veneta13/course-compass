@@ -4,7 +4,7 @@ Local Transcript & CV Reader using Ollama + FastAPI
 Focused on extracting data useful for course recommendation.
 
 Run with:
-    uvicorn transcript_reader:app --reload
+    uvicorn course_compass.api.transcript_reader:app --reload
 """
 
 import io

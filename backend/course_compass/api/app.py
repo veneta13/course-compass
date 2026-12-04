@@ -16,7 +16,7 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
-from .. import database
+from ..live import database
 from . import queries, shapes
 from .documents import read_document
 from .semesters import term_id
@@ -175,7 +175,7 @@ async def upload_document(file: UploadFile = File(...)):
 
 
 # --------------------------------------------------------------------------
-# Recommender (not merged yet)
+# Recommender
 # --------------------------------------------------------------------------
 
 NOT_CONNECTED = "Recommendations aren't available yet: the recommender isn't connected to this server."

@@ -15,10 +15,10 @@ You need the database from [Getting started](../../../README.md#getting-started)
    ollama pull qwen2.5:3b      # reads text, 1.9 GB
    ```
 
-2. **Load the prepared data.** `database_backups/recommender.sql.gz` contains the recommender's tables for the shared course dump: embeddings for all 868 items of the ten degrees, and course categories for Master Informatics.
+2. **Load the prepared data.** `database/dumps/recommender.sql.gz` contains the recommender's tables for the shared course dump: embeddings for all 868 items of the ten degrees, and course categories for Master Informatics.
 
    ```bash
-   gunzip -c database_backups/recommender.sql.gz | psql -q -d course_compass > /dev/null
+   gunzip -c database/dumps/recommender.sql.gz | psql -q -d course_compass > /dev/null
    ```
 
    Use your database's name instead of `course_compass`. Loading it again replaces the tables. If `psql` reports `invalid command \restrict`, it's older than August 2025; the data still loads.
@@ -48,7 +48,7 @@ After each import, run `build` and `enrich` again; both keep the work for course
 
 ```bash
 pg_dump --clean --if-exists --no-owner --no-privileges -t rec_items -t rec_item_degrees course_compass \
-    | gzip -9 > database_backups/recommender.sql.gz
+    | gzip -9 > database/dumps/recommender.sql.gz
 ```
 
 ### Models
@@ -80,7 +80,7 @@ await match_course(pool, "IN2390", profile, "master-informatics")     # POST /ap
 await profile_insights(profile)                                       # POST /api/profile/insights
 ```
 
-- `pool` is the asyncpg pool from `course_compass.database`.
+- `pool` is the asyncpg pool from `course_compass.live.database`.
 - `profile` is the `ProfilePayload` from [frontend-api.md](../../../docs/frontend-api.md). It can also carry `"priorities": {"grades": "top"}` (levels: `not_important`, `normal`, `important`, `top`), which overrides what the LLM reads from the text.
 - The degree is a key such as `master-informatics`; all keys are in `config.DEGREE_CURRICULA`. The frontend doesn't send a degree yet; it needs to.
 - The results have the JSON shapes of frontend-api.md, plus `module_code`, `tumonline_course_ids` and `score_details` (each term's score and weight).

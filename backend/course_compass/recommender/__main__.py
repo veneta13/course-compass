@@ -16,7 +16,7 @@ import textwrap
 
 import asyncpg
 
-from course_compass.database import DATABASE_URL
+from course_compass.live.database import DATABASE_URL
 
 from . import config
 from .enrich import enrich

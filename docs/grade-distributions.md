@@ -7,17 +7,17 @@ Exam results come from the [TUM Info API](https://mykolamor.github.io/tum_info/a
 After [setting up the project](../README.md#getting-started), run:
 
 ```
-python -m course_compass.importers.grade_distributions
+python -m course_compass.stale.importers.grade_distributions
 ```
 
 The import reads `courses.json` with a single request. You can run it again at any time: it updates existing rows and adds new ones, and an exam removed from the API stays in the table. If a run fails, nothing is saved.
 
-If your database still has the older `grade10`, `grade13`, ... columns, `python -m course_compass.setup_db` stops with an error and changes nothing. Drop the table first, then set up and import again:
+If your database still has the older `grade10`, `grade13`, ... columns, `python -m course_compass.live.setup_db` stops with an error and changes nothing. Drop the table first, then set up and import again:
 
 ```
 psql -d course_compass -c 'DROP TABLE grade_distributions CASCADE;'
-python -m course_compass.setup_db
-python -m course_compass.importers.grade_distributions
+python -m course_compass.live.setup_db
+python -m course_compass.stale.importers.grade_distributions
 ```
 
 ## How results are stored

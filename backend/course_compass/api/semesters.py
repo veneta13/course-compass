@@ -2,7 +2,7 @@
 
 The frontend and the grade tables use codes like 'WS2026' (winter 2026/27) and
 'SS2025'. TUMonline numbers its terms: 207 is winter 2026/27. The conversion
-matches semester_to_term_id() in tumonline_imports/tumonline_scrape.py.
+matches semester_to_term_id() in stale/scrapers/tumonline.py.
 """
 import re
 

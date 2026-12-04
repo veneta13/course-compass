@@ -1,4 +1,4 @@
-"""SQL used by the API. Tables and views are defined in ../schema.sql."""
+"""SQL used by the API. Tables and views are defined in ../live/schema.sql."""
 
 # Courses of one degree in one semester.
 COURSES_SQL = """

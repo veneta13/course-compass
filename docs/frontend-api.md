@@ -13,13 +13,13 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 |---|---|
 | Courses, course details, grade statistics | Served from the TUMonline and TUM Info tables |
 | Reviews, grade-statistics uploads | Saved in `reviews` and `grade_distribution_uploads` |
-| Transcript and CV upload | Uses [transcript_reader.py](../backend/course_compass/transcript_reader.py) and Ollama |
+| Transcript and CV upload | Uses [transcript_reader.py](../backend/course_compass/api/transcript_reader.py) and Ollama |
 | Recommendations, course match, profile insights | Return `501` until the recommender is merged. The frontend shows a "coming soon" message for these. |
 
 ## Conventions
 
 - All routes are served under `/api`. In development, Vite forwards `/api/*` to `http://localhost:8000`. Set `API_PROXY_TARGET` to use another address, or `VITE_API_URL` to call a backend directly, which then needs CORS.
-- JSON fields use `snake_case`, matching [schema.sql](../backend/course_compass/schema.sql).
+- JSON fields use `snake_case`, matching [schema.sql](../backend/course_compass/live/schema.sql).
 - Semesters use the database codes: `WS2026` is the winter semester 2026/27 and `SS2025` is the summer semester 2025.
 - Times are `HH:MM` strings. Days are `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun`.
 - Errors use FastAPI's format, `{"detail": "message"}`, with a 4xx or 5xx status. The frontend shows `detail` to the user.
@@ -189,7 +189,7 @@ This feeds the "What we understood so far" card.
 
 ### ParsedDocument
 
-This is the result of reading a transcript or CV. The backend extracts the text with pdfplumber and lets Ollama read it ([transcript_reader.py](../backend/course_compass/transcript_reader.py)).
+This is the result of reading a transcript or CV. The backend extracts the text with pdfplumber and lets Ollama read it ([transcript_reader.py](../backend/course_compass/api/transcript_reader.py)).
 
 ```json
 {
@@ -219,7 +219,7 @@ This is the result of reading a transcript or CV. The backend extracts the text 
 
 `Review` is the saved `ReviewIn` plus `review_id`, `course_id` and `created_at` (`YYYY-MM-DD`).
 
-`reviews` has `rating`, `workload_hours` and `semester` columns for this, added by [schema.sql](../backend/course_compass/schema.sql). Run `python -m course_compass.setup_db` once to add them to an existing database.
+`reviews` has `rating`, `workload_hours` and `semester` columns for this, added by [schema.sql](../backend/course_compass/live/schema.sql). Run `python -m course_compass.live.setup_db` once to add them to an existing database.
 
 ### GradeUpload
 

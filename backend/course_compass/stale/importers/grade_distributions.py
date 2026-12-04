@@ -1,8 +1,9 @@
 """Import exam grade distributions from the TUM Info API into PostgreSQL.
 
 The API is one JSON file with every exam, so a run makes a single request. Run
-course_compass.setup_db first. Running the import again updates the existing rows
-instead of adding new ones.
+course_compass.live.setup_db first. Running the import again updates the existing rows
+instead of adding new ones. Exact course-code matches to TUMonline are saved as
+candidates, never automatically verified.
 """
 import asyncio
 import html
@@ -13,7 +14,7 @@ from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal
 
-from course_compass.database import close_db_pool, init_db_pool
+from course_compass.live.database import close_db_pool, init_db_pool
 
 SOURCE_URL = "https://mykolamor.github.io/tum_info/api/courses.json"
 USER_AGENT = "course-compass (university project)"
@@ -47,6 +48,34 @@ DELETE_GRADE_COUNTS = "DELETE FROM tum_info_grade_counts WHERE distribution_id =
 INSERT_GRADE_COUNT = """
     INSERT INTO tum_info_grade_counts (distribution_id, grade, student_count)
     VALUES ($1, $2, $3)
+"""
+# Save only new potential course matches; preserve verified/rejected decisions.
+INSERT_MATCHES = """
+    WITH inserted AS (
+        INSERT INTO course_tum_info_matches (
+            course_id, course_code, status
+        )
+        SELECT
+            c.course_id,
+            t.course_code,
+            'candidate'
+        FROM courses c
+        JOIN tum_info_courses t
+            ON (
+                UPPER(BTRIM(c.number)) = UPPER(BTRIM(t.course_code))
+                OR (
+                    t.course_code ~ '^[A-Za-z0-9]+$'
+                    AND UPPER(COALESCE(c.title_en, '')) ~ (
+                        '(^|[^A-Z0-9])'
+                        || UPPER(t.course_code)
+                        || '([^A-Z0-9]|$)'
+                    )
+                )
+            )
+        ON CONFLICT (course_id, course_code) DO NOTHING
+        RETURNING course_id
+    )
+    SELECT COUNT(*) FROM inserted
 """
 
 @dataclass
@@ -88,7 +117,7 @@ def parse_exam(entry: dict) -> Exam:
     name = html.unescape(entry["name"]).strip()
     return Exam(entry["code"], name, year, semester, entry["examType"], counts)
 
-async def save(course_names: dict[str, str], exams: list[Exam]) -> None:
+async def save(course_names: dict[str, str], exams: list[Exam]) -> int:
     """Write everything in one transaction, so a failed run changes nothing.
 
     tum_info_grade_distributions references tum_info_courses, so each course
@@ -118,8 +147,12 @@ async def save(course_names: dict[str, str], exams: list[Exam]) -> None:
                         if grade not in RESULTS_WITHOUT_GRADE
                     ],
                 )
+            # Link already-imported TUMonline courses to TUM Info codes when they match.
+            # Leave all existing statuses (candidate/verified/rejected) unchanged.
+            matches_added = await connection.fetchval(INSERT_MATCHES)
     finally:
         await close_db_pool()
+    return matches_added
 
 def main() -> None:
     entries = fetch_entries()
@@ -133,11 +166,12 @@ def main() -> None:
         exam.course_id: exam.course_name
         for exam in sorted(exams, key=lambda e: (e.year, e.semester))
     }
-    asyncio.run(save(course_names, exams))
+    matches_added = asyncio.run(save(course_names, exams))
     print(
         f"Read {len(entries)} exams and saved {len(exams)} grade distributions "
         f"for {len(course_names)} courses."
     )
+    print(f"Added {matches_added} new potential TUMonline/TUM Info course matches.")
 
 if __name__ == "__main__":
     main()

@@ -139,7 +139,7 @@ def write_json(path: Path, data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--out", type=Path, default=Path("data/tum_rating"), help="output directory")
+    p.add_argument("--out", type=Path, default=Path("database/scraped/tum_rating"), help="output directory")
     p.add_argument("--only-rated", action="store_true", help="fetch details only for courses with reviews")
     p.add_argument("--workers", type=int, default=4, help="parallel detail requests")
     p.add_argument("--delay", type=float, default=0.25, help="minimum seconds between requests")

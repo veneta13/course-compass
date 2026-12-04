@@ -49,7 +49,7 @@ def to_parsed_document(doc_type: str, extracted: dict) -> dict:
 def read_document(content: bytes) -> dict:
     """Runs the transcript reader (PDF text + Ollama). Blocking; call it in a thread."""
     try:
-        from .. import transcript_reader as reader
+        from . import transcript_reader as reader
     except ImportError as e:  # pdfplumber or ollama not installed
         raise HTTPException(503, f"Document reading isn't set up on the server ({e.name} is missing).") from e
 

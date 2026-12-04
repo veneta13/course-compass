@@ -80,7 +80,7 @@ HEAVY_HOURS_PER_WEEK = 12
 MIN_WEEKLY_REPEATS = 3
 
 # Curriculum version IDs per degree key. Copied from DEGREES in
-# tumonline_imports/tumonline_scrape.py: keep the two in sync.
+# stale/scrapers/tumonline.py: keep the two in sync.
 DEGREE_CURRICULA = {
     "bachelor-informatics": ["5440", "5371", "4998", "4748", "4591", "4283", "1304"],
     "master-informatics": ["5217", "4731", "4594", "4271", "2612"],

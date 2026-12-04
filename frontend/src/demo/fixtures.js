@@ -1,5 +1,5 @@
 // Demo fixtures, loaded only in demo mode (VITE_DEMO=true). Field names follow
-// src/course_compass/schema.sql (courses, course_offerings, grade_distributions,
+// backend/course_compass/live/schema.sql (courses, course_offerings, grade_distributions,
 // grade_counts, reviews).
 //
 // Everything here is invented for demos and UI development. Course codes and

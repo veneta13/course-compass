@@ -4,7 +4,7 @@ A Python scraper that retrieves publicly available course information from **TUM
 
 The importer stores course listings and, where available, detailed descriptions, curriculum placements, course groups, and degree associations. It **does not export CSV or JSON files**; the JSON returned by the API is stored in PostgreSQL `JSONB` columns.
 
-This README describes the supplied version of `tumonline_scrape(3).py`. The commands below use the simpler filename `tumonline_scrape.py`; rename the file accordingly or replace the filename in each command with `"tumonline_scrape(3).py"`.
+The scraper is `tumonline.py`. Run the commands below from the repository root after installing the project (`pip install -e .`).
 
 ## Requirements
 
@@ -133,13 +133,13 @@ Update `DATABASE_URL` afterward.
 Import every available course for winter semester 2026/27:
 
 ```bash
-python tumonline_scrape.py courses --semester WS26/27
+python -m course_compass.stale.scrapers.tumonline courses --semester WS26/27
 ```
 
 Import courses associated with the Master's in Informatics for the same semester:
 
 ```bash
-python tumonline_scrape.py courses --degree master-informatics --semester WS26/27
+python -m course_compass.stale.scrapers.tumonline courses --degree master-informatics --semester WS26/27
 ```
 
 The importer connects to the database, creates any missing tables/view defined in its schema, fetches matching course listings, and saves additional resources where available. Progress messages and an import summary are printed in the terminal.
@@ -153,19 +153,19 @@ The script supports **`degrees`** and **`courses`** subcommands. Running without
 Search the public TUMonline curriculum directory by German or English degree name:
 
 ```bash
-python tumonline_scrape.py degrees --search "Informatik"
+python -m course_compass.stale.scrapers.tumonline degrees --search "Informatik"
 ```
 
 Search a particular semester:
 
 ```bash
-python tumonline_scrape.py degrees --search "Data Engineering" --semester WS26/27
+python -m course_compass.stale.scrapers.tumonline degrees --search "Data Engineering" --semester WS26/27
 ```
 
 List all curriculum versions returned for the default semester:
 
 ```bash
-python tumonline_scrape.py degrees
+python -m course_compass.stale.scrapers.tumonline degrees
 ```
 
 | Argument | Meaning | Default |
@@ -178,7 +178,7 @@ The command prints curriculum IDs, German names, and validity dates. It **does n
 ### `courses`: import to PostgreSQL
 
 ```text
-python tumonline_scrape.py courses --semester SEMESTER
+python -m course_compass.stale.scrapers.tumonline courses --semester SEMESTER
     [--semester SEMESTER ...]
     [--degree DEGREE ...]
     [--curriculum ID ...]
@@ -201,7 +201,7 @@ If neither `--degree` nor `--curriculum` is supplied, the scraper queries the **
 Import multiple semesters:
 
 ```bash
-python tumonline_scrape.py courses \
+python -m course_compass.stale.scrapers.tumonline courses \
   --degree master-informatics \
   --semester WS26/27 \
   --semester SS26
@@ -210,7 +210,7 @@ python tumonline_scrape.py courses \
 Import multiple degrees:
 
 ```bash
-python tumonline_scrape.py courses \
+python -m course_compass.stale.scrapers.tumonline courses \
   --degree master-informatics \
   --degree master-dea \
   --semester WS26/27
@@ -219,13 +219,13 @@ python tumonline_scrape.py courses \
 Import by exact curriculum version ID:
 
 ```bash
-python tumonline_scrape.py courses --curriculum 5217 --semester WS26/27
+python -m course_compass.stale.scrapers.tumonline courses --curriculum 5217 --semester WS26/27
 ```
 
 Import only specific course types:
 
 ```bash
-python tumonline_scrape.py courses \
+python -m course_compass.stale.scrapers.tumonline courses \
   --degree master-informatics \
   --semester WS26/27 \
   --types VO,VI
@@ -234,7 +234,7 @@ python tumonline_scrape.py courses \
 Import at most 300 distinct courses per semester:
 
 ```bash
-python tumonline_scrape.py courses \
+python -m course_compass.stale.scrapers.tumonline courses \
   --degree master-informatics \
   --semester WS26/27 \
   --limit 300
@@ -243,7 +243,7 @@ python tumonline_scrape.py courses \
 Import all types from an entire semester with a limit:
 
 ```bash
-python tumonline_scrape.py courses --semester 207 --limit 3000
+python -m course_compass.stale.scrapers.tumonline courses --semester 207 --limit 3000
 ```
 
 For curriculum-filtered runs, the script may continue scanning curriculum pages after the limit is reached so that it can record additional degree associations for the **selected** courses. `--limit` restricts stored distinct courses, not necessarily the total number of API listing requests.
@@ -251,7 +251,7 @@ For curriculum-filtered runs, the script may continue scanning curriculum pages 
 ### Run without arguments: interactive mode
 
 ```bash
-python tumonline_scrape.py
+python -m course_compass.stale.scrapers.tumonline
 ```
 
 The script prompts for:
