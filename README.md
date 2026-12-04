@@ -6,6 +6,8 @@ Course Compass keeps information about TUM courses in a PostgreSQL database: cou
 
 You need Python 3.10 or newer and a running PostgreSQL server. The frontend also needs Node.js, and the recommender and the transcript reader need [Ollama](#recommender).
 
+**Quick setup:** `python setup_dev.py` does every step below: the virtual environment, `.env`, the database with the recommender data, the Ollama models and `npm install`. Run it again after a pull to bring everything up to date. `python setup_dev.py --reset-db` also reloads the course dump and keeps profiles and plans. `--help` lists the options for skipping steps. The manual steps follow.
+
 1. Create a virtual environment and install the project:
 
    ```
