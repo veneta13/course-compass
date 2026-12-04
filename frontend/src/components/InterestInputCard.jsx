@@ -21,7 +21,7 @@ function addTag(text, tag) {
 }
 
 function removeTag(text, tag) {
-    const tagPhrase = new RegExp(`(^|\\s|\\.\\s*)?(Looking for )?${tag}(\\.|,)?`, 'gi');
+    const tagPhrase = new RegExp(`(^|\\s|\\.\\s*)?(Looking for )?${tag}[.,]?`, 'gi');
     return text.replace(tagPhrase, '').trim();
 }
 

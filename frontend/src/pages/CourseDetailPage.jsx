@@ -6,6 +6,7 @@ import {hasRecommendationInputs, useAppState} from '../state/AppState';
 import {ectsLabel, formatDate, formatSemester, plural, shortCourseName, sumOf, workloadLabel} from '../lib/format';
 import {courseClashesWithSlot, coursesClash, formatSchedule} from '../lib/schedule';
 import {CURRENT_SEMESTER, DEGREE} from '../config';
+import {Link} from '../lib/router';
 import {BackLink, CautionItem, CourseTags, ErrorBox, Loading, MatchBadge, Stars, Tag} from '../components/ui';
 import {GradeDistributionChart} from '../components/charts';
 import {GradeDistributionForm, ReviewForm} from '../components/ContributeForms';
@@ -156,7 +157,7 @@ function AboutCard({description}) {
                 {description || 'TUMonline has no description for this course yet.'}
             </p>
             <p className="text-xs text-slate-500 mt-4">
-                <a href="#/" className="text-blue-700 font-semibold underline">Tell us about your interests</a> to see how
+                <Link to="/" className="link underline">Tell us about your interests</Link> to see how
                 well this course fits you.
             </p>
         </section>
@@ -199,9 +200,13 @@ function ReviewsCard({course}) {
             {!summary && reviews.length === 0 && (
                 <p className="text-sm text-slate-500">
                     No reviews yet.{' '}
-                    <a href="#contribute" className="text-blue-700 font-semibold hover:underline">
+                    <button
+                        type="button"
+                        onClick={() => document.getElementById('contribute').scrollIntoView({behavior: 'smooth'})}
+                        className="link"
+                    >
                         Be the first to share your experience.
-                    </a>
+                    </button>
                 </p>
             )}
 

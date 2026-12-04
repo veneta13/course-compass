@@ -321,9 +321,9 @@ export function scoreCourse(course, profile) {
 
 export function passesConstraints(course, profile) {
     const prefs = readPreferences(profile);
-    if ((profile.completedCourses || []).some((c) => c.id === course.course_id)) return false;
-    if (prefs.english && course.language !== 'English') return false;
-    return true;
+    const alreadyTaken = (profile.completedCourses || []).some((c) => c.id === course.course_id);
+    const wrongLanguage = prefs.english && course.language !== 'English';
+    return !alreadyTaken && !wrongLanguage;
 }
 
 // Picks a combination of non-clashing courses up to the ECTS target.

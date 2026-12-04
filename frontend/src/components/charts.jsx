@@ -28,7 +28,7 @@ export function GradeDistributionChart({summary}) {
             <div className="grade-chart h-44" role="img" aria-label="Grade distribution bar chart">
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data} margin={{top: 18, right: 0, bottom: 0, left: 0}} barCategoryGap={3}>
-                        <XAxis dataKey="label" tickLine={false} interval={0}/>
+                        <XAxis dataKey="label" tickLine={false} interval={0} tick={{fill: 'currentColor'}}/>
                         <Tooltip content={<GradeTooltip/>} cursor={false} isAnimationActive={false}/>
                         <Bar dataKey="count" radius={[4, 4, 0, 0]} minPointSize={2} isAnimationActive={false}>
                             <LabelList dataKey="percent" position="top" formatter={(percent) => `${percent}%`}/>

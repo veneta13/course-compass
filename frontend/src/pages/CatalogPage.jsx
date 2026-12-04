@@ -38,14 +38,15 @@ function matchesSearch(course, query) {
     return searchable.includes(query);
 }
 
+const isAny = (filter) => filter === 'all';
+
 function matchesFilters(course, filters) {
-    if (filters.type !== 'all' && course.course_type !== filters.type) return false;
-    if (filters.language !== 'all' && course.language !== filters.language) return false;
-    if (filters.group !== 'all' && !course.degree_groups.includes(filters.group)) return false;
-    if (filters.workload !== 'all' && course.workload !== filters.workload) return false;
-    // Courses without ECTS data drop out once this filter is used.
-    if (filters.ects !== 'all' && !(course.ects != null && ECTS_RANGES[filters.ects](course.ects))) return false;
-    return true;
+    return (isAny(filters.type) || course.course_type === filters.type)
+        && (isAny(filters.language) || course.language === filters.language)
+        && (isAny(filters.group) || course.degree_groups.includes(filters.group))
+        && (isAny(filters.workload) || course.workload === filters.workload)
+        // Courses without ECTS data drop out once this filter is used.
+        && (isAny(filters.ects) || (course.ects != null && ECTS_RANGES[filters.ects](course.ects)));
 }
 
 const distinctSorted = (values) => [...new Set(values)].sort();

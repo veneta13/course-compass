@@ -166,31 +166,27 @@
 
 .grade-chart {
     .recharts-cartesian-axis-tick-value {
-        fill: var(--color-slate-500);
-        font-size: var(--text-2xs);
+        @apply text-slate-500 text-2xs;
     }
 
     .recharts-cartesian-axis-line {
-        stroke: var(--color-slate-200);
+        @apply stroke-slate-200;
     }
 
     .recharts-label {
-        fill: var(--color-slate-700);
-        font-size: var(--text-2xs);
-        font-weight: 600;
+        @apply fill-slate-700 text-2xs font-semibold;
     }
 
     .recharts-rectangle {
-        fill: var(--color-blue-700);
-        transition: opacity 150ms;
+        @apply fill-blue-700 transition-opacity;
     }
 
     .recharts-rectangle.failed-bar {
-        fill: var(--color-slate-500);
+        @apply fill-slate-500;
     }
 
     /* While one bar is hovered, the others fade */
     &:has(.recharts-bar-rectangle:hover) .recharts-bar-rectangle:not(:hover) {
-        opacity: 0.6;
+        @apply opacity-60;
     }
 }
