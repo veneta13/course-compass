@@ -1,85 +1,162 @@
 # Database schema
 
-The tables are defined in [schema.sql](../backend/course_compass/live/schema.sql). To create them, follow [Getting started](../README.md#getting-started).
+The tables are defined in [schema.sql](../backend/course_compass/live/schema.sql) and [accounts.sql](../backend/course_compass/live/accounts.sql), which `python -m course_compass.live.setup_db` applies, and in [recommender/schema.sql](../backend/course_compass/recommender/schema.sql), which `python -m course_compass.recommender build` applies. To create them, follow [Getting started](../README.md#getting-started).
+
+The data comes from sources that don't share ids. TUMonline courses are the centre; TUM Info exams and tum-rating reviews are kept in their own tables and linked to courses by module code.
 
 ```mermaid
 erDiagram
+    SEMESTERS ||--o{ COURSES : "has"
+    COURSES ||--o{ COURSE_TEXTS : "described by"
+    COURSES ||--o{ COURSE_DEGREES : "listed in"
+    COURSES ||--o| COURSE_MODULE_ECTS : "credits from handbook"
+    TUM_MODULES ||..o{ COURSE_MODULE_ECTS : "via module code"
     COURSES ||--o{ REVIEWS : "has"
-    COURSES ||--o{ GRADE_DISTRIBUTIONS : "records"
-    GRADE_DISTRIBUTIONS ||--o{ GRADE_COUNTS : "contains"
-    COURSES ||--o{ DEGREE_COURSES : "categorized in"
-    DEGREES ||--o{ DEGREE_COURSES : "contains"
-    COURSES ||--|| COURSE_SEMESTER : "specifies"
-    COURSES ||--o{ COURSE_OFFERINGS : "offered in"
+    COURSES ||--o{ GRADE_DISTRIBUTION_UPLOADS : "has"
+    COURSES ||--o{ COURSE_TUM_INFO_MATCHES : "linked to"
+    TUM_INFO_COURSES ||--o{ COURSE_TUM_INFO_MATCHES : "linked to"
+    TUM_INFO_COURSES ||--o{ TUM_INFO_GRADE_DISTRIBUTIONS : "has exams"
+    TUM_INFO_GRADE_DISTRIBUTIONS ||--o{ TUM_INFO_GRADE_COUNTS : "contains"
+    TUM_RATING_COURSES ||--o{ TUM_RATING_COURSE_CODES : "has"
+    TUM_RATING_COURSES ||--o{ TUM_RATING_REVIEWS : "has"
+    TUM_RATING_REVIEWS |o--o| REVIEWS : "copied to"
 
-    COURSES {
-        varchar course_id PK "Unique course identifier"
-        varchar course_name "Course title"
-        text module_description "Course contents and syllabus"
-        int ects "Credit points"
-        varchar course_type "e.g., Practical Course, Seminar"
-        varchar language "e.g., English, German"
-        varchar assessment_type "e.g., Project, Exam"
-        text prerequisites "Recommended background"
+    SEMESTERS {
+        bigint semester_id PK "TUMonline term id: 207 is WS2026"
+        text semester_key
+        text label
+        jsonb raw_json
     }
 
-    DEGREES {
-        varchar degree_id PK "Unique degree program code"
-        varchar degree_name "Full degree title"
+    COURSES {
+        bigint course_id PK "TUMonline course id"
+        bigint semester_id FK
+        text number "Module code, e.g. IN2361"
+        text title "Also title_de, title_en"
+        float ects "Often NULL, see course_module_ects"
+        text course_type
+        text lecturers
+        text languages "e.g. EN, DE"
+        text examination_method
+        jsonb listing_json "Also detail_json, curriculum_json, groups_json"
+    }
+
+    COURSE_TEXTS {
+        bigint course_id PK, FK
+        text field PK "courseContent, courseObjective, previousKnowledge"
+        text language PK "en or de"
+        text value
+    }
+
+    COURSE_DEGREES {
+        bigint course_id PK, FK
+        text degree PK "e.g. master-informatics"
+    }
+
+    TUM_MODULES {
+        text module_code PK
+        text title
+        text title_en
+        float credits
+    }
+
+    COURSE_MODULE_ECTS {
+        bigint course_id PK, FK
+        float ects
     }
 
     REVIEWS {
-        serial review_id PK "Unique review identifier"
-        varchar course_id FK "References courses(course_id)"
-        text review_text "Student feedback text"
+        serial review_id PK
+        bigint course_id FK
+        text review_text
         smallint rating "1 to 5"
         text workload "light, medium or heavy"
-        text semester "e.g., WS2025"
-        timestamp created_at "Submission timestamp"
+        text semester "e.g. WS2025"
+        text tum_rating_review_id FK "Set on copies of tum-rating reviews"
+        timestamptz created_at
     }
 
-    GRADE_DISTRIBUTIONS {
-        serial distribution_id PK "Unique distribution identifier"
-        varchar course_id FK "References courses(course_id)"
-        int year "Academic year"
-        varchar semester "e.g., WS2023, SS2024"
-        varchar exam_type "endterm or retake"
-        int grade5x "Count of no-shows (5.0 X)"
-        int ungraded_passed "Count of passes without a grade"
-        int ungraded_failed "Count of fails without a grade"
+    GRADE_DISTRIBUTION_UPLOADS {
+        bigint upload_id PK
+        bigint course_id FK
+        text semester
+        text exam_type "endterm or retake"
+        bytea image
+        text status "pending, accepted or rejected"
     }
 
-    GRADE_COUNTS {
-        int distribution_id PK, FK "References grade_distributions(distribution_id)"
-        numeric grade PK "Grade from 1.0 to 5.0 in steps of 0.1"
-        int student_count "Number of students with this grade"
+    TUM_INFO_COURSES {
+        text course_code PK "Module code, e.g. IN2227"
+        text course_name
     }
 
-    DEGREE_COURSES {
-        varchar course_id PK, FK "References courses(course_id)"
-        varchar degree_id PK, FK "References degrees(degree_id)"
-        varchar degree_group PK "Curriculum group/module area"
+    COURSE_TUM_INFO_MATCHES {
+        bigint course_id PK, FK
+        text course_code PK, FK
+        text status "candidate, verified or rejected"
     }
 
-    COURSE_SEMESTER {
-        varchar course_id PK, FK "References courses(course_id)"
-        boolean offered_winter "Available in winter semester"
-        boolean offered_summer "Available in summer semester"
+    TUM_INFO_GRADE_DISTRIBUTIONS {
+        bigint distribution_id PK
+        text course_code FK
+        int year
+        text semester "e.g. WS2023"
+        text exam_type "endterm or retake"
+        int no_show_count
+        int ungraded_passed
+        int ungraded_failed
     }
 
-    COURSE_OFFERINGS {
-        serial offering_id PK "Unique offering identifier"
-        varchar course_id FK "References courses(course_id)"
-        int year "Academic year"
-        varchar semester "e.g., WS2024, SS2025"
-        varchar schedule "Timetable slot (e.g., Tue 14:00-18:00)"
-        varchar room "Lecture hall or lab room"
-        varchar lecturer "Instructor or professor"
-        boolean is_current "Active semester offering flag"
+    TUM_INFO_GRADE_COUNTS {
+        bigint distribution_id PK, FK
+        numeric grade PK "1.0 to 5.0"
+        int student_count
+    }
+
+    TUM_RATING_COURSES {
+        text rating_course_id PK
+        text name
+        numeric interesting_average
+        numeric easy_average
+        int votes_number
+    }
+
+    TUM_RATING_COURSE_CODES {
+        text rating_course_id PK, FK
+        text module_code PK
+    }
+
+    TUM_RATING_REVIEWS {
+        text review_id PK
+        text rating_course_id FK
+        numeric interesting_rating "0.5 to 5"
+        numeric easy_rating "0.5 to 5"
+        text comment
+        text semester
     }
 ```
 
-The diagram shows tables only. The `grade_distribution_bands` view is described in [Grade distributions](grade-distributions.md#reading-grade-bands-and-averages).
+`fetch_errors` (scraper errors per course and resource) is left out of the diagram.
+
+## Views
+
+| View | Contents |
+|---|---|
+| `course_catalog` | `courses` with ECTS filled in from `course_module_ects` and the texts from `course_texts` (`content_en`, `content_de`, `objectives_en`, `prerequisites_en`). The API reads courses from here. |
+| `course_module_codes` | Each course's module codes: the module designations in its curriculum plus codes in its title such as `(IN2361)` |
+| `tum_info_grade_distribution_bands` | Grade counts in bands and averages per exam; see [Grade distributions](grade-distributions.md#reading-grade-bands-and-averages) |
+| `tum_info_candidate_course_matches` | Possible links between `courses` and `tum_info_courses` by module code |
+| `tum_rating_candidate_course_matches` | Possible links between `courses` and tum-rating courses by module code |
+
+## Courses and ECTS
+
+`courses` holds one row per TUMonline course and semester, filled by the [TUMonline scraper](../backend/course_compass/stale/scrapers/README.md). TUMonline puts ECTS on modules, not courses, so `courses.ects` is often empty. `python -m course_compass.stale.importers.tum_modules` loads the module handbook into `tum_modules` and rebuilds `course_module_ects`: a course gets the credits of its module codes when they all agree. `course_catalog` uses `courses.ects` first and the handbook value otherwise.
+
+## Reviews and contributions
+
+`reviews` is what the app shows and what `POST /api/courses/{course_id}/reviews` writes. The tum-rating importer also copies reviews of matched courses into it (see [below](#tum-rating-reviews)); those rows have `tum_rating_review_id` set and are replaced on every import.
+
+`grade_distribution_uploads` keeps screenshots of grade statistics that students upload. They stay `pending` until someone reads the counts into the TUM Info tables and sets them to `accepted` or `rejected`.
 
 ## User data
 
@@ -120,3 +197,16 @@ Student reviews from [tum-rating.de](https://tum-rating.de) live in their own ta
 | `tum_rating_candidate_course_matches` | Possible links to `courses`: the module code is the course number or appears in its title |
 
 Usernames and user ids from tum-rating are not stored. `python -m course_compass.stale.importers.tum_rating_reviews` fills the tables and can be run again; it updates existing rows.
+
+Reviews are copied into `reviews`, so the app shows them. Each tum-rating course goes to one of our courses: its only match, or else its only lecture; umbrella codes such as IN2106 that match many courses are skipped. In the copy, the "how interesting" rating, rounded, becomes the 1–5 rating, and the "how easy" rating becomes the workload (4 or more is `light`, 2.5 or more `medium`, otherwise `heavy`). Only reviews with a comment and both ratings are copied.
+
+## Recommender
+
+`python -m course_compass.recommender build` creates and fills these from `courses`, `course_texts`, `course_degrees`, `course_module_ects` and the TUM Info grades. Run it again after each import. See [Recommender](../backend/course_compass/recommender/README.md).
+
+| Table | Contents |
+|---|---|
+| `rec_items` | One row per recommendable item: a module (lecture and exercise together), or one course of an umbrella module such as IN2107. Holds the texts, weekly slots, grade stats, and the embedding and LLM attributes that `enrich` adds |
+| `rec_item_degrees` | Which degrees an item counts toward, and in which areas |
+
+`rec_items` also has `rating_average`, `rating_count` and `reported_workload` columns, but `build` doesn't fill them from `reviews` yet.

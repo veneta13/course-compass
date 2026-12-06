@@ -22,7 +22,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 - JSON fields use `snake_case`, matching [schema.sql](../backend/course_compass/live/schema.sql).
 - Semesters use the database codes: `WS2026` is the winter semester 2026/27 and `SS2025` is the summer semester 2025.
 - Times are `HH:MM` strings. Days are `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`, `Sun`.
-- Errors use FastAPI's format, `{"detail": "message"}`, with a 4xx or 5xx status. The frontend shows `detail` to the user.
+- Errors use FastAPI's format, `{"detail": "message"}`, with a 4xx or 5xx status. The frontend shows `detail` to the user. Request bodies that fail validation get `422` with FastAPI's list of errors in `detail`.
 - `course_id` is the TUMonline course ID as a string, such as `"950945730"`. The module code, such as `IN2361`, is in `module_code`.
 - The degree is a key from the TUMonline importer, such as `master-informatics`.
 
@@ -36,8 +36,8 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | `getCourseMatch` | `POST /api/courses/{course_id}/match` | `{ "profile": ProfilePayload, "degree_id": "master-informatics" }` | `Recommendation` |
 | `getProfileInsights` | `POST /api/profile/insights` | `{ "profile": ProfilePayload }` | `ProfileInsights` |
 | `uploadDocument` | `POST /api/profile/documents` | multipart: `file` (PDF) | `ParsedDocument` |
-| `submitReview` | `POST /api/courses/{course_id}/reviews` | `ReviewIn` | `Review` |
-| `uploadGradeDistribution` | `POST /api/courses/{course_id}/grade-distributions/uploads` | multipart: `file` (PNG/JPG/WEBP), `semester`, `exam_type` | `GradeUpload` |
+| `submitReview` | `POST /api/courses/{course_id}/reviews` | `ReviewIn` | `201`, `Review` |
+| `uploadGradeDistribution` | `POST /api/courses/{course_id}/grade-distributions/uploads` | multipart: `file` (PNG/JPG/WEBP), `semester`, `exam_type` | `201`, `GradeUpload` |
 | `getUserData` | `GET /api/me` | | `UserData` |
 | `saveProfile` | `PUT /api/me/profile` | `SavedProfile` | `204`, no body |
 | `savePlan` | `PUT /api/me/plan` | `{ "course_ids": ["950945730"] }` | `{ "course_ids": [...] }` |
@@ -45,6 +45,20 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 `saveProfile` and `savePlan` replace what is stored. The frontend calls them about 600 ms after the last change. `savePlan` drops repeated ids, keeps the order, and answers `422` if a course doesn't exist. These three aren't in demo mode, which keeps the profile and plan in localStorage.
 
 `getProfileInsights` is called each time the student pauses typing, after about 400 ms, so it should respond quickly.
+
+`degree_id` in the recommender requests defaults to `master-informatics`. The backend also serves `GET /api/health`, which answers `{"status": "ok"}` when the database is reachable; the frontend doesn't call it.
+
+### Errors by route
+
+| Route | Status and reason |
+|---|---|
+| `listCourses` | `400` for a semester that isn't a code like `WS2026` |
+| `getCourse`, `submitReview`, `uploadGradeDistribution` | `404` for an unknown course |
+| `uploadDocument` | `422` for a non-PDF or empty file, `413` over 10 MB, `400` for a PDF without text (a scan), `502` when the reader's answer can't be parsed, `503` when `pdfplumber` or `ollama` isn't installed |
+| `uploadGradeDistribution` | `422` for another image type or an empty file, `413` over 5 MB |
+| `getRecommendations`, `getCourseMatch` | `404` for an unknown degree or course, `503` when Ollama isn't running |
+| `getProfileInsights` | `503` when Ollama isn't running |
+| `getUserData`, `saveProfile`, `savePlan` | `503` when the `accounts` tables are missing (run `setup_db`), `500` when `COURSE_COMPASS_USER` isn't a valid username |
 
 ## Shapes
 
@@ -76,7 +90,8 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 ```
 
 - `exam_style` is one of `written`, `oral`, `project` or `seminar`.
-- Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`. With the current data, `ects` and `exam_style` are often missing.
+- Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`. With the current data, `exam_style` is often missing.
+- `ects` comes from TUMonline, or else from the TUM module handbook (`course_module_ects`). It is `null` when the course's module isn't in the handbook.
 - `exam_style` is read from TUMonline's free-text examination method.
 - `workload` is `light`, `medium` or `heavy`: the answer most reviews give (the lighter one on a tie), or `null` before any review says. It is independent of `ects`.
 - `offering.schedule` is empty, because lecture times aren't imported from TUMonline yet. The plan page then can't check clashes for that course.
@@ -116,7 +131,8 @@ A `CourseSummary` with these extra fields:
 ```
 
 - `prerequisites` is a structured list. The backend returns `[]` for now and puts TUMonline's free text in `prerequisites_text`, which the course page shows instead.
-- `team_size` and `applications_close` may be `null`.
+- `team_size` and `applications_close` are always `null` for now.
+- `distributions` lists every TUM Info exam linked to the course, oldest first. `grade5x` is the number of no-shows (`no_show_count` in the database).
 
 ### ProfilePayload
 
@@ -244,15 +260,18 @@ This is the result of reading a transcript or CV. The backend extracts the text 
 
 - `rating` is a whole number from 1 to 5.
 - `workload` is `light`, `medium`, `heavy` or `null`.
-- `review_text` has at least 20 characters.
+- `semester` is a code like `WS2025`, or `null`.
+- `review_text` has 20 to 5000 characters.
 
 `Review` is the saved `ReviewIn` plus `review_id`, `course_id` and `created_at` (`YYYY-MM-DD`).
 
 `reviews` has `rating`, `workload` and `semester` columns for this, added by [schema.sql](../backend/course_compass/live/schema.sql). Run `python -m course_compass.live.setup_db` once to add them to an existing database.
 
+The course's `reviews` also include reviews copied from tum-rating.de, newest first; see [Database schema](database-schema.md#tum-rating-reviews).
+
 ### GradeUpload
 
-Students upload a screenshot of the official grade statistics instead of typing the numbers in. The backend stores the image in `grade_distribution_uploads` and responds immediately. Reading the counts and adding them to `tum_info_grade_distributions` and `tum_info_grade_counts` can happen later, after a check.
+Students upload a screenshot of the official grade statistics instead of typing the numbers in. The backend stores the image in `grade_distribution_uploads` and responds immediately. Reading the counts and adding them to `tum_info_grade_distributions` and `tum_info_grade_counts` can happen later, after a check. `semester` must be a code like `WS2025` and `exam_type` is `endterm` or `retake`.
 
 ```json
 { "upload_id": 17, "course_id": "950945730", "file_name": "stats.png", "semester": "WS2025", "exam_type": "endterm", "status": "pending", "created_at": "2026-11-19T10:00:00Z" }
