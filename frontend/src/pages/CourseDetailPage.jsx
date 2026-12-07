@@ -60,9 +60,8 @@ export default function CourseDetailPage({courseId}) {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
                 <div className="lg:col-span-8 space-y-6 min-w-0">
-                    {hasProfile && result?.reasons.length > 0
-                        ? <ReasonsCard reasons={result.reasons}/>
-                        : <AboutCard description={course.module_description}/>}
+                    {hasProfile && result?.reasons.length > 0 && <ReasonsCard reasons={result.reasons}/>}
+                    <AboutCard description={course.module_description} hasProfile={hasProfile}/>
 
                     {cautions.length > 0 && (
                         <section className="card">
@@ -146,20 +145,19 @@ function ReasonsCard({reasons}) {
     );
 }
 
-function AboutCard({description}) {
-    const {profile} = useAppState();
+function AboutCard({description, hasProfile}) {
     return (
         <section className="card">
-            <h2 className="section-title mb-4">
-                {hasRecommendationInputs(profile) ? 'Why we recommend it' : 'About this course'}
-            </h2>
+            <h2 className="section-title mb-4">About this course</h2>
             <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                 {description || 'TUMonline has no description for this course yet.'}
             </p>
-            <p className="text-xs text-slate-500 mt-4">
-                <Link to="/" className="link underline">Tell us about your interests</Link> to see how
-                well this course fits you.
-            </p>
+            {!hasProfile && (
+                <p className="text-xs text-slate-500 mt-4">
+                    <Link to="/" className="link underline">Tell us about your interests</Link> to see how
+                    well this course fits you.
+                </p>
+            )}
         </section>
     );
 }
