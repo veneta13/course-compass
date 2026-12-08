@@ -188,7 +188,8 @@ function Commitments() {
                     ))}
                 </ul>
             ) : (
-                <p className="hint">A job, sports or other weekly slots. Recommendations avoid courses that clash with them.</p>
+                <p className="hint">A job, sports or other weekly slots. Recommendations avoid courses that clash with
+                    them.</p>
             )}
             <CommitmentForm/>
         </Section>

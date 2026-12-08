@@ -2,7 +2,6 @@
 
 @layer components {
     /* --- Buttons ------------------------------------------------------------ */
-
     .btn {
         display: inline-flex;
         align-items: center;
@@ -69,7 +68,6 @@
     }
 
     /* --- Links -------------------------------------------------------------- */
-
     .link {
         padding: 0;
         border: 0;
@@ -112,7 +110,6 @@
     }
 
     /* --- Toggles: chips (blue when on) and tabs (black when on) ------------- */
-
     .chip {
         padding: 0.5rem 0.875rem;
         border: 0;
@@ -161,7 +158,6 @@
     }
 
     /* --- Tags --------------------------------------------------------------- */
-
     .tag-list {
         display: flex;
         flex-wrap: wrap;
@@ -222,7 +218,6 @@
     }
 
     /* --- Forms -------------------------------------------------------------- */
-
     .field {
         display: block;
         min-width: 0;
@@ -309,7 +304,6 @@
     }
 
     /* --- Drop zone ---------------------------------------------------------- */
-
     .drop-zone {
         padding: 1.25rem 1.5rem;
         background: var(--color-field);
@@ -339,7 +333,6 @@
     }
 
     /* --- Panels and stats --------------------------------------------------- */
-
     .panel {
         padding: 1.25rem;
         background: var(--color-panel);
@@ -417,7 +410,6 @@
     }
 
     /* --- Stars -------------------------------------------------------------- */
-
     .rating {
         display: inline-flex;
         align-items: center;
@@ -444,7 +436,6 @@
     }
 
     /* --- Lists and tables --------------------------------------------------- */
-
     .rows {
         border-top: 1px solid var(--color-line);
     }
@@ -567,7 +558,6 @@
     }
 
     /* --- Feedback ----------------------------------------------------------- */
-
     .alert {
         display: flex;
         flex-wrap: wrap;
@@ -627,7 +617,6 @@
     }
 
     /* --- Horizontal bar chart (grade distribution) --------------------------- */
-
     .bars {
         display: grid;
         grid-template-columns: minmax(7rem, auto) minmax(0, 1fr) 4.5rem;

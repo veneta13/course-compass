@@ -1,7 +1,7 @@
 // contribution form for review, exams
 import {useEffect, useState} from 'react';
 import {api} from '../api/client';
-import {WORKLOADS, plural, workloadLabel} from '../lib/format';
+import {plural, workloadLabel, WORKLOADS} from '../lib/format';
 import {useFileDrop} from '../lib/useFileDrop';
 import {DropZone, Field, StarIcon} from './ui';
 
@@ -114,7 +114,8 @@ export function ReviewForm({courseId, onSubmitted}) {
                     <SemesterSelect value={review.semester} onChange={(semester) => update({semester})}/>
                 </Field>
                 <Field label="Workload (optional)">
-                    <select value={review.workload} onChange={(e) => update({workload: e.target.value})} className="input">
+                    <select value={review.workload} onChange={(e) => update({workload: e.target.value})}
+                            className="input">
                         <option value="">Not sure</option>
                         {WORKLOADS.map((level) => <option key={level} value={level}>{workloadLabel(level)}</option>)}
                     </select>

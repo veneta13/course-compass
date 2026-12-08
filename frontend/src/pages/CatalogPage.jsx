@@ -3,7 +3,7 @@ import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {hasRecommendationInputs, useAppState} from '../state/AppState';
 import {Link} from '../lib/router';
-import {WORKLOADS, byWorkload, formatGrade, formatPercent, workloadLabel} from '../lib/format';
+import {byWorkload, formatGrade, formatPercent, workloadLabel, WORKLOADS} from '../lib/format';
 import {ErrorBox, Field, Loading, PageHead, Rating} from '../components/ui';
 
 const PAGE_SIZE = 30;
@@ -109,15 +109,18 @@ export default function CatalogPage() {
                 <div className="catalog-filters">
                     <FilterSelect label="Type" value={filters.type} onChange={setFilter('type')}>
                         <option value="all">All types</option>
-                        {distinctSorted(courses.map((c) => c.course_type)).map((type) => <option key={type}>{type}</option>)}
+                        {distinctSorted(courses.map((c) => c.course_type)).map((type) => <option
+                            key={type}>{type}</option>)}
                     </FilterSelect>
                     <FilterSelect label="Language" value={filters.language} onChange={setFilter('language')}>
                         <option value="all">Any language</option>
-                        {distinctSorted(courses.map((c) => c.language)).map((language) => <option key={language}>{language}</option>)}
+                        {distinctSorted(courses.map((c) => c.language)).map((language) => <option
+                            key={language}>{language}</option>)}
                     </FilterSelect>
                     <FilterSelect label="Module area" value={filters.group} onChange={setFilter('group')}>
                         <option value="all">All areas</option>
-                        {distinctSorted(courses.flatMap((c) => c.degree_groups)).map((group) => <option key={group}>{group}</option>)}
+                        {distinctSorted(courses.flatMap((c) => c.degree_groups)).map((group) => <option
+                            key={group}>{group}</option>)}
                     </FilterSelect>
                     <FilterSelect label="ECTS" value={filters.ects} onChange={setFilter('ects')}>
                         <option value="all">Any</option>
@@ -164,7 +167,8 @@ export default function CatalogPage() {
                         </tr>
                         </thead>
                         <tbody>
-                        {results.slice(0, shownCount).map(({course}) => <CourseRow key={course.course_id} course={course}/>)}
+                        {results.slice(0, shownCount).map(({course}) => <CourseRow key={course.course_id}
+                                                                                   course={course}/>)}
                         </tbody>
                     </table>
                 </div>
@@ -172,7 +176,8 @@ export default function CatalogPage() {
 
             {results.length > shownCount && (
                 <div className="catalog-more">
-                    <button type="button" onClick={() => setShownCount((n) => n + PAGE_SIZE)} className="btn btn--secondary">
+                    <button type="button" onClick={() => setShownCount((n) => n + PAGE_SIZE)}
+                            className="btn btn--secondary">
                         Show more ({results.length - shownCount} left)
                     </button>
                 </div>

@@ -45,7 +45,8 @@ export default function FinderPage() {
                     >
                         {readingDocuments ? 'Reading your documents…' : 'Find my courses →'}
                     </button>
-                    {!canSearch && <span className="hint">Describe your interests or upload a transcript to continue.</span>}
+                    {!canSearch &&
+                        <span className="hint">Describe your interests or upload a transcript to continue.</span>}
                 </div>
             </div>
         </div>

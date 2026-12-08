@@ -280,7 +280,8 @@ function Facts({course}) {
     const facts = [
         ['Schedule', offering.schedule?.length
             // one line per weekly slot, with the full day name
-            ? offering.schedule.map((slot) => <span key={`${slot.day}${slot.start}`} className="facts__line">{formatSlotLong(slot)}</span>)
+            ? offering.schedule.map((slot) => <span key={`${slot.day}${slot.start}`}
+                                                    className="facts__line">{formatSlotLong(slot)}</span>)
             : formatSchedule(offering.schedule)],
         offering.room && ['Room', offering.room],
         course.assessment_type && ['Assessment', course.assessment_type],

@@ -22,7 +22,11 @@ const VIEWS = [
         label: 'Best rated',
         apply: (results) => [...results].sort((a, b) => (b.course.rating.average ?? 0) - (a.course.rating.average ?? 0)),
     },
-    {key: 'project', label: 'Project-based only', apply: (results) => results.filter((r) => r.course.exam_style === 'project')},
+    {
+        key: 'project',
+        label: 'Project-based only',
+        apply: (results) => results.filter((r) => r.course.exam_style === 'project')
+    },
 ];
 
 export default function MatchesPage() {
