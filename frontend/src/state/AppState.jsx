@@ -12,6 +12,8 @@ const SAVE_DELAY_MS = 600;
 const STORAGE_PREFIX = demoState ? 'cc.demo' : 'cc';
 const PROFILE_KEY = `${STORAGE_PREFIX}.profile.v2`;
 const PLAN_KEY = `${STORAGE_PREFIX}.plan.v2`;
+// Demo only: who is "logged in" (the demo has no backend to keep a session).
+const DEMO_USER_KEY = `${STORAGE_PREFIX}.user`;
 
 // An empty profile. Names and degree come from the student; nothing is invented.
 const EMPTY_PROFILE = {
@@ -92,7 +94,11 @@ function mergeDocumentResult(profile, fileId, result) {
         ...profile,
         completedCourses: [...profile.completedCourses, ...newCourses],
         skills: [...profile.skills, ...newSkills],
-        files: updateFile(profile.files, fileId, {status: 'processed', kind: result.kind, description: describeDocument(result)}),
+        files: updateFile(profile.files, fileId, {
+            status: 'processed',
+            kind: result.kind,
+            description: describeDocument(result)
+        }),
     };
 }
 
@@ -126,7 +132,8 @@ function useAutosave(value, key, save, enabled) {
 
     useEffect(() => {
         const flush = () => {
-            if (pending.current) save(pending.current, {keepalive: true}).catch(() => {});
+            if (pending.current) save(pending.current, {keepalive: true}).catch(() => {
+            });
         };
         window.addEventListener('pagehide', flush);
         return () => window.removeEventListener('pagehide', flush);
@@ -146,8 +153,12 @@ const AppStateContext = createContext(null);
 export function AppStateProvider({children}) {
     const [profile, setProfile] = useState(() => (demoState ? loadProfile() : INITIAL_PROFILE));
     const [plan, setPlan] = useState(() => (demoState ? storage.get(PLAN_KEY, INITIAL_PLAN) : []));
-    const [username, setUsername] = useState(null);
-    const [load, setLoad] = useState(demoState ? {status: 'ready'} : {status: 'loading'});
+    const [username, setUsername] = useState(() => (demoState ? storage.get(DEMO_USER_KEY, null) : null));
+    // status: loading | ready | signedOut | error
+    const [load, setLoad] = useState(() => {
+        if (!demoState) return {status: 'loading'};
+        return {status: storage.get(DEMO_USER_KEY, null) ? 'ready' : 'signedOut'};
+    });
     const [loadAttempt, setLoadAttempt] = useState(0);
     const useBackend = !demoState && load.status === 'ready';
 
@@ -186,7 +197,11 @@ export function AppStateProvider({children}) {
                 setUsername(me.username);
                 setLoad({status: 'ready'});
             })
-            .catch((error) => !cancelled && setLoad({status: 'error', error}));
+            .catch((error) => {
+                if (cancelled) return;
+                // 401: no valid session, so show the login page
+                setLoad(error.status === 401 ? {status: 'signedOut'} : {status: 'error', error});
+            });
         return () => {
             cancelled = true;
         };
@@ -194,9 +209,44 @@ export function AppStateProvider({children}) {
 
     const reload = () => setLoadAttempt((n) => n + 1);
     const saveError = profileSave.error || planSave.error;
+
+    // The session ran out while working: back to the login page. Logging in again
+    // reloads what the server has, so edits from the last moment may need redoing.
+    useEffect(() => {
+        if (saveError?.status === 401) setLoad({status: 'signedOut'});
+    }, [saveError]);
     const retrySave = () => {
         profileSave.retry();
         planSave.retry();
+    };
+
+    // Logs in, or creates the account first when `signUp` is set. Errors reach the caller.
+    const logIn = async (credentials, {signUp = false} = {}) => {
+        const user = await (signUp ? api.signUp(credentials) : api.logIn(credentials));
+        setUsername(user.username);
+        if (demoState) {
+            storage.set(DEMO_USER_KEY, user.username);
+            setLoad({status: 'ready'});
+        } else {
+            reload(); // loads this user's profile and plan
+        }
+    };
+
+    const logOut = async () => {
+        try {
+            await api.logOut();
+        } catch {
+            // Still sign out here; an expired session on the server is harmless.
+        }
+        if (demoState) {
+            storage.set(DEMO_USER_KEY, null);
+        } else {
+            // Don't leave the previous user's data in memory.
+            setProfile(EMPTY_PROFILE);
+            setPlan([]);
+        }
+        setUsername(null);
+        setLoad({status: 'signedOut'});
     };
 
     const updateProfile = (patch) => setProfile((p) => ({...p, ...patch}));
@@ -210,7 +260,10 @@ export function AppStateProvider({children}) {
             const result = await api.uploadDocument(file);
             setProfile((p) => mergeDocumentResult(p, fileId, result));
         } catch (err) {
-            setProfile((p) => ({...p, files: updateFile(p.files, fileId, {status: 'error', description: err.message})}));
+            setProfile((p) => ({
+                ...p,
+                files: updateFile(p.files, fileId, {status: 'error', description: err.message})
+            }));
         }
     };
 
@@ -246,6 +299,8 @@ export function AppStateProvider({children}) {
 
     const state = {
         username,
+        logIn,
+        logOut,
         load,
         reload,
         saveError,

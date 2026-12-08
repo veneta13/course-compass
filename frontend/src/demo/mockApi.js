@@ -110,6 +110,23 @@ function fromPayload(p) {
 }
 
 export const mockApi = {
+    // Demo login: any username and password (8+ characters for sign-up) work.
+    async logIn({username, password}) {
+        await delay(300);
+        if (!username.trim() || !password) throw new ApiError(401, 'Wrong username or password.');
+        return {username: username.trim()};
+    },
+
+    async signUp({username, password}) {
+        await delay(300);
+        if (password.length < 8) throw new ApiError(422, 'Passwords need at least 8 characters.');
+        return {username: username.trim()};
+    },
+
+    async logOut() {
+        await delay(100);
+    },
+
     async listCourses() {
         await delay(150);
         return COURSES.map(enrich).map(toSummary);

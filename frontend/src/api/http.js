@@ -25,6 +25,7 @@ async function request(method, path, body, {keepalive = false} = {}) {
         method,
         headers: isJson ? {'Content-Type': 'application/json'} : undefined,
         body: isJson ? JSON.stringify(body) : body,
+        credentials: 'same-origin', // sends the session cookie
         keepalive,
     });
     if (!response.ok) throw new ApiError(response.status, await readErrorMessage(response));
@@ -44,10 +45,16 @@ function formData(fields) {
 const coursePath = (courseId) => `/courses/${encodeURIComponent(courseId)}`;
 
 export const httpApi = {
+    logIn: (credentials) => post('/auth/login', credentials),
+    signUp: (credentials) => post('/auth/signup', credentials),
+    logOut: () => post('/auth/logout'),
     listCourses: () => get(`/courses?semester=${CURRENT_SEMESTER.semester}&degree_id=${DEGREE.degree_id}`),
     getCourse: (courseId) => get(coursePath(courseId)),
     getRecommendations: (profile) => post('/recommendations', {profile, degree_id: DEGREE.degree_id}),
-    getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {profile, degree_id: DEGREE.degree_id}),
+    getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {
+        profile,
+        degree_id: DEGREE.degree_id
+    }),
     getProfileInsights: (profile) => post('/profile/insights', {profile}),
     uploadDocument: (file) => post('/profile/documents', formData({file})),
     submitReview: (courseId, review) => post(`${coursePath(courseId)}/reviews`, review),

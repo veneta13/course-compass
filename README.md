@@ -72,7 +72,13 @@ The frontend talks to a FastAPI app in `backend`. It needs the database from [Ge
    uvicorn course_compass.api.app:app --reload --port 8000
    ```
 
-The backend stores the student's profile and plan in the database. There is no login yet. It acts as the user named by `COURSE_COMPASS_USER` in `.env` (default `student`), and creates that user the first time. Change the name to switch to another student's data.
+The backend stores each student's profile and plan in the database, behind a login. Create an account on the login page, or give an existing account (such as `student` from `accounts.dump`) a password:
+
+```
+python -m course_compass.api.auth set-password student
+```
+
+Run `python -m course_compass.live.setup_db` once after updating, so the `accounts.sessions` table exists. Behind HTTPS, set `COURSE_COMPASS_SECURE_COOKIES=true` in `.env`.
 
 Uploading a transcript or CV also needs Ollama with `llama3.1:8b`; see [Transcript & CV Reader](#transcript--cv-reader). Recommendations need the [recommender](#recommender) set up and answer `503` while Ollama isn't running. [Frontend API contract](docs/frontend-api.md) lists every route.
 

@@ -5,6 +5,7 @@ import MatchesPage from './pages/MatchesPage';
 import CatalogPage from './pages/CatalogPage';
 import CourseDetailPage from './pages/CourseDetailPage';
 import PlanPage from './pages/PlanPage';
+import LoginPage from './pages/LoginPage';
 import {AppStateProvider, useAppState} from './state/AppState';
 import {ErrorBox, Loading} from './components/ui';
 import {Link, useRoute} from './lib/router';
@@ -67,6 +68,7 @@ function Content({route}) {
     const {load, reload} = useAppState();
     if (load.status === 'loading') return <Loading label="Loading your profile…"/>;
     if (load.status === 'error') return <ErrorBox error={load.error} onRetry={reload}/>;
+    if (load.status === 'signedOut') return <LoginPage/>;
     return <Page route={route}/>;
 }
 

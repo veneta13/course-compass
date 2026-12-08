@@ -10,7 +10,9 @@ const TABS = [
 ];
 
 export default function Navbar({route}) {
-    const {profile, plan, username} = useAppState();
+    const {profile, plan, username, load, logOut} = useAppState();
+    // Signed out: only the brand, no navigation
+    const signedIn = load.status === 'ready';
     // no profile -> Matches opens the finder
     const tabTarget = (tab) => (tab.key === 'matches' && !hasRecommendationInputs(profile) ? '/' : tab.to);
     const isActive = (tab) => tab.routes.includes(route.name) || undefined;
@@ -23,18 +25,20 @@ export default function Navbar({route}) {
                         Course Compass<span className="brand__suffix">for TU Munich</span>
                     </Link>
 
-                    <nav className="main-nav" aria-label="Main">
+                    {signedIn && <nav className="main-nav" aria-label="Main">
                         {TABS.map((tab) => (
-                            <Link key={tab.key} to={tabTarget(tab)} data-active={isActive(tab)} className="main-nav__link">
+                            <Link key={tab.key} to={tabTarget(tab)} data-active={isActive(tab)}
+                                  className="main-nav__link">
                                 {tab.label}
                                 {tab.key === 'plan' && plan.length > 0 && (
-                                    <span className="main-nav__count" aria-label={`${plan.length} planned`}>{plan.length}</span>
+                                    <span className="main-nav__count"
+                                          aria-label={`${plan.length} planned`}>{plan.length}</span>
                                 )}
                             </Link>
                         ))}
-                    </nav>
+                    </nav>}
 
-                    <div className="header-meta">
+                    {signedIn && <div className="header-meta">
                         <span className="header-meta__semester">{CURRENT_SEMESTER.short}</span>
                         <Link
                             to="/profile"
@@ -43,7 +47,8 @@ export default function Navbar({route}) {
                         >
                             {initialsOf(profile, 'ME')}
                         </Link>
-                    </div>
+                        <button type="button" onClick={logOut} className="link header-meta__logout">Log out</button>
+                    </div>}
                 </div>
             </div>
         </header>

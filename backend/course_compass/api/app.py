@@ -12,15 +12,15 @@ from __future__ import annotations
 from contextlib import asynccontextmanager, contextmanager
 from typing import Literal
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from .. import recommender
 from ..live import database
 from ..recommender.llm import LLMUnavailable
-from . import queries, shapes, user_data
-from .current_user import current_user_id
+from . import auth, queries, shapes, user_data
+from .auth import current_user_id
 from .documents import read_document
 from .semesters import term_id
 
@@ -177,7 +177,26 @@ async def upload_document(file: UploadFile = File(...)):
 
 
 # --------------------------------------------------------------------------
-# The current user's saved data (accounts.* tables)
+# Accounts: sign up, log in, log out (see auth.py)
+# --------------------------------------------------------------------------
+
+@app.post("/api/auth/signup", status_code=201)
+async def sign_up(request: Request, response: Response, credentials: auth.Credentials):
+    return await auth.sign_up(pool(request), response, credentials)
+
+
+@app.post("/api/auth/login")
+async def log_in(request: Request, response: Response, credentials: auth.Credentials):
+    return await auth.log_in(pool(request), response, credentials)
+
+
+@app.post("/api/auth/logout", status_code=204)
+async def log_out(request: Request, response: Response):
+    await auth.end_session(pool(request), request, response)
+
+
+# --------------------------------------------------------------------------
+# The logged-in user's saved data (accounts.* tables); 401 without a session
 # --------------------------------------------------------------------------
 
 @app.get("/api/me")

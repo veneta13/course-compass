@@ -6,6 +6,9 @@ const demo = import.meta.env.VITE_DEMO === 'true' ? await import('../demo') : nu
 const backend = demo ? demo.api : httpApi;
 
 export const api = {
+    logIn: (credentials) => backend.logIn(credentials),
+    signUp: (credentials) => backend.signUp(credentials),
+    logOut: () => backend.logOut(),
     listCourses: () => backend.listCourses(),
     getCourse: (courseId) => backend.getCourse(courseId),
     getRecommendations: (profile) => backend.getRecommendations(toProfilePayload(profile)),

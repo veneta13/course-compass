@@ -16,7 +16,6 @@
     }
 
     /* Thin bars above the header (demo mode, unsaved changes) */
-
     .notice-bar {
         background: var(--color-notice);
         font-size: 0.8125rem;
@@ -35,7 +34,6 @@
     }
 
     /* Header */
-
     .site-header .container {
         display: flex;
         align-items: center;
@@ -109,6 +107,11 @@
         font-size: 0.8125rem;
     }
 
+    .header-meta__logout {
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
     .avatar {
         display: grid;
         place-items: center;
@@ -147,7 +150,6 @@
     }
 
     /* Main area and footer */
-
     .page {
         flex: 1;
         padding-block: 1.75rem 3.5rem;
@@ -165,7 +167,6 @@
     }
 
     /* Page head: big title left, short lead right */
-
     .page-head {
         display: flex;
         flex-direction: column;
@@ -201,7 +202,6 @@
     }
 
     /* A section with its title in a narrow left column, separated by a rule */
-
     .section {
         display: grid;
         grid-template-columns: var(--label-column) minmax(0, 1fr);
@@ -227,7 +227,6 @@
     }
 
     /* Main column plus a narrow sidebar */
-
     .with-aside {
         display: grid;
         grid-template-columns: minmax(0, 1fr) var(--aside-width);
@@ -250,7 +249,6 @@
     }
 
     /* Closing row with a summary on the left and the main action on the right */
-
     .action-bar {
         display: flex;
         flex-wrap: wrap;

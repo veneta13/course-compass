@@ -3,7 +3,6 @@ import pytest
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from course_compass.api import current_user
 from course_compass.api.user_data import Profile
 
 
@@ -61,13 +60,3 @@ def test_bad_commitment_times(start, end):
 def test_unknown_language_pref():
     with pytest.raises(ValidationError):
         profile(language_pref="french")
-
-
-def test_configured_username(monkeypatch):
-    monkeypatch.setenv("COURSE_COMPASS_USER", "  ada.l ")
-    assert current_user.configured_username() == "ada.l"
-    monkeypatch.delenv("COURSE_COMPASS_USER")
-    assert current_user.configured_username() == current_user.DEFAULT_USERNAME
-    monkeypatch.setenv("COURSE_COMPASS_USER", "no spaces allowed")
-    with pytest.raises(HTTPException):
-        current_user.configured_username()

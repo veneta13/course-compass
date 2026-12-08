@@ -41,6 +41,33 @@
         color: var(--color-muted);
     }
 
+    /* Personal details as read-only text, two columns */
+    .details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .details dt {
+        font-size: 0.875rem;
+        color: var(--color-muted);
+    }
+
+    .details dd {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .details__edit {
+        margin-top: 1.25rem;
+    }
+
+    @media (max-width: 40rem) {
+        .details {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
     .skill[data-tone="0"] {
         background: var(--color-panel);
     }

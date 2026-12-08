@@ -1,0 +1,17 @@
+/* Login and sign-up page. */
+
+@layer components {
+    .login {
+        max-width: 30rem;
+        padding-top: 1.5rem;
+    }
+
+    .login__panel {
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-line);
+    }
+
+    .login__modes {
+        margin-bottom: 1.5rem;
+    }
+}

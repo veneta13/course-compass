@@ -6,12 +6,14 @@ import {useAsync} from '../lib/useAsync';
 import {gradeTone, sumOf} from '../lib/format';
 import {CURRENT_SEMESTER} from '../config';
 
-const TEXT_FIELDS = [
+const DETAIL_FIELDS = [
     {key: 'firstName', label: 'First name'},
     {key: 'lastName', label: 'Last name'},
     {key: 'email', label: 'Email', type: 'email'},
     {key: 'degreeProgram', label: 'Degree program'},
     {key: 'specialization', label: 'Specialization'},
+    {key: 'targetGraduation', label: 'Target graduation'},
+    {key: 'targetEcts', label: 'Target ECTS per semester', type: 'number'},
 ];
 
 const SKILL_TONES = 5; // .skill[data-tone="0..4"] in profile.css
@@ -57,7 +59,8 @@ function ProgressSummary() {
                 <strong>Degree progress · {profile.degreeProgram}</strong>
                 <span>{earnedEcts} of {degreeEcts} ECTS · {Math.max(0, degreeEcts - earnedEcts)} to go</span>
             </div>
-            <div className="progress" role="progressbar" aria-valuenow={progressPercent} aria-valuemin={0} aria-valuemax={100}>
+            <div className="progress" role="progressbar" aria-valuenow={progressPercent} aria-valuemin={0}
+                 aria-valuemax={100}>
                 {/* Width depends on the data, so it is set inline. */}
                 <div className="progress__fill" style={{width: `${progressPercent}%`}}/>
             </div>
@@ -70,29 +73,64 @@ function ProgressSummary() {
     );
 }
 
-// Fields save as you type (the app state autosaves with a short delay).
+// Shown as text; "Edit details" turns them into inputs. Save writes them to the
+// profile (the app state then saves it to the backend), Cancel drops the changes.
 function PersonalDetails() {
     const {profile, updateProfile} = useAppState();
+    const [draft, setDraft] = useState(null); // null while not editing
+    const editing = draft !== null;
+    const update = (patch) => setDraft({...draft, ...patch});
+    const targetEctsValid = Number(draft?.targetEcts) >= 1 && Number(draft?.targetEcts) <= 45;
+
+    const startEditing = () => setDraft(Object.fromEntries(DETAIL_FIELDS.map(({key}) => [key, profile[key] ?? ''])));
+    const save = (e) => {
+        e.preventDefault();
+        if (!targetEctsValid) return;
+        const trimmed = Object.fromEntries(DETAIL_FIELDS.map(({key}) => [key, String(draft[key]).trim()]));
+        updateProfile({...trimmed, targetEcts: Number(draft.targetEcts)});
+        setDraft(null);
+    };
+
+    if (!editing) {
+        return (
+            <Section title="Personal details">
+                <dl className="details">
+                    {DETAIL_FIELDS.map(({key, label}) => (
+                        <div key={key}>
+                            <dt>{label}</dt>
+                            <dd>{profile[key] === '' || profile[key] == null ? '—' : profile[key]}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <button type="button" onClick={startEditing} className="btn btn--secondary details__edit">
+                    Edit details
+                </button>
+            </Section>
+        );
+    }
+
     return (
         <Section title="Personal details">
-            <div className="field-grid">
-                {TEXT_FIELDS.map(({key, label, type = 'text'}) => (
-                    <Field key={key} label={label}>
-                        <input type={type} value={profile[key]} onChange={(e) => updateProfile({[key]: e.target.value})}
-                               className="input"/>
-                    </Field>
-                ))}
-                <Field label="Target ECTS per semester">
-                    <input
-                        type="number"
-                        min="1"
-                        max="45"
-                        value={profile.targetEcts}
-                        onChange={(e) => updateProfile({targetEcts: Math.max(1, Number(e.target.value) || 0)})}
-                        className="input"
-                    />
-                </Field>
-            </div>
+            <form onSubmit={save} className="stack">
+                <div className="field-grid">
+                    {DETAIL_FIELDS.map(({key, label, type = 'text'}) => (
+                        <Field key={key} label={label}>
+                            <input
+                                type={type}
+                                value={draft[key]}
+                                onChange={(e) => update({[key]: e.target.value})}
+                                className="input"
+                                {...(type === 'number' ? {min: 1, max: 45} : {})}
+                            />
+                        </Field>
+                    ))}
+                </div>
+                {!targetEctsValid && <p className="error-text">Target ECTS must be between 1 and 45.</p>}
+                <div className="button-row">
+                    <button type="submit" disabled={!targetEctsValid} className="btn btn--primary">Save changes</button>
+                    <button type="button" onClick={() => setDraft(null)} className="link">Cancel</button>
+                </div>
+            </form>
         </Section>
     );
 }
@@ -178,7 +216,8 @@ function AddCourseForm({completedIds, onAdd}) {
             <Field label="Course" className="field--wide">
                 <select value={courseId} onChange={(e) => setCourseId(e.target.value)} className="input" required>
                     <option value="">Choose a course</option>
-                    {choices.map((c) => <option key={c.course_id} value={c.course_id}>{c.course_id} {c.course_name}</option>)}
+                    {choices.map((c) => <option key={c.course_id}
+                                                value={c.course_id}>{c.course_id} {c.course_name}</option>)}
                 </select>
             </Field>
             <Field label="Grade (optional)">
@@ -218,10 +257,12 @@ function CompletedCourses() {
                                 <td>{course.name}</td>
                                 <td className="nowrap">{course.semester}</td>
                                 <td className="num">
-                                    <span className="grade" data-tone={gradeTone(course.grade)}>{course.grade || '—'}</span>
+                                    <span className="grade"
+                                          data-tone={gradeTone(course.grade)}>{course.grade || '—'}</span>
                                 </td>
                                 <td className="num">
-                                    <button type="button" onClick={() => removeCourse(course.id)} className="link link--small"
+                                    <button type="button" onClick={() => removeCourse(course.id)}
+                                            className="link link--small"
                                             aria-label={`Remove ${course.name}`}>
                                         Remove
                                     </button>
@@ -232,7 +273,8 @@ function CompletedCourses() {
                     </table>
                 </div>
             ) : (
-                <p className="hint">No completed courses yet. Add them below or upload your transcript on the start page.</p>
+                <p className="hint">No completed courses yet. Add them below or upload your transcript on the start
+                    page.</p>
             )}
             <AddCourseForm completedIds={courses.map((c) => c.id)} onAdd={addCourse}/>
         </Section>

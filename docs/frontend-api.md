@@ -13,7 +13,8 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | Courses, course details, grade statistics | Served from the TUMonline and TUM Info tables |
 | Reviews, grade-statistics uploads | Saved in `reviews` and `grade_distribution_uploads` |
 | Transcript and CV upload | Uses [transcript_reader.py](../backend/course_compass/api/transcript_reader.py) and Ollama |
-| The current user's profile and plan | Saved in the `accounts` tables ([Database schema](database-schema.md#user-data)). There is no login yet: the backend acts as the user named in `COURSE_COMPASS_USER`. |
+| Accounts and logging in | Username and password, with a session cookie ([auth.py](../backend/course_compass/api/auth.py)) |
+| The logged-in user's profile and plan | Saved in the `accounts` tables ([Database schema](database-schema.md#user-data)) |
 | Recommendations, course match, profile insights | Computed by the [recommender](../backend/course_compass/recommender/README.md). They need Ollama running and `python -m course_compass.recommender build` and `enrich` run once; without Ollama they return `503`. Rating and workload come from the `reviews` table. |
 
 ## Conventions
@@ -38,11 +39,14 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | `uploadDocument` | `POST /api/profile/documents` | multipart: `file` (PDF) | `ParsedDocument` |
 | `submitReview` | `POST /api/courses/{course_id}/reviews` | `ReviewIn` | `201`, `Review` |
 | `uploadGradeDistribution` | `POST /api/courses/{course_id}/grade-distributions/uploads` | multipart: `file` (PNG/JPG/WEBP), `semester`, `exam_type` | `201`, `GradeUpload` |
+| `signUp` | `POST /api/auth/signup` | `{ "username": "ada.l", "password": "…" }` | `201`, `{ "username": "ada.l" }`, sets the session cookie |
+| `logIn` | `POST /api/auth/login` | `{ "username": "ada.l", "password": "…" }` | `{ "username": "ada.l" }`, sets the session cookie |
+| `logOut` | `POST /api/auth/logout` | | `204`, clears the session cookie |
 | `getUserData` | `GET /api/me` | | `UserData` |
 | `saveProfile` | `PUT /api/me/profile` | `SavedProfile` | `204`, no body |
 | `savePlan` | `PUT /api/me/plan` | `{ "course_ids": ["950945730"] }` | `{ "course_ids": [...] }` |
 
-`saveProfile` and `savePlan` replace what is stored. The frontend calls them about 600 ms after the last change. `savePlan` drops repeated ids, keeps the order, and answers `422` if a course doesn't exist. These three aren't in demo mode, which keeps the profile and plan in localStorage.
+`saveProfile` and `savePlan` replace what is stored. The frontend calls them about 600 ms after the last change. `savePlan` drops repeated ids, keeps the order, and answers `422` if a course doesn't exist. These three aren't in demo mode, which keeps the profile and plan in localStorage. In demo mode, logging in accepts any username and password and always shows the sample student.
 
 `getProfileInsights` is called each time the student pauses typing, after about 400 ms, so it should respond quickly.
 
@@ -58,7 +62,9 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 | `uploadGradeDistribution` | `422` for another image type or an empty file, `413` over 5 MB |
 | `getRecommendations`, `getCourseMatch` | `404` for an unknown degree or course, `503` when Ollama isn't running |
 | `getProfileInsights` | `503` when Ollama isn't running |
-| `getUserData`, `saveProfile`, `savePlan` | `503` when the `accounts` tables are missing (run `setup_db`), `500` when `COURSE_COMPASS_USER` isn't a valid username |
+| `getUserData`, `saveProfile`, `savePlan` | `401` without a valid session (the frontend then shows the login page), `503` when the `accounts` tables are missing (run `setup_db`) |
+| `signUp` | `422` for a username that isn't 3 to 40 letters, digits, `.`, `_` or `-`, or a password under 8 characters; `409` when the username is taken (ignoring case) |
+| `logIn` | `401` for a wrong username or password (the same message for both) |
 
 ## Shapes
 

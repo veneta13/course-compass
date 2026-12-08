@@ -176,12 +176,13 @@ erDiagram
 
 | Table | Contents |
 |---|---|
-| `accounts.users` | One row per student: username (unique, ignoring case), profile fields and recommendation preferences. `password_hash` is unused until logging in is added. |
+| `accounts.users` | One row per student: username (unique, ignoring case), profile fields and recommendation preferences. `password_hash` is an scrypt hash (see [auth.py](../backend/course_compass/api/auth.py)); `NULL` means the account can't log in until a password is set. |
 | `accounts.user_documents` | Uploaded transcripts and CVs: file name, size, kind and what the reader found. The PDF isn't kept. |
 | `accounts.user_completed_courses` | Passed modules with ECTS and grade (1.0 to 5.0). `module_id` is a module code or course id, not a foreign key, because transcripts list modules that may not be in `courses`. |
 | `accounts.user_skills` | Skills, unique per user ignoring case |
 | `accounts.user_commitments` | Weekly fixed slots: day, start and end time |
 | `accounts.user_plan_courses` | Courses in the semester plan, in order, with a foreign key to `courses` |
+| `accounts.sessions` | Login sessions: the SHA-256 of the cookie token, the user and when it expires (30 days). Logging out deletes the row. |
 
 Courses and skills read from a document reference it, so deleting the document deletes them. Deleting a user deletes all of their rows.
 
