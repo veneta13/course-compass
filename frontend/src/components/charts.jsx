@@ -1,55 +1,35 @@
-// grade distribution bar chart
+// Grade distribution as horizontal bars.
 
-import {Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis} from 'recharts';
-import {GRADE_BANDS} from '../lib/format';
-
-function GradeTooltip({active, payload}) {
-    if (!active || !payload?.length) return null;
-    const band = payload[0].payload;
-    return (
-        <div className="px-2 py-1 rounded-md bg-slate-900 text-white text-2xs whitespace-nowrap shadow">
-            {band.label}: {band.count} students ({band.percent}%)
-        </div>
-    );
-}
+import {Fragment} from 'react';
+import {GRADE_BANDS, plural} from '../lib/format';
 
 export function GradeDistributionChart({summary}) {
-    const {bands, total_students: total} = summary;
-    if (!total) return <p className="text-xs text-slate-500 py-10 text-center">No grade data yet.</p>;
-
-    const data = GRADE_BANDS.map((band) => ({
-        ...band,
-        count: bands[band.key],
-        percent: Math.round((bands[band.key] / total) * 100),
-    }));
+    const {bands, total_students: total, semester_count: semesters} = summary;
+    if (!total) return <p className="hint">No grade data yet.</p>;
 
     return (
-        <div>
-            <div className="grade-chart h-44" role="img" aria-label="Grade distribution bar chart">
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={data} margin={{top: 18, right: 0, bottom: 0, left: 0}} barCategoryGap={3}>
-                        <XAxis dataKey="label" tickLine={false} interval={0} tick={{fill: 'currentColor'}}/>
-                        <Tooltip content={<GradeTooltip/>} cursor={false} isAnimationActive={false}/>
-                        <Bar dataKey="count" radius={[4, 4, 0, 0]} minPointSize={2} isAnimationActive={false}>
-                            <LabelList dataKey="percent" position="top" formatter={(percent) => `${percent}%`}/>
-                            {data.map((band) => (
-                                <Cell key={band.key} className={band.key === 'failed' ? 'failed-bar' : undefined}/>
-                            ))}
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
-            <table className="sr-only">
-                <caption>Grade distribution</caption>
-                <tbody>
-                {data.map((band) => (
-                    <tr key={band.key}>
-                        <th>{band.label}</th>
-                        <td>{band.count}</td>
-                    </tr>
-                ))}
-                </tbody>
-            </table>
+        <div className="bars">
+            {GRADE_BANDS.map((band) => {
+                const count = bands[band.key];
+                const percent = Math.round((count / total) * 100);
+                const failed = band.key === 'failed';
+                return (
+                    <Fragment key={band.key}>
+                        <span>{failed ? band.name : `${band.name} (${band.label})`}</span>
+                        <div className="bar">
+                            {/* Width depends on the data, so it is set inline. */}
+                            <div
+                                className={`bar__fill${failed ? ' bar__fill--failed' : ''}`}
+                                style={{width: `${percent}%`}}
+                            />
+                        </div>
+                        <span className="bars__count">{count} · {percent}%</span>
+                    </Fragment>
+                );
+            })}
+            <p className="bars__note">
+                {total} {plural(total, 'student')} over {semesters} {plural(semesters, 'semester')}
+            </p>
         </div>
     );
 }

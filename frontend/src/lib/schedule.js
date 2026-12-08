@@ -3,6 +3,15 @@
 export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 export const ALL_DAYS = [...WEEKDAYS, 'Sat', 'Sun'];
 
+const DAY_NAMES = {
+    Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday',
+};
+
+// {day: 'Mon', start: '10:00', end: '12:00'} -> 'Monday 10:00–12:00'
+export function formatSlotLong(slot) {
+    return `${DAY_NAMES[slot.day] || slot.day} ${slot.start}–${slot.end}`;
+}
+
 export function toMinutes(time) {
     const [hours, minutes] = time.split(':').map(Number);
     return hours * 60 + minutes;

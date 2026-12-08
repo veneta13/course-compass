@@ -6,6 +6,13 @@ The importer stores course listings and, where available, detailed descriptions,
 
 The scraper is `tumonline.py`. Run the commands below from the repository root after installing the project (`pip install -e .`).
 
+This folder has two more scrapers. Unlike `tumonline.py`, they write files under `database/scraped/`, which an importer then loads (see [Importing data](../../../../README.md#importing-data)):
+
+| Scraper | Writes | Imported by |
+| --- | --- | --- |
+| `python -m course_compass.stale.scrapers.tum_rating --only-rated` | `database/scraped/tum_rating/` (`courses.json`, `details.jsonl`, …). Options: `--out`, `--workers`, `--delay`, `--limit`, `--refresh` | `course_compass.stale.importers.tum_rating_reviews` |
+| `python -m course_compass.stale.scrapers.tum_modules` | `database/scraped/tum_modules/modules.jsonl`: credits from the TUM module handbook for every module code in `course_module_codes`, so it needs the courses imported. Options: `--out`, `--delay` | `course_compass.stale.importers.tum_modules` |
+
 ## Requirements
 
 - **Python 3.10 or newer**
@@ -323,6 +330,8 @@ The importer creates the following relations automatically when a `courses` impo
 `courses.semester_id` references `semesters.semester_id`; `course_degrees.course_id` and `course_texts.course_id` reference `courses.course_id`. Missing detail endpoints may leave their associated JSON fields and text values `NULL`.
 
 The schema uses `CREATE TABLE IF NOT EXISTS` and `CREATE OR REPLACE VIEW`. It initializes missing relations but **does not automatically migrate or change existing table columns**.
+
+The app's full schema is [schema.sql](../../live/schema.sql) (see [Database schema](../../../../docs/database-schema.md)). The scraper's copy of `course_catalog` is older: it lacks the module-handbook ECTS from `course_module_ects`, and running the scraper replaces the app's view with it. Run `python -m course_compass.live.setup_db` after each import to restore it.
 
 ## 7. Inspect the database and query courses
 

@@ -74,7 +74,7 @@ The frontend talks to a FastAPI app in `backend`. It needs the database from [Ge
 
 The backend stores the student's profile and plan in the database. There is no login yet. It acts as the user named by `COURSE_COMPASS_USER` in `.env` (default `student`), and creates that user the first time. Change the name to switch to another student's data.
 
-Uploading a transcript or CV also needs Ollama with `llama3.1:8b`; see [Transcript & CV Reader](#transcript--cv-reader). Recommendations answer "not available yet" until the recommender is merged. [Frontend API contract](docs/frontend-api.md) lists every route.
+Uploading a transcript or CV also needs Ollama with `llama3.1:8b`; see [Transcript & CV Reader](#transcript--cv-reader). Recommendations need the [recommender](#recommender) set up and answer `503` while Ollama isn't running. [Frontend API contract](docs/frontend-api.md) lists every route.
 
 ## Frontend
 
@@ -170,7 +170,7 @@ The recommender ranks the courses of a degree for one student profile and explai
 
 How to call it from an endpoint, how the score works, which models to use on which machine, and what data it still waits for: [Recommender](backend/course_compass/recommender/README.md).
 
-# Transcript & CV Reader
+## Transcript & CV Reader
 
 Local API that extracts structured information from academic transcripts and CVs using Ollama.
 
@@ -184,9 +184,10 @@ ollama pull llama3.1:8b
 # 2. Create virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
-pip install fastapi uvicorn python-multipart pdfplumber ollama
+pip install -e ".[documents]"
 
 # 3. Run the API
 uvicorn course_compass.api.transcript_reader:app --reload
+```
 
-#4 Open [127.0.0.1](http://127.0.0.1:8000/) to upload a PDF.
+Then open http://127.0.0.1:8000/ to upload a PDF.

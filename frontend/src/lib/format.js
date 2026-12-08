@@ -2,15 +2,24 @@ const MISSING = '—';
 
 // Order and labels of GradeSummary.bands, matching the grade_distribution_bands view.
 export const GRADE_BANDS = [
-    {key: 'very_good', label: '1.0–1.5'},
-    {key: 'good', label: '1.6–2.5'},
-    {key: 'satisfactory', label: '2.6–3.5'},
-    {key: 'sufficient', label: '3.6–4.0'},
-    {key: 'failed', label: 'Failed'},
+    {key: 'very_good', name: 'Very good', label: '1.0–1.5'},
+    {key: 'good', name: 'Good', label: '1.6–2.5'},
+    {key: 'satisfactory', name: 'Satisfactory', label: '2.6–3.5'},
+    {key: 'sufficient', name: 'Sufficient', label: '3.6–4.0'},
+    {key: 'failed', name: 'Failed', label: 'Failed'},
 ];
 
 export function formatGrade(grade) {
     return grade == null ? MISSING : Number(grade).toFixed(1);
+}
+
+// 'good' for 1.0–1.7, 'weak' for 2.7 and worse, 'neutral' in between, 'none' if not a grade
+export function gradeTone(grade) {
+    const value = parseFloat(grade);
+    if (Number.isNaN(value)) return 'none';
+    if (value <= 1.7) return 'good';
+    if (value >= 2.7) return 'weak';
+    return 'neutral';
 }
 
 export function formatPercent(share) {

@@ -1,93 +1,81 @@
-import {Check, ChevronRight} from 'lucide-react';
 import {Link} from '../lib/router';
-import {formatGrade, formatPercent, formatRating, workloadLabel} from '../lib/format';
-import {formatSchedule} from '../lib/schedule';
-import {CautionItem, CourseTags, MatchBadge, PlanToggleButton, StatTile, Tag} from './ui';
+import {ALL_DAYS} from '../lib/schedule';
+import {formatGrade, gradeTone} from '../lib/format';
+import {MatchScore, PlanToggleButton, Rating, Stat, Tag, WorkloadTag} from './ui';
+
+// 'Mon, Thu': each weekday once, in week order
+const lectureDays = (schedule) => ALL_DAYS.filter((day) => schedule.some((slot) => slot.day === day)).join(', ');
+
+const GRADE_TAG_TONES = {good: 'good', weak: 'weak', neutral: 'type'};
 
 export default function RecommendationCard({rank, result, clashWith}) {
     const {course, match, reasons, cautions, blocked_by: blockedBy} = result;
-    const grades = course.grade_summary;
+    const {rating} = course;
+    const averageGrade = course.grade_summary.average_grade;
+    const schedule = course.offering.schedule || [];
     const clashLabel = blockedBy[0] ? `your ${blockedBy[0]}` : clashWith;
     const coursePath = `/courses/${course.course_id}`;
 
     return (
-        <article className="card">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4">
-                <div className="flex items-start gap-3 min-w-0">
-                    <span
-                        className="size-7 sm:size-8 rounded-full bg-slate-900 text-white text-sm font-bold flex items-center justify-center shrink-0">
-                        {rank}
-                    </span>
-                    <div className="min-w-0">
-                        <Link to={coursePath}
-                              className="section-title hover:text-blue-700 transition">
-                            {course.course_name}
-                        </Link>
-                        <div className="flex flex-wrap gap-1.5 mt-2">
-                            <CourseTags course={course}/>
-                            {clashLabel
-                                ? <Tag tone="amber">Clashes with {clashLabel}</Tag>
-                                : <Tag>{formatSchedule(course.offering.schedule)}</Tag>}
+        <li className="rec">
+            <span className="rec__rank">{rank}</span>
+            <div className="rec__body">
+                <div className="rec__head">
+                    <div>
+                        <Link to={coursePath} className="course-link course-link--lg">{course.course_name}</Link>
+                        <div className="tag-list rec__tags">
+                            <WorkloadTag workload={course.workload}/>
+                            {averageGrade != null && (
+                                <Tag tone={GRADE_TAG_TONES[gradeTone(averageGrade)]}>
+                                    Avg. grade {formatGrade(averageGrade)}
+                                </Tag>
+                            )}
+                            {clashLabel && <Tag tone="warn">Clashes with {clashLabel}</Tag>}
+                            {!clashLabel && schedule.length > 0 && <Tag tone="good">No clashes</Tag>}
                         </div>
                     </div>
+                    <MatchScore match={match}/>
                 </div>
-                <div className="self-start sm:self-auto ml-10 sm:ml-0">
-                    <MatchBadge match={match}/>
-                </div>
-            </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-5">
-                <StatTile label="Pass rate" value={formatPercent(grades.pass_rate)}/>
-                <StatTile label="Average grade" value={formatGrade(grades.average_grade)}/>
-                <StatTile label="Workload" value={workloadLabel(course.workload)}/>
-                <StatTile label="Student rating" value={formatRating(course.rating)}
-                          sub={`${course.rating.count} reviews`}/>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
-                <div className="rounded-xl bg-emerald-50/70 p-4">
-                    <h3 className="text-xs font-semibold text-emerald-800 mb-2">Why it fits you</h3>
-                    <ul className="space-y-2">
-                        {reasons.slice(0, 2).map((reason) => (
-                            <li key={reason.title} className="flex gap-2 text-xs text-slate-700 leading-relaxed">
-                                <Check className="size-3.5 mt-0.5 shrink-0 text-emerald-600"/>
-                                <span>{reason.short}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-                <div className="rounded-xl bg-amber-50/70 p-4">
-                    <h3 className="text-xs font-semibold text-amber-800 mb-2">Be cautious of</h3>
-                    {cautions.length ? (
-                        <ul className="space-y-2">
-                            {cautions.slice(0, 2).map((caution) => <CautionItem key={caution.title}
-                                                                                caution={caution}/>)}
-                        </ul>
-                    ) : (
-                        <p className="text-xs text-slate-600">Nothing stands out for your profile.</p>
-                    )}
-                </div>
-            </div>
-
-            <div
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-100">
-                <p className="text-xs text-slate-500 leading-relaxed">
-                    {course.review_summary?.oneLiner && `Students say: ${course.review_summary.oneLiner}`}
-                </p>
-                <div className="flex gap-2 shrink-0">
-                    <PlanToggleButton
-                        courseId={course.course_id}
-                        addLabel="Add to plan"
-                        className="flex-1 sm:flex-none"
+                <dl className="stats">
+                    <Stat label="Type" value={course.course_type || '—'} text/>
+                    <Stat label="ECTS" value={course.ects ?? '—'}/>
+                    <Stat
+                        label="Student rating"
+                        value={rating.average == null ? '—' : <Rating value={rating.average}/>}
+                        sub={`${rating.count} ${rating.count === 1 ? 'review' : 'reviews'}`}
                     />
-                    <Link
-                        to={coursePath}
-                        className="btn-sm btn-soft flex-1 sm:flex-none"
-                    >
-                        View full analysis <ChevronRight className="size-3.5"/>
-                    </Link>
+                    <Stat
+                        label="Days"
+                        value={schedule.length ? lectureDays(schedule) : 'Not published yet'}
+                        text
+                    />
+                </dl>
+
+                <div className="fit-grid">
+                    <div>
+                        <h3 className="fit-title fit-title--good">Why it fits you</h3>
+                        <ul className="bullets">
+                            {reasons.slice(0, 2).map((reason) => <li key={reason.title}>{reason.short}</li>)}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 className="fit-title fit-title--caution">Be cautious of</h3>
+                        {cautions.length ? (
+                            <ul className="bullets">
+                                {cautions.slice(0, 2).map((caution) => <li key={caution.title}>{caution.text}</li>)}
+                            </ul>
+                        ) : (
+                            <p className="hint">Nothing stands out for your profile.</p>
+                        )}
+                    </div>
+                </div>
+
+                <div className="button-row">
+                    <PlanToggleButton courseId={course.course_id}/>
+                    <Link to={coursePath} className="link link--strong">View full analysis →</Link>
                 </div>
             </div>
-        </article>
+        </li>
     );
 }

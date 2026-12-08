@@ -1,9 +1,8 @@
 import {useState} from 'react';
-import {Plus} from 'lucide-react';
 import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {useAppState} from '../state/AppState';
-import {BackLink, ErrorBox, Loading} from '../components/ui';
+import {BackLink, ErrorBox, Loading, PageHead} from '../components/ui';
 import RecommendationCard from '../components/RecommendationCard';
 import {coursesClash} from '../lib/schedule';
 import {byWorkload, plural, shortCourseName} from '../lib/format';
@@ -49,36 +48,31 @@ export default function MatchesPage() {
     return (
         <div>
             <BackLink to="/">Edit your profile</BackLink>
-            <h1 className="page-title mt-2">
-                {visible.length} {plural(visible.length, 'course')} worth your time this semester
-            </h1>
-            <p className="lead mt-2">
-                {data.summary} Out of {data.total_offered} courses offered this semester, {data.passed_constraints} passed
-                your constraints.
-            </p>
+            <PageHead
+                title={`${visible.length} ${plural(visible.length, 'course')} worth your time`}
+            />
 
             {combination.course_ids.length > 0 && <CombinationBanner combination={combination}/>}
 
-            <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
-                <span className="text-xs text-slate-500 mr-1 shrink-0">Show</span>
+            <div className="toggle-row matches-views" role="group" aria-label="Show">
+                <span className="toggle-row__label">Show</span>
                 {VIEWS.map((v) => (
                     <button
                         key={v.key}
                         type="button"
                         onClick={() => setViewKey(v.key)}
                         data-active={viewKey === v.key || undefined}
-                        className="chip shrink-0"
+                        aria-pressed={viewKey === v.key}
+                        className="tab"
                     >
                         {v.label}
                     </button>
                 ))}
             </div>
 
-            <div className="space-y-4 sm:space-y-5 mt-4">
+            <ol className="rec-list">
                 {visible.length === 0 && (
-                    <p className="text-sm text-slate-500 py-10 text-center">
-                        No courses match this filter. Try another view or relax your constraints.
-                    </p>
+                    <li className="empty">No courses match this filter. Try another view or relax your constraints.</li>
                 )}
                 {visible.map((result, i) => (
                     <RecommendationCard
@@ -88,7 +82,7 @@ export default function MatchesPage() {
                         clashWith={combinationClashFor(result.course)}
                     />
                 ))}
-            </div>
+            </ol>
         </div>
     );
 }
@@ -97,35 +91,27 @@ function CombinationBanner({combination}) {
     const {plan, addToPlan} = useAppState();
     const allInPlan = combination.course_ids.every((id) => plan.includes(id));
     return (
-        <section className="card-dark mt-6 flex flex-col lg:flex-row lg:items-center gap-5 justify-between">
-            <div className="min-w-0">
-                <div className="caps-label">Suggested combination</div>
-                <div className="text-base sm:text-lg font-bold mt-1">
-                    {combination.title}
-                </div>
-                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed max-w-2xl">{combination.note}</p>
+        <section className="combo">
+            <div className="combo__main">
+                <div className="caps">Suggested combination</div>
+                <div className="combo__title">{combination.title}</div>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 shrink-0">
-                <div className="flex gap-8">
-                    <div>
-                        <div className="text-2xl font-extrabold">{combination.ects} / {combination.target_ects}</div>
-                        <div className="text-2xs text-slate-400">ECTS of your target</div>
-                    </div>
-                    <div>
-                        <div className="text-2xl font-extrabold">{combination.clashes}</div>
-                        <div className="text-2xs text-slate-400">timetable clashes</div>
-                    </div>
-                </div>
-                <button
-                    type="button"
-                    disabled={allInPlan}
-                    onClick={() => addToPlan(combination.course_ids)}
-                    className="btn-sm btn-secondary"
-                >
-                    <Plus className="size-3.5"/>
-                    {allInPlan ? 'In your plan' : 'Add all to plan'}
-                </button>
+            <div className="combo__stat">
+                <div className="combo__number">{combination.ects} / {combination.target_ects}</div>
+                <div className="combo__label">ECTS of your target</div>
             </div>
+            <div className="combo__stat">
+                <div className="combo__number">{combination.clashes}</div>
+                <div className="combo__label">timetable clashes</div>
+            </div>
+            <button
+                type="button"
+                disabled={allInPlan}
+                onClick={() => addToPlan(combination.course_ids)}
+                className="btn btn--inverse"
+            >
+                {allInPlan ? '✓ In your plan' : 'Add all to plan'}
+            </button>
         </section>
     );
 }

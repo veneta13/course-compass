@@ -1,116 +1,132 @@
-import {AlertTriangle, Check, Info, Loader2, Plus} from 'lucide-react';
 import {Link} from '../lib/router';
-import {ectsLabel} from '../lib/format';
+import {ectsLabel, formatGrade, formatPercent, workloadLabel} from '../lib/format';
 import {useAppState} from '../state/AppState';
 
-export function Field({label, children}) {
+export function Field({label, children, className = ''}) {
     return (
-        <label className="block">
-            <span className="field-label">{label}</span>
+        <label className={`field ${className}`}>
+            <span className="field__label">{label}</span>
             {children}
         </label>
     );
 }
 
-const TAG_TONES = {
-    slate: 'bg-white text-slate-700 border-slate-200',
-    blue: 'bg-blue-50 text-blue-800 border-blue-200/70',
-    amber: 'bg-amber-50 text-amber-800 border-amber-200',
-};
+// A page section with its title in the left column.
+export function Section({title, children, id}) {
+    return (
+        <section className="section" id={id}>
+            <h2 className="section__title">{title}</h2>
+            <div className="section__body">{children}</div>
+        </section>
+    );
+}
 
-export function Tag({children, tone = 'slate'}) {
-    return <span className={`tag ${TAG_TONES[tone]}`}>{children}</span>;
+export function PageHead({kicker, title, ink = false}) {
+    return (
+        <header className="page-head">
+            {kicker && <div className="page-head__kicker">{kicker}</div>}
+            <h1 className={`page-title${ink ? ' page-title--ink' : ''}`}>{title}</h1>
+        </header>
+    );
+}
+
+export function Tag({children, tone, size}) {
+    const classes = ['tag', tone && `tag--${tone}`, size && `tag--${size}`].filter(Boolean).join(' ');
+    return <span className={classes}>{children}</span>;
+}
+
+export function WorkloadTag({workload}) {
+    if (!workload) return null;
+    return <Tag tone={workload}>{workloadLabel(workload)} workload</Tag>;
 }
 
 export function CourseTags({course}) {
     return (
         <>
+            {course.course_type && <Tag tone="type">{course.course_type}</Tag>}
             {course.ects != null && <Tag>{ectsLabel(course.ects)}</Tag>}
-            {course.course_type && <Tag>{course.course_type}</Tag>}
-            {course.language && <Tag>{course.language}</Tag>}
+            <WorkloadTag workload={course.workload}/>
         </>
     );
 }
 
-export function PlanToggleButton({courseId, addLabel, className = ''}) {
+export function PlanToggleButton({courseId, className = 'btn btn--secondary'}) {
     const {plan, togglePlan} = useAppState();
     const planned = plan.includes(courseId);
     return (
         <button
             type="button"
             onClick={() => togglePlan(courseId)}
-            data-active={planned || undefined}
-            className={`btn-sm btn-toggle ${className}`}
+            className={className}
+            title={planned ? 'Remove from your plan' : undefined}
         >
-            {planned ? <Check className="size-3.5"/> : <Plus className="size-3.5"/>}
-            {planned ? 'In plan' : addLabel}
+            {planned ? '✓ In your plan' : 'Add to plan'}
         </button>
     );
 }
 
 // `inputProps` and `dropZoneProps` come from useFileDrop
-export function DropZone({icon, label, mobileLabel, hint, dragging, inputProps, dropZoneProps, accept, multiple}) {
+export function DropZone({label, hint, dragging, inputProps, dropZoneProps, accept, multiple}) {
     return (
-        <>
-            <input {...inputProps} accept={accept} multiple={multiple}/>
-            <div {...dropZoneProps} data-active={dragging || undefined} className="drop-zone">
-                <div className="size-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mb-3">
-                    {icon}
-                </div>
-                <p className="text-sm text-slate-700 font-medium">
-                    <span className="hidden sm:inline">{label}, or </span>
-                    <span className="text-blue-600 underline font-semibold">
-                        <span className="sm:hidden">{mobileLabel}</span>
-                        <span className="hidden sm:inline">browse</span>
-                    </span>
-                </p>
-                <p className="text-xs text-slate-400 mt-1.5">{hint}</p>
+        <div {...dropZoneProps} data-active={dragging || undefined} className="drop-zone">
+            <div className="drop-zone__title">{label}</div>
+            <div className="drop-zone__hint">{hint}</div>
+            <div className="drop-zone__picker">
+                <span className="field__label">Choose a file</span>
+                {/* The whole zone opens the picker; stop the input's own click from opening it twice. */}
+                <input {...inputProps} className="" accept={accept} multiple={multiple}
+                       onClick={(e) => e.stopPropagation()}/>
             </div>
-        </>
-    );
-}
-
-export function MatchBadge({match, size = 'md'}) {
-    const tone = match >= 80 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700';
-    const large = size === 'lg';
-    return (
-        <div
-            className={`inline-flex items-center gap-2 rounded-xl shrink-0 ${tone} ${large ? 'px-5 py-3' : 'px-4 py-2'}`}>
-            <span className={`font-extrabold tracking-tight ${large ? 'text-3xl' : 'text-2xl'}`}>{match}%</span>
-            <span className="text-2xs font-semibold leading-tight">
-                match
-                <br/>
-                for you
-            </span>
         </div>
     );
 }
 
-export function StatTile({label, value, sub}) {
+export function MatchScore({match}) {
     return (
-        <div className="stat-tile">
-            <div className="text-2xs text-slate-500">{label}</div>
-            <div className="text-base font-bold text-slate-900 mt-0.5 truncate">
-                {value}
-                {sub && <span className="text-2xs font-normal text-slate-400"> · {sub}</span>}
-            </div>
+        <div className="match">
+            <div className="match__value">{match}%</div>
+            <div className="match__label">match for you</div>
+        </div>
+    );
+}
+
+// Pass rate, average grade, workload and rating on a tinted strip.
+export function CourseStats({course, large = false}) {
+    const grades = course.grade_summary;
+    const {rating} = course;
+    return (
+        <dl className={`stats${large ? ' stats--lg' : ''}`}>
+            <Stat label="Pass rate" value={formatPercent(grades.pass_rate)}/>
+            <Stat label="Average grade" value={formatGrade(grades.average_grade)}/>
+            <Stat label="Workload" value={workloadLabel(course.workload)}/>
+            <Stat
+                label="Student rating"
+                value={rating.average == null ? '—' : <Rating value={rating.average}/>}
+                sub={`${rating.count} ${rating.count === 1 ? 'review' : 'reviews'}`}
+            />
+        </dl>
+    );
+}
+
+// `text` suits longer values such as a course type or lecture times.
+export function Stat({label, value, sub, text = false}) {
+    return (
+        <div>
+            <dt className="stat__label">{label}</dt>
+            <dd className={`stat__value${text ? ' stat__value--text' : ''}`}>{value}</dd>
+            {sub && <dd className="stat__sub">{sub}</dd>}
         </div>
     );
 }
 
 export function BackLink({to, children}) {
-    return (
-        <Link to={to}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-800 transition">
-            <span aria-hidden>‹</span> {children}
-        </Link>
-    );
+    return <Link to={to} className="back-link">← {children}</Link>;
 }
 
 export function Loading({label = 'Loading…'}) {
     return (
-        <div className="flex items-center justify-center gap-2 py-20 text-sm text-slate-500">
-            <Loader2 className="size-4 animate-spin text-blue-600"/>
+        <div className="loading">
+            <span className="spinner" aria-hidden/>
             {label}
         </div>
     );
@@ -118,64 +134,35 @@ export function Loading({label = 'Loading…'}) {
 
 export function ErrorBox({error, onRetry}) {
     return (
-        <div
-            className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center justify-between gap-4">
+        <div className="alert" role="alert">
             <span>Something went wrong: {error?.message || String(error)}</span>
-            {onRetry && (
-                <button type="button" onClick={onRetry} className="font-semibold underline cursor-pointer">
-                    Try again
-                </button>
-            )}
+            {onRetry && <button type="button" onClick={onRetry} className="link link--strong">Try again</button>}
         </div>
     );
 }
 
-const WARNING_STYLE = {box: 'bg-amber-50/80', icon: 'text-amber-600', label: 'text-amber-700', Icon: AlertTriangle};
-const CAUTION_STYLES = {
-    high: {...WARNING_STYLE, name: 'High'},
-    medium: {...WARNING_STYLE, name: 'Medium'},
-    low: {box: 'bg-slate-50', icon: 'text-slate-500', label: 'text-slate-600', Icon: Info, name: 'Low'},
-};
-
-export function CautionItem({caution, detailed = false}) {
-    const style = CAUTION_STYLES[caution.level] || CAUTION_STYLES.low;
-    const {Icon} = style;
-    if (!detailed) {
-        return (
-            <li className="flex gap-2 text-xs text-slate-700 leading-relaxed">
-                <Icon className={`size-3.5 mt-0.5 shrink-0 ${style.icon}`}/>
-                <span>{caution.text}</span>
-            </li>
-        );
-    }
+export function StarIcon({filled}) {
     return (
-        <div className={`rounded-xl p-4 flex gap-3 ${style.box}`}>
-            <Icon className={`size-4 mt-0.5 shrink-0 ${style.icon}`}/>
-            <div>
-                <div className="text-sm">
-                    <span className={`font-semibold ${style.label}`}>{style.name}</span>
-                    <span className="text-slate-400"> · </span>
-                    <span className="font-semibold text-slate-900">{caution.title}</span>
-                </div>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">{caution.text}</p>
-            </div>
-        </div>
-    );
-}
-
-export function StarIcon({filled, className}) {
-    return (
-        <svg viewBox="0 0 20 20" className={`${className} ${filled ? 'text-amber-400' : 'text-slate-200'}`}
-             fill="currentColor" aria-hidden>
+        <svg viewBox="0 0 20 20" className="star" data-filled={filled || undefined} aria-hidden>
             <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/>
         </svg>
     );
 }
 
-export function Stars({value, size = 'size-4'}) {
+export function Stars({value}) {
     return (
-        <span className="inline-flex items-center" aria-label={`${value} out of 5`}>
-            {[1, 2, 3, 4, 5].map((i) => <StarIcon key={i} filled={i <= Math.round(value)} className={size}/>)}
+        <span className="stars" role="img" aria-label={`${value} out of 5`}>
+            {[1, 2, 3, 4, 5].map((i) => <StarIcon key={i} filled={i <= Math.round(value)}/>)}
+        </span>
+    );
+}
+
+// Stars followed by the number, e.g. ★★★★☆ 4.1
+export function Rating({value}) {
+    return (
+        <span className="rating">
+            <Stars value={value}/>
+            <span className="rating__value">{value.toFixed(1)}</span>
         </span>
     );
 }

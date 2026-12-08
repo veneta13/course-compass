@@ -116,13 +116,13 @@ All weights and thresholds are in [config.py](config.py).
 |---|---|
 | Semesters | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one. |
 | ECTS and assessment types | ECTS come from the module handbook (`course_module_ects`, joined in `COURSES_SQL` in [items.py](items.py)); 717 of 868 items have them. `courses.examination_method` is almost empty, so the format term uses the LLM's reading of the description. |
-| Workload and rating | No data yet, so both count as neutral. They switch on when reviews have workloads and ratings. |
+| Workload and rating | `build` doesn't read `reviews` yet, so both count as neutral in the score. The API fills `rating` and `workload` in the response from `reviews`, so the cards still show them. |
 | Priorities from the text | The 3B model sometimes misreads them, e.g. "I'm not good at math" read as "low workload: top priority". An explicit "What matters most?" control in the UI, sent as `priorities`, is more reliable. |
 | Speed | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`. |
 
 ## Notes for the frontend
 
-- `review_summary` is always `null` for now. `RecommendationCard` and `CourseDetailPage` read `course.review_summary.oneLiner` and crash on `null`.
+- `review_summary` is always `null` for now; the frontend handles that.
 - `ects` is `null` for courses whose module isn't in the handbook, and `workload` until reviews report it.
 - `profile_insights` calls the LLM for every new text. Asking only when the student has finished typing (a button, or when the text field loses focus) avoids a queue of half-typed texts.
 

@@ -1,8 +1,7 @@
 // contribution form for review, exams
 import {useEffect, useState} from 'react';
-import {CheckCircle2, ImageUp, X} from 'lucide-react';
 import {api} from '../api/client';
-import {WORKLOADS, formatSemester, plural, workloadLabel} from '../lib/format';
+import {WORKLOADS, plural, workloadLabel} from '../lib/format';
 import {useFileDrop} from '../lib/useFileDrop';
 import {DropZone, Field, StarIcon} from './ui';
 
@@ -40,16 +39,9 @@ function useSubmission() {
 
 function Success({children, onAgain}) {
     return (
-        <div
-            className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-2">
-            <CheckCircle2 className="size-4 mt-0.5 text-emerald-600 shrink-0"/>
-            <div>
-                {children}
-                <button type="button" onClick={onAgain}
-                        className="block mt-1 text-xs font-semibold underline cursor-pointer">
-                    Submit another
-                </button>
-            </div>
+        <div className="alert alert--success" role="status">
+            <span>{children}</span>
+            <button type="button" onClick={onAgain} className="link link--strong">Submit another</button>
         </div>
     );
 }
@@ -57,7 +49,7 @@ function Success({children, onAgain}) {
 function SemesterSelect({value, onChange}) {
     return (
         <select value={value} onChange={(e) => onChange(e.target.value)} className="input">
-            {SEMESTERS.map((code) => <option key={code} value={code}>{formatSemester(code)}</option>)}
+            {SEMESTERS.map((code) => <option key={code} value={code}>{code}</option>)}
         </select>
     );
 }
@@ -66,19 +58,21 @@ function StarRatingInput({value, onChange}) {
     const [hovered, setHovered] = useState(0);
     const shown = hovered || value;
     return (
-        <div className="flex gap-1" onMouseLeave={() => setHovered(0)}>
+        <div className="star-input" onMouseLeave={() => setHovered(0)}>
             {[1, 2, 3, 4, 5].map((stars) => (
                 <button
                     key={stars}
                     type="button"
                     aria-label={`${stars} ${plural(stars, 'star')}`}
+                    aria-pressed={value === stars}
                     onMouseEnter={() => setHovered(stars)}
                     onClick={() => onChange(stars)}
-                    className="p-1 cursor-pointer"
+                    className="star-input__button"
                 >
-                    <StarIcon filled={stars <= shown} className="size-7"/>
+                    <StarIcon filled={stars <= shown}/>
                 </button>
             ))}
+            <span className="star-input__hint">{value ? `${value} of 5` : 'Tap a star to rate'}</span>
         </div>
     );
 }
@@ -110,12 +104,12 @@ export function ReviewForm({courseId, onSubmitted}) {
     }
 
     return (
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="stack">
             <div>
-                <span className="field-label">Your rating</span>
+                <span className="field__label">Your rating</span>
                 <StarRatingInput value={review.rating} onChange={(rating) => update({rating})}/>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="field-grid">
                 <Field label="Semester you took it">
                     <SemesterSelect value={review.semester} onChange={(semester) => update({semester})}/>
                 </Field>
@@ -132,17 +126,18 @@ export function ReviewForm({courseId, onSubmitted}) {
                         rows={4}
                         value={review.review_text}
                         onChange={(e) => update({review_text: e.target.value})}
-                        className="input resize-none"
+                        className="input"
                         placeholder="What was good, what was hard, and what should future students know?"
                     />
                 </Field>
-                <p className="text-2xs text-slate-400 mt-1">At least {MIN_REVIEW_LENGTH} characters. Reviews are
-                    anonymous.</p>
+                <p className="hint">At least {MIN_REVIEW_LENGTH} characters. Reviews are anonymous.</p>
             </div>
             {submission.error && <p className="error-text">{submission.error}</p>}
-            <button type="submit" disabled={!valid || submission.saving} className="btn btn-primary w-full sm:w-auto">
-                {submission.saving ? 'Submitting…' : 'Submit review'}
-            </button>
+            <div>
+                <button type="submit" disabled={!valid || submission.saving} className="btn btn--primary">
+                    {submission.saving ? 'Submitting…' : 'Submit review'}
+                </button>
+            </div>
         </form>
     );
 }
@@ -193,12 +188,12 @@ export function GradeDistributionForm({courseId}) {
     }
 
     return (
-        <form onSubmit={submit} className="space-y-4">
-            <p className="text-xs text-slate-500 leading-relaxed">
+        <form onSubmit={submit} className="stack">
+            <p className="hint">
                 Upload a screenshot of the official grade statistics published after the exam, for example from
                 TUMonline. Make sure the number of students per grade is readable.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="field-grid">
                 <Field label="Semester">
                     <SemesterSelect value={semester} onChange={setSemester}/>
                 </Field>
@@ -211,31 +206,28 @@ export function GradeDistributionForm({courseId}) {
             </div>
 
             {previewUrl ? (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
-                    <img src={previewUrl} alt="Preview of the uploaded grade statistics"
-                         className="max-h-72 w-full object-contain rounded-lg"/>
-                    <div className="flex items-center justify-between gap-2 mt-2 px-1">
-                        <span className="text-xs text-slate-600 truncate">{file.name}</span>
-                        <button type="button" onClick={() => setFile(null)} className="btn-sm btn-ghost">
-                            <X className="size-3.5"/> Remove
-                        </button>
-                    </div>
-                </div>
+                <figure className="upload-preview">
+                    <img src={previewUrl} alt="Preview of the uploaded grade statistics"/>
+                    <figcaption className="row">
+                        <span>{file.name}</span>
+                        <button type="button" onClick={() => setFile(null)} className="link link--small">Remove</button>
+                    </figcaption>
+                </figure>
             ) : (
                 <DropZone
                     {...fileDrop}
                     accept={IMAGE_TYPES.join(',')}
-                    icon={<ImageUp className="size-5"/>}
                     label="Drop a screenshot here"
-                    mobileLabel="Choose a screenshot"
                     hint="PNG, JPG or WEBP, up to 5 MB"
                 />
             )}
 
             {submission.error && <p className="error-text">{submission.error}</p>}
-            <button type="submit" disabled={!file || submission.saving} className="btn btn-primary w-full sm:w-auto">
-                {submission.saving ? 'Uploading…' : 'Upload results'}
-            </button>
+            <div>
+                <button type="submit" disabled={!file || submission.saving} className="btn btn--primary">
+                    {submission.saving ? 'Uploading…' : 'Upload results'}
+                </button>
+            </div>
         </form>
     );
 }

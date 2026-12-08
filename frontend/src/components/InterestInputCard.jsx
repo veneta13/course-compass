@@ -1,5 +1,5 @@
-import {Check, Compass, Plus, X} from 'lucide-react';
 import {useAppState} from '../state/AppState';
+import {Field, Section} from './ui';
 
 const QUICK_TAGS = [
     'Hands-on projects',
@@ -32,44 +32,30 @@ export default function InterestInputCard() {
     const toggleTag = (tag) => setText(containsTag(text, tag) ? removeTag(text, tag) : addTag(text, tag));
 
     return (
-        <section className="card">
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="section-title">What are you interested in?</h2>
-                <div className="flex items-center gap-3">
-                    {text && (
-                        <button type="button" onClick={() => setText('')} className="btn-sm btn-ghost">
-                            <X className="size-3.5"/>
-                            Clear
-                        </button>
-                    )}
-                    <span className="text-xs font-medium text-slate-400 hidden sm:flex items-center gap-1">
-                        <Compass className="size-3.5 text-blue-500"/>
-                        Natural Language Query
-                    </span>
+        <Section title="Interests">
+            <div className="stack">
+                <Field label="What are you interested in?">
+                    <textarea
+                        value={text}
+                        onChange={(e) => setText(e.target.value)}
+                        rows={5}
+                        placeholder="Topics, career goals or constraints, e.g. practical machine learning with a moderate workload"
+                        className="input"
+                    />
+                </Field>
+                <div className="toggle-row">
+                    <span className="toggle-row__label">Quick add:</span>
+                    {QUICK_TAGS.map((tag) => {
+                        const selected = containsTag(text, tag);
+                        return (
+                            <button key={tag} type="button" onClick={() => toggleTag(tag)}
+                                    data-active={selected || undefined} aria-pressed={selected} className="chip">
+                                {selected ? '✓' : '+'} {tag}
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
-
-            <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                rows={4}
-                placeholder="Describe your interests, career goals, target topics, or scheduling constraints (e.g., 'Looking for practical machine learning and distributed systems with moderate workload')..."
-                className="input resize-none placeholder:text-slate-400"
-            />
-
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-slate-500 mr-1">Quick add:</span>
-                {QUICK_TAGS.map((tag) => {
-                    const selected = containsTag(text, tag);
-                    return (
-                        <button key={tag} type="button" onClick={() => toggleTag(tag)}
-                                data-active={selected || undefined} className="chip">
-                            {selected ? <Check className="size-3"/> : <Plus className="size-3 text-slate-400"/>}
-                            {tag}
-                        </button>
-                    );
-                })}
-            </div>
-        </section>
+        </Section>
     );
 }

@@ -1,0 +1,186 @@
+/* Course detail page. */
+
+@layer components {
+    .course-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem 3rem;
+        margin-block: 1.75rem 1.25rem;
+    }
+
+    .course-head .page-title {
+        max-width: 34rem;
+    }
+
+    @media (max-width: 40rem) {
+        .course-head {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    /* The course page reads as running text, so it uses a slightly larger base size */
+    .course-layout {
+        margin-top: 1.25rem;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    /* Sidebar on the left on this page */
+    .with-aside.course-layout {
+        grid-template-columns: var(--aside-width) minmax(0, 1fr);
+        gap: 2.5rem;
+    }
+
+    @media (max-width: 56rem) {
+        .with-aside.course-layout {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.25rem;
+        }
+    }
+
+    .course-layout .hint {
+        font-size: 0.8125rem;
+    }
+
+    .course-layout .bars,
+    .course-layout .facts {
+        font-size: 0.875rem;
+    }
+
+    /* Title + text pairs ("Why we recommend it", "What to be cautious of") */
+    .points {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-top: 0.75rem;
+    }
+
+    .points__title {
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+
+    .course-about {
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        white-space: pre-line;
+    }
+
+    .course-about--small {
+        font-size: 1rem;
+    }
+
+    .course-about__hint {
+        margin-top: 0.75rem;
+    }
+
+    /* Prerequisite pills: green when covered, orange when lacking */
+    .prereq {
+        font-size: 0.875rem;
+        cursor: help;
+    }
+
+    .prereq[data-status="met"] {
+        background: var(--color-green-soft);
+    }
+
+    .prereq[data-status="weak"] {
+        background: var(--color-orange-softer);
+    }
+
+    .prereq[data-status="missing"],
+    .prereq[data-status="recommended"] {
+        background: var(--color-orange-soft);
+    }
+
+    .prereq-legend {
+        margin-top: 0.625rem;
+    }
+
+    .opinions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 2rem;
+    }
+
+    @media (max-width: 40rem) {
+        .opinions {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .reviews {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-block: 1.5rem 0.75rem;
+    }
+
+    .reviews__meta {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.875rem;
+    }
+
+
+    .contribute-tabs {
+        margin-bottom: 1.25rem;
+    }
+
+    /* Big grey stars that turn orange */
+    .star-input {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .star-input__button {
+        padding: 0.125rem;
+        border: 0;
+        background: none;
+        font-size: 1.75rem;
+        line-height: 0;
+    }
+
+    .star-input__hint {
+        margin-left: 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .upload-preview {
+        background: var(--color-field);
+        padding: 0.5rem 0.75rem 0;
+    }
+
+    .upload-preview img {
+        width: 100%;
+        max-height: 18rem;
+        object-fit: contain;
+    }
+
+    .upload-preview .row {
+        border-bottom: 0;
+        font-size: 0.8125rem;
+    }
+
+    /* Sidebar */
+
+    .semester-fit {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .semester-fit__clash[data-clash] {
+        color: var(--color-orange-dark);
+        font-weight: 600;
+    }
+
+    .course-facts__title {
+        margin-bottom: 0.75rem;
+    }
+}
