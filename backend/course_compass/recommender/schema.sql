@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS rec_items
     attributes
     JSONB,     -- LLM categories, see enrich.CourseAttributes
     prereq_embeddings
-    REAL [],   -- one row per prerequisite topic in attributes
+    REAL [],   -- one row per prerequisite topic in attributes, from its core name (matching.py)
     attributes_hash
     TEXT,      -- text_hash the attributes were made from
     built_at

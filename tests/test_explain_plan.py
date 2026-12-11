@@ -35,12 +35,12 @@ def test_filters_passed_modules_and_language():
 
 def test_combination_skips_clashes_and_blocked_courses():
     mon = [{"day": "Mon", "start": "10:00", "end": "12:00"}]
-    first = make_evaluation(make_item("IN1", slots=mon, ects=6), 0.9)
-    blocked = make_evaluation(make_item("IN2", ects=6), 0.85, blocked_by=[JOB])
-    clashing = make_evaluation(make_item("IN3", slots=mon, ects=6), 0.8)
-    fits = make_evaluation(make_item("IN4", ects=6), 0.7)
+    first = make_evaluation(make_item("IN1", main_course_id=1, slots=mon, ects=6), 0.9)
+    blocked = make_evaluation(make_item("IN2", main_course_id=2, ects=6), 0.85, blocked_by=[JOB])
+    clashing = make_evaluation(make_item("IN3", main_course_id=3, slots=mon, ects=6), 0.8)
+    fits = make_evaluation(make_item("IN4", main_course_id=4, ects=6), 0.7)
     combo = suggest_combination([first, blocked, clashing, fits], Student(target_ects=12))
-    assert combo["course_ids"] == ["IN1", "IN4"]
+    assert combo["course_ids"] == ["1", "4"]
     assert combo["ects"] == 12
     assert combo["note"].startswith("Hits your 12 ECTS target")
 

@@ -116,7 +116,7 @@ module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
    |-----------|------------------------------------------------------------------------------------------------|----------------|
    | interest  | best match between a student topic and the course description (embeddings)                     | 0.40           |
    | format    | share of stated preferences the course meets: project vs. exam, math, programming              | 0.20           |
-   | readiness | prerequisite topics covered by the transcript: good grade 1, grade 3.5 or worse 0.5, nothing 0 | 0.15           |
+   | readiness | prerequisite topics covered by passed modules (grade 1.0 counts 1, 4.0 counts 0.5) or skills (1) | 0.15           |
    | grades    | pass rate and average grade of the last endterm exams, small exams pulled to the average       | 0.10           |
    | workload  | the workload students report in reviews (light, medium, heavy)                                 | 0.10           |
    | rating    | average star rating, pulled to the overall average when there are few ratings                  | 0.05           |
@@ -129,12 +129,38 @@ module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
 
 All weights and thresholds are in [config.py](config.py).
 
+### Prerequisites
+
+The LLM reads up to six prerequisite topics from a course description. [matching.py](matching.py) decides whether a
+passed module or skill covers a topic:
+
+1. A topic that names a programming language needs that language: only Java covers "Java".
+2. Any language or programming module covers general programming: Python covers "coding experience".
+3. The same words count: the skill PyTorch covers "Deep Learning Frameworks (PyTorch, …)".
+4. Other names for the same subject count: Git covers "version control", "Betriebssysteme" covers "operating systems".
+   If a common name isn't recognized, add it to `SYNONYMS`.
+5. Anything else needs a similarity of 0.75. It compares core names, so "Basic knowledge of statistics" counts as
+   "statistics".
+
+If several modules or skills cover a topic, the best one counts, so adding one never lowers the readiness.
+
+As a check, the topics of two made-up students were judged by hand before the rules ran on them: 31 of 904 were wrong,
+compared with 128 when only the similarity of the full names decided.
+
+The database stores the embeddings of the topics' core names. After a change to `core_name`, compute them again (about a
+minute) and update the shared file as described under [Set it up](#set-it-up):
+
+```bash
+psql -d course_compass -c "UPDATE rec_items SET prereq_embeddings = NULL"
+python -m course_compass.recommender enrich --degree master-informatics
+```
+
 ## Current limits
 
 | Topic                     | Status                                                                                                                                                                                                                                              |
 |---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Semesters                 | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one.                                                                                                                                   |
-| ECTS and assessment types | ECTS come from the module handbook (`course_module_ects`, joined in `COURSES_SQL` in [items.py](items.py)); 717 of 868 items have them. `courses.examination_method` is almost empty, so the format term uses the LLM's reading of the description. |
+| ECTS and assessment types | Both come from the module handbook (`course_module_ects` and `course_module_exams`, joined in `COURSES_SQL` in [items.py](items.py)). 488 of the 520 Master Informatics items have an official exam type; for the others the format term uses the LLM's reading of the description. |
 | Workload and rating       | `build` doesn't read `reviews` yet, so both count as neutral in the score. The API fills `rating` and `workload` in the response from `reviews`, so the cards still show them.                                                                      |
 | Priorities from the text  | The 3B model sometimes misreads them, e.g. "I'm not good at math" read as "low workload: top priority". An explicit "What matters most?" control in the UI, sent as `priorities`, is more reliable.                                                 |
 | Speed                     | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`.                                                                                                                                                                            |

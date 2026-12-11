@@ -75,7 +75,8 @@ Extract only the following fields. Use empty lists when information is missing.
     {{
       "name": null,
       "code": null,
-      "grade": null
+      "grade": null,
+      "credits": null
     }}
   ],
   "education": [
@@ -167,6 +168,7 @@ def clean_extracted(data: dict) -> dict:
                 "name": (item.get("name") or "").strip() or None,
                 "code": (item.get("code") or "").strip() or None,
                 "grade": (item.get("grade") or "").strip() or None,
+                "credits": item.get("credits"),
             }
             if course["name"] or course["code"]:
                 result.append(course)
