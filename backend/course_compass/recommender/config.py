@@ -45,23 +45,24 @@ UMBRELLA_MIN_COURSES = 6
 # Umbrella modules whose places are assigned through the TUM matching system.
 MATCHING_MODULES = {"IN0012", "IN0014", "IN2106", "IN2107"}
 
-# Similarity at which a prerequisite topic counts as covered by a passed
-# module or skill (cosine similarity of bge-m3 embeddings). On a sample
-# transcript, right matches scored 0.65 and more, wrong ones up to 0.63.
-PREREQ_MATCH_THRESHOLD = 0.65
+# Similarity at which a passed module or skill covers a prerequisite topic when
+# the rules in matching.py don't decide it (cosine similarity of bge-m3
+# embeddings). On six test students, 0.75 to 0.78 gave the fewest mistakes.
+PREREQ_MATCH_THRESHOLD = 0.75
 
 # Courses with a shorter description can't be compared with the student's
 # interests (a bare title like "German as a Foreign Language" matches
 # anything containing "language"), so they get the median interest.
 MIN_DESCRIPTION_FOR_INTEREST = 100
 
-# Readiness per prerequisite topic: covered by a module passed with a grade
-# better than WEAK_GRADE (or by a skill) counts 1, covered by a module passed
-# with WEAK_GRADE or worse counts 0.5, not covered at all counts 0.
-WEAK_GRADE = 3.5
+# Readiness per prerequisite topic. A module passed with 1.0 counts 1 and with
+# 4.0 counts 0.5, in a straight line between them. A skill or a module without
+# a grade counts 1, a topic that isn't covered counts 0.
 READINESS_MET = 1.0
-READINESS_WEAK = 0.5
+READINESS_BARELY_PASSED = 0.5
 READINESS_MISSING = 0.0
+# From this grade on, the student is told to refresh the topic.
+WEAK_GRADE = 3.5
 
 # Grade statistics: use the latest endterm exams, and pull small exams
 # toward the average of all courses as if they had this many extra students.

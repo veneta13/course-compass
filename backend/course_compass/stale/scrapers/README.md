@@ -16,7 +16,7 @@ then loads (see [Importing data](../../../../README.md#importing-data)):
 | Scraper                                                           | Writes                                                                                                                                                                                           | Imported by                                         |
 |-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
 | `python -m course_compass.stale.scrapers.tum_rating --only-rated` | `database/scraped/tum_rating/` (`courses.json`, `details.jsonl`, …). Options: `--out`, `--workers`, `--delay`, `--limit`, `--refresh`                                                            | `course_compass.stale.importers.tum_rating_reviews` |
-| `python -m course_compass.stale.scrapers.tum_modules`             | `database/scraped/tum_modules/modules.jsonl`: credits from the TUM module handbook for every module code in `course_module_codes`, so it needs the courses imported. Options: `--out`, `--delay` | `course_compass.stale.importers.tum_modules`        |
+| `python -m course_compass.stale.scrapers.tum_modules`             | `database/scraped/tum_modules/modules.jsonl`: credits and exam descriptions from the TUM module handbook for every module code in `course_module_codes`, so it needs the courses imported. Options: `--out`, `--delay` | `course_compass.stale.importers.tum_modules`        |
 
 ## Requirements
 
@@ -371,7 +371,7 @@ not automatically migrate or change existing table columns**.
 
 The app's full schema is [schema.sql](../../live/schema.sql)
 (see [Database schema](../../../../docs/database-schema.md)). The scraper's copy of `course_catalog` is older: it lacks
-the module-handbook ECTS from `course_module_ects`, and running the scraper replaces the app's view with it. Run
+the module-handbook ECTS and exam types, and running the scraper replaces the app's view with it. Run
 `python -m course_compass.live.setup_db` after each import to restore it.
 
 ## 7. Inspect the database and query courses

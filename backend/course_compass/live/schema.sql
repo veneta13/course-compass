@@ -160,6 +160,13 @@ CREATE TABLE IF NOT EXISTS course_module_ects
     ects DOUBLE PRECISION NOT NULL
     );
 
+-- Exam type from the module handbook, e.g. 'Written exam' or 'Oral exam and project work'
+CREATE TABLE IF NOT EXISTS course_module_exams
+(
+    course_id BIGINT PRIMARY KEY REFERENCES courses (course_id) ON DELETE CASCADE,
+    exam_type TEXT NOT NULL
+);
+
 CREATE
 OR REPLACE VIEW course_catalog AS
 SELECT c.course_id,
@@ -174,7 +181,7 @@ SELECT c.course_id,
        c.lecturers,
        c.languages,
        c.sws,
-       c.examination_method,
+       COALESCE(c.examination_method, x.exam_type) AS examination_method,
        c.registration_info,
        (SELECT t.value
         FROM course_texts t
@@ -198,7 +205,8 @@ SELECT c.course_id,
           AND t.language = 'en') AS prerequisites_en,
        c.detail_fetched_at
 FROM courses c
-         LEFT JOIN course_module_ects e ON e.course_id = c.course_id;
+         LEFT JOIN course_module_ects e ON e.course_id = c.course_id
+         LEFT JOIN course_module_exams x ON x.course_id = c.course_id;
 
 CREATE TABLE IF NOT EXISTS course_degrees
 (
