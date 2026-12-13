@@ -14,6 +14,7 @@ from typing import Mapping
 import numpy as np
 
 from . import config
+from .matching import covers
 from .models import FormatCheck, FormatPrefs, Item, RecordEntry
 
 LEVEL_RANK = {"low": 0, "medium": 1, "high": 2}
@@ -107,7 +108,7 @@ def format_checks(item: Item, prefs: FormatPrefs) -> list[FormatCheck]:
     if prefs.avoids_written_exam:
         if kind == "written_exam":
             score = 0.0
-        elif kind in ("project", "oral_exam"):
+        elif kind in ("project", "coursework", "oral_exam"):
             score = 1.0
         else:
             score = config.NEUTRAL
@@ -135,34 +136,44 @@ def format_score(checks: list[FormatCheck]) -> float | None:
 # Readiness
 # --------------------------------------------------------------------------
 
+def grade_readiness(grade: float | None) -> float:
+    """How well a matching module covers a topic: 1.0 -> 1, 4.0 -> 0.5, no grade -> 1."""
+    if grade is None:
+        return config.READINESS_MET
+    share = clip((4.0 - grade) / 3.0)
+    return config.READINESS_BARELY_PASSED + share * (config.READINESS_MET - config.READINESS_BARELY_PASSED)
+
+
 def prerequisite_status(topics: list[str], topic_vectors: np.ndarray | None,
                         record: list[RecordEntry], record_vectors: np.ndarray | None) -> list[dict]:
     """For each prerequisite topic: met, weak or recommended (= not found).
 
-    A topic is covered when a passed module or skill is similar enough. A
-    module passed with WEAK_GRADE or worse counts as weak background, which
-    still beats having nothing on the topic.
+    matching.covers decides which modules and skills cover a topic. The best
+    one counts, so adding a module or skill never lowers the readiness. A
+    module's grade decides how much it counts (grade_readiness): even a 4.0
+    beats having nothing on the topic. WEAK_GRADE or worse is reported as weak.
     """
     if not topics or topic_vectors is None:
         return []
     statuses = []
-    sims = topic_vectors @ record_vectors.T if record and record_vectors is not None else None
+    # Without embeddings (Ollama is off), the words still decide the clear cases.
+    sims = (topic_vectors @ record_vectors.T if record and record_vectors is not None
+            else np.zeros((len(topics), len(record))))
     for i, topic in enumerate(topics):
-        entry = None
-        if sims is not None:
-            j = int(sims[i].argmax())
-            if sims[i, j] >= config.PREREQ_MATCH_THRESHOLD:
-                entry = record[j]
+        # Of equally good matches, show the one with the most similar name.
+        matches = [(grade_readiness(e.grade), float(sims[i, j]), j) for j, e in enumerate(record)
+                   if covers(topic, e.name, float(sims[i, j]), is_skill=e.source == "cv")]
+        entry = record[max(matches)[2]] if matches else None
         if entry is None:
             statuses.append({"name": topic, "status": "recommended", "score": config.READINESS_MISSING,
                              "detail": "Not found in your transcript or skills."})
         elif entry.grade is not None and entry.grade >= config.WEAK_GRADE:
-            statuses.append({"name": topic, "status": "weak", "score": config.READINESS_WEAK,
+            statuses.append({"name": topic, "status": "weak", "score": grade_readiness(entry.grade),
                              "detail": f"{entry.name} passed with {entry.grade:.1f}; worth refreshing."})
         else:
             how = f"passed with {entry.grade:.1f}" if entry.grade is not None else (
                 "listed in your skills" if entry.source == "cv" else "passed")
-            statuses.append({"name": topic, "status": "met", "score": config.READINESS_MET,
+            statuses.append({"name": topic, "status": "met", "score": grade_readiness(entry.grade),
                              "detail": f"{entry.name}, {how}."})
     return statuses
 

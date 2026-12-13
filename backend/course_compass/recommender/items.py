@@ -168,14 +168,20 @@ def course_languages(detail_json: dict | None, languages_column: str | None) -> 
 
 
 def assessment_label(text: str | None) -> str | None:
-    """Map an official examination method to written_exam, oral_exam, project or mixed."""
+    """Map an official examination method to written_exam, oral_exam, project, coursework or mixed.
+
+    coursework means graded without an exam, but not by a project: papers,
+    presentations, exercises or portfolios (see stale/importers/exam_types.py).
+    """
     if not text:
         return None
     t = text.lower()
     written = bool(re.search(r"schriftlich|klausur|written", t))
     oral = bool(re.search(r"mündlich|oral", t))
     project = bool(re.search(r"projekt|project|hausarbeit|präsentation|presentation|report|bericht|seminar", t))
-    kinds = [k for k, hit in (("written_exam", written), ("oral_exam", oral), ("project", project)) if hit]
+    coursework = "coursework" in t
+    kinds = [k for k, hit in (("written_exam", written), ("oral_exam", oral), ("project", project),
+                              ("coursework", coursework)) if hit]
     if len(kinds) == 1:
         return kinds[0]
     return "mixed" if kinds else None
@@ -324,10 +330,13 @@ SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 COURSES_SQL = """
     SELECT c.course_id, c.semester_id, c.title, c.title_en, c.course_type, c.languages,
            COALESCE(c.ects, e.ects) AS ects,
-           c.examination_method, c.lecturers, c.detail_json::text, c.curriculum_json::text, c.groups_json::text
+           COALESCE(c.examination_method, x.exam_type) AS examination_method,
+           c.lecturers, c.detail_json::text, c.curriculum_json::text, c.groups_json::text
     FROM courses c
     LEFT JOIN course_module_ects e ON e.course_id = c.course_id
+    LEFT JOIN course_module_exams x ON x.course_id = c.course_id
     WHERE c.semester_id = $1
+    ORDER BY c.course_id
 """
 TEXTS_SQL = """
     SELECT t.course_id, t.field, t.language, t.value

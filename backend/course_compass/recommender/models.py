@@ -71,7 +71,7 @@ class Item:
 
     @property
     def assessment_kind(self) -> str | None:
-        """written_exam, oral_exam, project or mixed. Official data first, then the LLM's reading."""
+        """written_exam, oral_exam, project, coursework or mixed. Official data first, then the LLM's reading."""
         official = assessment_label(self.assessment)
         if official:
             return official

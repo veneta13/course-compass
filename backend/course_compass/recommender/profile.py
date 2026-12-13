@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from . import config
 from .llm import LLMUnavailable, OllamaLLM
+from .matching import core_name
 from .models import FormatPrefs, RecordEntry, Student
 
 Tolerance = Literal["low", "medium", "high"]
@@ -155,7 +156,7 @@ async def build_student(payload: dict, llm: OllamaLLM | None, *, embed: bool = T
     topics = understanding.topics[:8]
     student.topics = [t.name for t in topics]
     if embed and llm is not None and (topics or student.record):
-        texts = [f"{t.name}: {t.description}" for t in topics] + [r.name for r in student.record]
+        texts = [f"{t.name}: {t.description}" for t in topics] + [core_name(r.name) for r in student.record]
         try:
             vectors = await asyncio.to_thread(llm.embed, texts)
             if topics:

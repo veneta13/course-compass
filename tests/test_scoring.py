@@ -4,8 +4,8 @@ import pytest
 from course_compass.recommender import config
 from course_compass.recommender.models import FormatPrefs, RecordEntry
 from course_compass.recommender.scoring import (
-    best_topic_match, combine, final_score, format_checks, format_score, grades_score, personal_weights,
-    prerequisite_status, rating_score, readiness_score, rescale, workload_score,
+    best_topic_match, combine, final_score, format_checks, format_score, grade_readiness, grades_score,
+    personal_weights, prerequisite_status, rating_score, readiness_score, rescale, workload_score,
 )
 from helpers import make_item, unit
 
@@ -78,11 +78,9 @@ def test_rating_bayesian_average():
     assert rating_score(None, 0, 3.5) is None
 
 
-def test_workload_needs_reported_hours():
-    assert workload_score(6, None) is None
-    nominal = 6 * config.HOURS_PER_ECTS_PER_WEEK
-    assert workload_score(6, nominal) == pytest.approx(1.0)
-    assert workload_score(6, 2 * nominal) == pytest.approx(0.0)
+def test_workload_needs_reviews():
+    assert workload_score(None) is None
+    assert workload_score("light") > workload_score("medium") > workload_score("heavy")
 
 
 def test_readiness_no_module_is_weaker_than_a_bad_grade():
@@ -93,15 +91,36 @@ def test_readiness_no_module_is_weaker_than_a_bad_grade():
     record_vectors = np.vstack([unit(1, 0.1, 0), unit(0.1, 1, 0)])
     statuses = prerequisite_status(topics, topic_vectors, record, record_vectors)
     assert [s["status"] for s in statuses] == ["met", "weak", "recommended"]
-    assert [s["score"] for s in statuses] == [config.READINESS_MET, config.READINESS_WEAK,
-                                             config.READINESS_MISSING]
-    assert readiness_score(statuses) == pytest.approx(0.5)
+    assert [s["score"] for s in statuses] == pytest.approx([0.883, 0.55, 0.0], abs=0.001)
+    assert readiness_score(statuses) == pytest.approx(0.478, abs=0.001)
+
+
+@pytest.mark.parametrize("grade, expected", [
+    (1.0, 1.0), (1.3, 0.95), (2.0, 0.83), (3.0, 0.67), (3.5, 0.58), (4.0, 0.5), (None, 1.0)])
+def test_better_grades_count_more_for_readiness(grade, expected):
+    assert grade_readiness(grade) == pytest.approx(expected, abs=0.005)
 
 
 def test_grade_just_better_than_weak_threshold_is_met():
     record = [RecordEntry("Analysis", 3.3, "transcript")]
     [status] = prerequisite_status(["analysis"], np.vstack([unit(1, 0)]), record, np.vstack([unit(1, 0)]))
     assert status["status"] == "met"
+
+
+def test_the_best_match_counts_for_readiness():
+    module, skill = RecordEntry("Machine Learning", 3.7, "transcript"), RecordEntry("ML (PyTorch)", None, "cv")
+    topic_vectors, module_vector, skill_vector = np.vstack([unit(1, 0)]), unit(1, 0), unit(1, 0.5)
+    [alone] = prerequisite_status(["machine learning"], topic_vectors, [module], np.vstack([module_vector]))
+    [both] = prerequisite_status(["machine learning"], topic_vectors, [module, skill],
+                                 np.vstack([module_vector, skill_vector]))
+    assert (alone["status"], both["status"]) == ("weak", "met")
+    assert both["score"] == 1.0 and both["detail"].startswith("ML (PyTorch)")
+
+
+def test_clear_matches_work_without_embeddings():
+    record = [RecordEntry("Python", None, "cv")]
+    statuses = prerequisite_status(["coding experience", "Java"], np.vstack([unit(1, 0), unit(0, 1)]), record, None)
+    assert [s["status"] for s in statuses] == ["met", "recommended"]
 
 
 def test_format_written_exam_against_preferences():
@@ -111,6 +130,12 @@ def test_format_written_exam_against_preferences():
     checks = {c.key: c.score for c in format_checks(item, prefs)}
     assert checks == {"no_written_exam": 0.0, "math": 0.0, "programming": config.NEUTRAL}
     assert format_score(format_checks(item, FormatPrefs())) is None
+
+
+def test_coursework_has_no_written_exam_but_is_not_a_project():
+    seminar = make_item(assessment="Coursework")
+    prefs = FormatPrefs(prefers_project=True, avoids_written_exam=True)
+    assert {c.key: c.score for c in format_checks(seminar, prefs)} == {"project": config.NEUTRAL, "no_written_exam": 1.0}
 
 
 def test_official_assessment_beats_the_llm_reading():

@@ -4,6 +4,9 @@ from __future__ import annotations
 import re
 from decimal import Decimal
 
+from ..recommender.items import assessment_label
+from ..recommender.service import EXAM_STYLES
+
 LANGUAGE_NAMES = {"EN": "English", "DE": "German", "FR": "French", "ES": "Spanish", "IT": "Italian"}
 BAND_KEYS = ("very_good", "good", "satisfactory", "sufficient", "failed")
 
@@ -22,17 +25,10 @@ def language_name(codes: str | None) -> str | None:
 
 
 def exam_style(examination_method: str | None, course_type: str | None) -> str | None:
-    """Rough reading of TUMonline's free-text examination method."""
+    """written, oral, project or seminar; None for a mix, other coursework or an unknown exam."""
     if course_type and re.search(r"seminar", course_type, re.I):
         return "seminar"
-    text = (examination_method or "").lower()
-    if re.search(r"projekt|project", text):
-        return "project"
-    if re.search(r"mündlich|muendlich|oral", text):
-        return "oral"
-    if re.search(r"schriftlich|klausur|written", text):
-        return "written"
-    return None
+    return EXAM_STYLES.get(assessment_label(examination_method))
 
 
 def first_text(*values: str | None) -> str | None:

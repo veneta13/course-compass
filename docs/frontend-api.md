@@ -78,7 +78,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
   "ects": 6,
   "course_type": "Lecture + exercise",
   "language": "English",
-  "assessment_type": "Written exam (90 min)",
+  "assessment_type": "Written exam",
   "exam_style": "written",
   "workload": "medium",
   "module_description": "…",
@@ -95,10 +95,10 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 }
 ```
 
-- `exam_style` is one of `written`, `oral`, `project` or `seminar`.
-- Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`. With the current data, `exam_style` is often missing.
+- `exam_style` is one of `written`, `oral`, `project` or `seminar`. It is `null` for a mix of exam types and for coursework outside a seminar.
+- Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`.
 - `ects` comes from TUMonline, or else from the TUM module handbook (`course_module_ects`). It is `null` when the course's module isn't in the handbook.
-- `exam_style` is read from TUMonline's free-text examination method.
+- `assessment_type` comes from the TUM module handbook (`course_module_exams`), e.g. `Written exam`, `Coursework` or `Oral exam and project work`. `exam_style` is derived from it.
 - `workload` is `light`, `medium` or `heavy`: the answer most reviews give (the lighter one on a tie), or `null` before any review says. It is independent of `ects`.
 - `offering.schedule` is empty, because lecture times aren't imported from TUMonline yet. The plan page then can't check clashes for that course.
 - `topics` and `degree_groups` are empty lists for now.
@@ -253,6 +253,7 @@ This is the result of reading a transcript or CV. The backend extracts the text 
 
 - `kind` is `transcript` or `cv`. A CV usually returns `skills` and no `modules`.
 - A module without a code gets a placeholder `module_id` such as `transcript-3`.
+- Failed attempts are left out, and a module listed twice appears once.
 - `grade` is `null` for pass/fail results. `semester`, `course_type` and `exam_style` are `null`, because the reader doesn't extract them yet.
 - `interests` lists what the reader picked up. The frontend doesn't use it yet.
 

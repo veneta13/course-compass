@@ -14,7 +14,7 @@ def _row(**overrides) -> dict:
         item_id="IN1", module_code="IN1", module_codes=["IN1"], passed_codes=["IN1"], is_umbrella=False,
         course_ids=[1], main_course_id=1, title="T", course_type="Lecture", course_types=["Vorlesung"],
         languages=["EN"], ects=None, assessment=None, lecturers=None, description="", prerequisites_text="",
-        slots="[]", grade_stats=None, rating_average=None, rating_count=0, reported_hours=None, areas=[],
+        slots="[]", grade_stats=None, rating_average=None, rating_count=0, reported_workload=None, areas=[],
         embedding=None, attributes=None, prereq_embeddings=None,
     )
     row.update(overrides)

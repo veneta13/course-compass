@@ -11,6 +11,7 @@ erDiagram
     COURSES ||--o{ COURSE_DEGREES : "listed in"
     COURSES ||--o| COURSE_MODULE_ECTS : "credits from handbook"
     TUM_MODULES ||..o{ COURSE_MODULE_ECTS : "via module code"
+    COURSES ||--o| COURSE_MODULE_EXAMS : "exam type from handbook"
     COURSES ||--o{ REVIEWS : "has"
     COURSES ||--o{ GRADE_DISTRIBUTION_UPLOADS : "has"
     COURSES ||--o{ COURSE_TUM_INFO_MATCHES : "linked to"
@@ -63,6 +64,11 @@ erDiagram
     COURSE_MODULE_ECTS {
         bigint course_id PK, FK
         float ects
+    }
+
+    COURSE_MODULE_EXAMS {
+        bigint course_id PK, FK
+        text exam_type "e.g. Written exam"
     }
 
     REVIEWS {
@@ -142,15 +148,17 @@ erDiagram
 
 | View | Contents |
 |---|---|
-| `course_catalog` | `courses` with ECTS filled in from `course_module_ects` and the texts from `course_texts` (`content_en`, `content_de`, `objectives_en`, `prerequisites_en`). The API reads courses from here. |
+| `course_catalog` | `courses` with ECTS and exam type filled in from `course_module_ects` and `course_module_exams`, and the texts from `course_texts` (`content_en`, `content_de`, `objectives_en`, `prerequisites_en`). The API reads courses from here. |
 | `course_module_codes` | Each course's module codes: the module designations in its curriculum plus codes in its title such as `(IN2361)` |
 | `tum_info_grade_distribution_bands` | Grade counts in bands and averages per exam; see [Grade distributions](grade-distributions.md#reading-grade-bands-and-averages) |
 | `tum_info_candidate_course_matches` | Possible links between `courses` and `tum_info_courses` by module code |
 | `tum_rating_candidate_course_matches` | Possible links between `courses` and tum-rating courses by module code |
 
-## Courses and ECTS
+## Courses, ECTS and exam types
 
 `courses` holds one row per TUMonline course and semester, filled by the [TUMonline scraper](../backend/course_compass/stale/scrapers/README.md). TUMonline puts ECTS on modules, not courses, so `courses.ects` is often empty. `python -m course_compass.stale.importers.tum_modules` loads the module handbook into `tum_modules` and rebuilds `course_module_ects`: a course gets the credits of its module codes when they all agree. `course_catalog` uses `courses.ects` first and the handbook value otherwise.
+
+The same importer fills `course_module_exams` the same way, because `courses.examination_method` is empty in TUMonline. [exam_types.py](../backend/course_compass/stale/importers/exam_types.py) reads the type from the handbook's exam description: `Written exam`, `Oral exam`, `Project work`, `Coursework` (papers, presentations, exercises, portfolios) or a mix such as `Oral exam and project work`.
 
 ## Reviews and contributions
 
@@ -203,7 +211,7 @@ Reviews are copied into `reviews`, so the app shows them. Each tum-rating course
 
 ## Recommender
 
-`python -m course_compass.recommender build` creates and fills these from `courses`, `course_texts`, `course_degrees`, `course_module_ects` and the TUM Info grades. Run it again after each import. See [Recommender](../backend/course_compass/recommender/README.md).
+`python -m course_compass.recommender build` creates and fills these from `courses`, `course_texts`, `course_degrees`, `course_module_ects`, `course_module_exams` and the TUM Info grades. Run it again after each import. See [Recommender](../backend/course_compass/recommender/README.md).
 
 | Table | Contents |
 |---|---|

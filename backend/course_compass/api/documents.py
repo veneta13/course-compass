@@ -30,20 +30,26 @@ def to_parsed_document(doc_type: str, extracted: dict) -> dict:
     if doc_type == "cv":
         skills = [s for s in extracted.get("skills") or [] if isinstance(s, str) and s.strip()]
         return {"kind": "cv", "modules": [], "skills": skills, "interests": extracted.get("interests") or []}
-    modules = []
-    for i, course in enumerate(extracted.get("courses") or []):
+    modules, seen = [], set()
+    for i, course in enumerate(extracted.get("taken_courses") or []):
         if not isinstance(course, dict) or not course.get("name"):
             continue
+        module_id = str(course.get("code") or f"transcript-{i + 1}").strip()
+        grade = _grade(course.get("grade"))
+        # A failed attempt isn't a completed course, and a profile can have each module only once.
+        if module_id in seen or (grade is not None and grade > 4.0):
+            continue
+        seen.add(module_id)
         modules.append({
-            "module_id": course.get("code") or f"transcript-{i + 1}",
+            "module_id": module_id,
             "name": course["name"],
             "ects": _number(course.get("credits")) or 0,
-            "grade": _grade(course.get("grade")),
+            "grade": grade,
             "semester": None,
             "course_type": None,
             "exam_style": None,
         })
-    return {"kind": "transcript", "modules": modules, "skills": [], "interests": extracted.get("inferred_interests") or []}
+    return {"kind": "transcript", "modules": modules, "skills": [], "interests": extracted.get("interests") or []}
 
 
 def read_document(content: bytes) -> dict:

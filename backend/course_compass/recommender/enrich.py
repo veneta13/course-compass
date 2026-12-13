@@ -13,6 +13,7 @@ from typing import Callable, Literal
 from pydantic import BaseModel, Field, ValidationError
 
 from .llm import OllamaLLM
+from .matching import core_name
 from .models import is_placeholder_topic
 
 Level = Literal["low", "medium", "high", "unknown"]
@@ -127,7 +128,7 @@ async def embed_prerequisites(conn, llm: OllamaLLM, progress: Callable[[str], No
     if not rows:
         return 0
     topics = [json.loads(r["topics"]) for r in rows]
-    vectors = llm.embed([t for item_topics in topics for t in item_topics])
+    vectors = llm.embed([core_name(t) for item_topics in topics for t in item_topics])
     updates, position = [], 0
     for row, item_topics in zip(rows, topics):
         updates.append((row["item_id"], vectors[position:position + len(item_topics)].tolist()))
