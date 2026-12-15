@@ -30,6 +30,11 @@ DEFAULT_WEIGHTS = {
 PRIORITY_LEVELS = ("not_important", "normal", "important", "top")
 PRIORITY_MULTIPLIERS = {"not_important": 0.0, "normal": 1.0, "important": 2.0, "top": 5.0}
 
+# Priorities come from the "What matters most?" control. qwen2.5:3b misreads
+# them in free text (e.g. "interest: not important" for a text full of topics),
+# so its reading is ignored. A bigger model could turn this back on.
+PRIORITIES_FROM_TEXT = os.getenv("REC_PRIORITIES_FROM_TEXT", "false").lower() == "true"
+
 # Value used when a course has no data for a term, so missing data neither
 # helps nor hurts.
 NEUTRAL = 0.5

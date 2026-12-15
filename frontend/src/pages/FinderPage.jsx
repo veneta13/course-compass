@@ -1,6 +1,7 @@
 import InterestInputCard from '../components/InterestInputCard';
 import TranscriptUploadCard from '../components/TranscriptUploadCard';
 import PreferencesCard from '../components/PreferencesCard';
+import PrioritiesCard from '../components/PrioritiesCard';
 import ProfileInsightsCard from '../components/ProfileInsightsCard';
 import {PageHead} from '../components/ui';
 import {hasRecommendationInputs, useAppState} from '../state/AppState';
@@ -17,7 +18,7 @@ export default function FinderPage() {
     return (
         <div>
             <PageHead
-                kicker="Step 1 of 2 · Your profile"
+                kicker="Step 1 of 2: Your profile"
                 title="Find the courses that fit you."
             />
 
@@ -26,6 +27,7 @@ export default function FinderPage() {
                     <InterestInputCard/>
                     <TranscriptUploadCard/>
                     <PreferencesCard/>
+                    <PrioritiesCard/>
                 </div>
                 <aside className="aside">
                     <ProfileInsightsCard/>

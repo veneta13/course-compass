@@ -61,5 +61,5 @@ export function findClashes(courses, commitments = []) {
 
 export function formatSchedule(schedule) {
     if (!schedule?.length) return 'Times not published yet';
-    return schedule.map((slot) => `${slot.day} ${slot.start}–${slot.end}`).join(' · ');
+    return schedule.map((slot) => `${slot.day} ${slot.start}–${slot.end}`).join(', ');
 }

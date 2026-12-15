@@ -8,6 +8,7 @@ export function toProfilePayload(profile) {
         completed_courses: profile.completedCourses.map(toCompletedCoursePayload),
         skills: profile.skills.map((skill) => skill.name),
         commitments: profile.commitments.map(({label, day, start, end}) => ({label, day, start, end})),
+        priorities: profile.priorities || {},
     };
 }
 
@@ -56,6 +57,7 @@ export function toSavedProfilePayload(profile) {
         })),
         skills: profile.skills.map(({name, level, source}) => ({name, level: level ?? null, source: source ?? null})),
         commitments: profile.commitments.map(({label, day, start, end}) => ({label, day, start, end})),
+        priorities: profile.priorities || {},
     };
 }
 
@@ -82,6 +84,7 @@ export function fromUserData({username, saved, profile, plan}) {
             })),
             skills: profile.skills.map(withoutNulls),
             commitments: profile.commitments,
+            priorities: profile.priorities || {},
         },
     };
 }

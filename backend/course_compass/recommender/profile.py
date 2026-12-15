@@ -1,8 +1,9 @@
 """Turn the frontend's ProfilePayload into a Student.
 
 The LLM reads the free text once: topics, format preferences and
-priorities. The result is cached per text, so typing the same text again is
-instant. Everything else (transcript, commitments, limits) is read directly.
+priorities (the last only used if config.PRIORITIES_FROM_TEXT). The result is
+cached per text, so typing the same text again is instant. Everything else
+(transcript, commitments, limits, priorities from the control) is read directly.
 """
 from __future__ import annotations
 
@@ -118,8 +119,9 @@ def _grade(value) -> float | None:
 async def build_student(payload: dict, llm: OllamaLLM | None, *, embed: bool = True) -> Student:
     """Read a ProfilePayload (see docs/frontend-api.md).
 
-    Optional extra field: "priorities", e.g. {"grades": "top"}. It overrides
-    what the LLM read from the text, so a UI control can correct it.
+    Optional field "priorities", e.g. {"grades": "top"}: what the student set
+    in the "What matters most?" control. Terms not in it are "normal", unless
+    config.PRIORITIES_FROM_TEXT is on; then the LLM's reading fills them.
     """
     student = Student(
         english_only=payload.get("language_pref") == "english",
@@ -148,7 +150,8 @@ async def build_student(payload: dict, llm: OllamaLLM | None, *, embed: bool = T
         math_tolerance=understanding.math_tolerance,
         programming_tolerance=understanding.programming_tolerance,
     )
-    student.priorities = understanding.priority_levels()
+    student.priorities = (understanding.priority_levels() if config.PRIORITIES_FROM_TEXT
+                          else {t: "normal" for t in config.TERMS})
     for term, level in (payload.get("priorities") or {}).items():
         if term in config.TERMS and level in config.PRIORITY_LEVELS:
             student.priorities[term] = level
@@ -188,7 +191,8 @@ def insights(student: Student, payload: dict) -> dict:
     """ProfileInsights for the "What we understood so far" card, plus the priorities."""
     constraints = [text for (field, value), text in CONSTRAINT_TEXT.items()
                    if getattr(student.prefs, field) == value]
-    for term, level in student.priorities.items():
+    # Priorities set in the control are shown there already, not as something read from the text.
+    for term, level in student.priorities.items() if config.PRIORITIES_FROM_TEXT else ():
         if level == "top":
             constraints.append(f"Top priority: {PRIORITY_TEXT[term].lower()}")
         elif level == "important":

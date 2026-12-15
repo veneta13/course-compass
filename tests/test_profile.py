@@ -1,5 +1,9 @@
-from course_compass.recommender import config
-from course_compass.recommender.profile import Understanding, learning_style
+import asyncio
+
+import pytest
+
+from course_compass.recommender import config, profile
+from course_compass.recommender.profile import Understanding, build_student, insights, learning_style
 
 
 def test_nothing_mentioned_means_all_normal():
@@ -25,3 +29,35 @@ def test_learning_style_needs_enough_grades():
     style = learning_style(hands + written)
     assert style["prefers_hands_on"] is True
     assert learning_style(hands) is None
+
+
+@pytest.fixture
+def text_says_grades_matter_most(monkeypatch):
+    """The LLM's reading of the text, without calling Ollama."""
+    monkeypatch.setattr(profile, "understand", lambda text, llm: Understanding(most_important=["good_grades"]))
+
+
+def student_for(payload):
+    return asyncio.run(build_student(payload, llm=object(), embed=False))
+
+
+def test_priorities_come_from_the_control(text_says_grades_matter_most):
+    student = student_for({"interest_text": "Good grades matter most.", "priorities": {"workload": "top"}})
+    assert student.priorities == {t: "normal" for t in config.TERMS} | {"workload": "top"}
+
+
+def test_text_priorities_can_be_switched_back_on(text_says_grades_matter_most, monkeypatch):
+    monkeypatch.setattr(config, "PRIORITIES_FROM_TEXT", True)
+    student = student_for({"interest_text": "Good grades matter most.", "priorities": {"workload": "top"}})
+    assert student.priorities["grades"] == "top"
+    assert student.priorities["workload"] == "top"
+
+
+def test_unknown_priorities_are_ignored():
+    student = student_for({"priorities": {"grades": "very", "fun": "top"}})
+    assert student.priorities == {t: "normal" for t in config.TERMS}
+
+
+def test_control_priorities_are_not_shown_as_understood(text_says_grades_matter_most):
+    payload = {"interest_text": "Good grades matter most.", "priorities": {"grades": "top"}}
+    assert not any("priority" in c.lower() for c in insights(student_for(payload), payload)["constraints"])

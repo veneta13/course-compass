@@ -151,11 +151,14 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
   "language_pref": "any",
   "completed_courses": [{ "module_id": "MA0911", "name": "Probability and Statistics", "ects": 6, "grade": 1.3, "semester": "WS2022", "course_type": "Lecture + exercise", "exam_style": "written" }],
   "skills": ["Python", "SQL"],
-  "commitments": [{ "label": "Part-time job", "day": "Fri", "start": "09:00", "end": "17:00" }]
+  "commitments": [{ "label": "Part-time job", "day": "Fri", "start": "09:00", "end": "17:00" }],
+  "priorities": { "grades": "top", "format": "important" }
 }
 ```
 
 `language_pref` is `any` or `english`. `grade` may be `null`. `commitments` are the student's fixed weekly slots: the recommender should rank courses that clash with them lower and add a caution.
+
+`priorities` comes from the "What matters most?" control. Keys are the score terms `interest`, `format`, `readiness`, `grades`, `workload` and `rating`; levels are `not_important`, `normal`, `important` and `top`. A term that isn't listed is `normal`. The recommender doesn't read priorities from `interest_text`.
 
 ### UserData and SavedProfile
 
@@ -171,10 +174,11 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
     "target_graduation": "SS2028", "degree_ects": 120, "specialization": "",
     "preferred_language": "English & German", "time_commitment": "Full-time Study (0h external work)",
     "interest_text": "I want to go deeper into NLP …", "target_ects": 30, "language_pref": "any",
-    "documents": [{ "id": "transcript.pdf-48213-1764841234567", "name": "transcript.pdf", "size": 48213, "kind": "transcript", "description": "Read 12 modules · 72 ECTS · 12 with grades" }],
+    "documents": [{ "id": "transcript.pdf-48213-1764841234567", "name": "transcript.pdf", "size": 48213, "kind": "transcript", "description": "Read 12 modules, 72 ECTS, 12 with grades" }],
     "completed_courses": [{ "module_id": "IN2064", "name": "Machine Learning", "ects": 8, "grade": 1.3, "semester": null, "course_type": null, "exam_style": null, "source": "transcript.pdf-48213-1764841234567" }],
     "skills": [{ "name": "Python", "level": null, "source": null }],
-    "commitments": [{ "id": "7", "label": "Part-time job", "day": "Fri", "start": "09:00", "end": "17:00" }]
+    "commitments": [{ "id": "7", "label": "Part-time job", "day": "Fri", "start": "09:00", "end": "17:00" }],
+    "priorities": { "grades": "top" }
   },
   "plan": ["950945730"]
 }
@@ -183,6 +187,7 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
 - `saved` is `false` until the profile is saved once. The frontend then moves over what the browser saved before profiles were stored in the backend.
 - `source` is the `id` of the document a course or skill was read from, or `null` if the student added it. It must be one of `documents`.
 - `grade` is between 1.0 and 5.0 or `null`. Module ids and skill names (ignoring case) appear once.
+- `priorities` takes the same keys and levels as in `ProfilePayload`. Levels other than `normal` are stored.
 - Commitment `id`s are set by the backend and ignored when saving.
 
 ### RecommendationResponse and Recommendation
@@ -236,7 +241,7 @@ This feeds the "What we understood so far" card.
 }
 ```
 
-`learning_style` is `null` when the transcript doesn't have enough grades.
+`learning_style` is `null` when the transcript doesn't have enough grades. `constraints` lists what was read from the text, not the priorities set in the control.
 
 ### ParsedDocument
 

@@ -56,7 +56,7 @@ function Timetable({blocks, clashingIds}) {
         'data-kind': block.kind,
         'data-color': block.color,
         'data-clash': clashingIds.has(block.id) || undefined,
-        title: `${block.title} · ${block.start}–${block.end}${clashingIds.has(block.id) ? ' · clash' : ''}`,
+        title: `${block.title}, ${block.start}–${block.end}${clashingIds.has(block.id) ? ' (clash)' : ''}`,
     });
 
     return (
@@ -215,7 +215,7 @@ function PlannedCourses({courses, clashingIds, targetEcts}) {
                                 <span className="row__end">
                                     {clashingIds.has(course.course_id) && <span className="plan-clash">Clash</span>}
                                     <span className="row__meta">
-                                        {[ectsLabel(course.ects), course.workload && workloadLabel(course.workload)].filter(Boolean).join(' · ')}
+                                        {[ectsLabel(course.ects), course.workload && workloadLabel(course.workload)].filter(Boolean).join(', ')}
                                     </span>
                                     <button type="button" onClick={() => togglePlan(course.course_id)} className="link"
                                             aria-label={`Remove ${course.course_name} from plan`}>
@@ -226,9 +226,9 @@ function PlannedCourses({courses, clashingIds, targetEcts}) {
                         ))}
                     </ul>
                     <p className="hint plan-totals">
-                        {ects} of {targetEcts} ECTS · {heavyCount} heavy {plural(heavyCount, 'course')}
+                        {ects} of {targetEcts} ECTS, {heavyCount} heavy {plural(heavyCount, 'course')}
                         {heavyCount > 1 && ', which is a lot for one semester'}
-                        {incompleteCount > 0 && ` · ${incompleteCount} without ECTS or lecture times yet, so totals may be incomplete`}
+                        {incompleteCount > 0 && `. ${incompleteCount} without ECTS or lecture times yet, so totals may be incomplete`}
                     </p>
                 </>
             )}

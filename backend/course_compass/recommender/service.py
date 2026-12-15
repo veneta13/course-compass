@@ -70,8 +70,6 @@ def exclusion(item: Item, student: Student) -> str | None:
 
 def evaluate(items: list[Item], student: Student) -> list[Evaluation]:
     """Score every item for the student, best first."""
-    weights = personal_weights(student.priorities, student.inputs())
-
     interest: dict[str, float] = {}
     topic_of: dict[str, str] = {}
     described = [i for i in items if i.embedding is not None
@@ -94,7 +92,7 @@ def evaluate(items: list[Item], student: Student) -> list[Evaluation]:
     ratings = [i.rating_average for i in items if i.rating_average is not None]
     prior_rating = float(np.mean(ratings)) if ratings else 3.5
 
-    evaluations = []
+    scored = []
     for item in items:
         checks = format_checks(item, student.prefs)
         topics = item.prerequisite_topics
@@ -110,6 +108,12 @@ def evaluate(items: list[Item], student: Student) -> list[Evaluation]:
             "workload": workload_score(item.reported_workload),
             "rating": rating_score(item.rating_average, item.rating_count, prior_rating),
         }
+        scored.append((item, scores, checks, prereqs))
+
+    with_data = {t for t in config.TERMS if any(scores[t] is not None for _, scores, _, _ in scored)}
+    weights = personal_weights(student.priorities, student.inputs(), with_data)
+    evaluations = []
+    for item, scores, checks, prereqs in scored:
         blocked = clashing_commitments(item.slots, student.commitments)
         score, match = final_score(scores, weights, bool(blocked))
         evaluations.append(Evaluation(item, scores, weights, score, match, topic_of.get(item.item_id),
