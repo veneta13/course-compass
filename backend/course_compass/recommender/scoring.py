@@ -28,24 +28,27 @@ def clip(x: float) -> float:
 # Weights
 # --------------------------------------------------------------------------
 
-def personal_weights(priorities: Mapping[str, str] | None, inputs: set[str]) -> dict[str, float]:
+def personal_weights(priorities: Mapping[str, str] | None, inputs: set[str],
+                     with_data: set[str] | None = None) -> dict[str, float]:
     """Default weights times the student's priority multipliers, scaled to add up to 1.
 
     priorities: term -> 'not_important' | 'normal' | 'important' | 'top'.
     inputs: terms the student gave input for; the others get weight 0.
+    with_data: terms at least one course has data for (default: all). The others
+    are neutral for every course, so they can't change the ranking.
     """
     priorities = priorities or {}
+    with_data = set(config.TERMS) if with_data is None else with_data
     raw = {}
     for term in config.TERMS:
         level = priorities.get(term, "normal")
         multiplier = config.PRIORITY_MULTIPLIERS.get(level, 1.0)
         raw[term] = config.DEFAULT_WEIGHTS[term] * multiplier if term in inputs else 0.0
-    total = sum(raw.values())
-    if total == 0:
-        # Everything the student gave input for was marked "not important":
+    if sum(raw[t] for t in with_data) == 0:
+        # Everything that could change the ranking was marked "not important":
         # fall back to the default weights rather than ranking at random.
         raw = {t: config.DEFAULT_WEIGHTS[t] if t in inputs else 0.0 for t in config.TERMS}
-        total = sum(raw.values())
+    total = sum(raw.values())
     return {t: w / total for t, w in raw.items()}
 
 

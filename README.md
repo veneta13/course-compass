@@ -85,7 +85,7 @@ The backend stores each student's profile and plan in the database, behind a log
 python -m course_compass.api.auth set-password student
 ```
 
-Run `python -m course_compass.live.setup_db` once after updating, so the `accounts.sessions` table exists. Behind HTTPS, set `COURSE_COMPASS_SECURE_COOKIES=true` in `.env`.
+Run `python -m course_compass.live.setup_db` once after updating, so new tables such as `accounts.sessions` and `accounts.user_priorities` exist. Behind HTTPS, set `COURSE_COMPASS_SECURE_COOKIES=true` in `.env`.
 
 Uploading a transcript or CV also needs Ollama with `llama3.1:8b`; see [Transcript & CV Reader](#transcript--cv-reader). Recommendations need the [recommender](#recommender) set up and answer `503` while Ollama isn't running. [Frontend API contract](docs/frontend-api.md) lists every route.
 

@@ -177,6 +177,7 @@ erDiagram
     USERS ||--o{ USER_SKILLS : "has"
     USERS ||--o{ USER_COMMITMENTS : "is busy at"
     USERS ||--o{ USER_PLAN_COURSES : "plans"
+    USERS ||--o{ USER_PRIORITIES : "cares about"
     USER_DOCUMENTS |o--o{ USER_COMPLETED_COURSES : "read from"
     USER_DOCUMENTS |o--o{ USER_SKILLS : "read from"
     COURSES ||--o{ USER_PLAN_COURSES : "planned in"
@@ -190,6 +191,7 @@ erDiagram
 | `accounts.user_skills` | Skills, unique per user ignoring case |
 | `accounts.user_commitments` | Weekly fixed slots: day, start and end time |
 | `accounts.user_plan_courses` | Courses in the semester plan, in order, with a foreign key to `courses` |
+| `accounts.user_priorities` | "What matters most?": a level (`not_important`, `important` or `top`) per score term of the recommender. A term without a row is `normal`. |
 | `accounts.sessions` | Login sessions: the SHA-256 of the cookie token, the user and when it expires (30 days). Logging out deletes the row. |
 
 Courses and skills read from a document reference it, so deleting the document deletes them. Deleting a user deletes all of their rows.

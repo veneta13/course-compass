@@ -107,9 +107,9 @@ export default function CourseDetailPage({courseId}) {
 
 // What each prerequisite colour means; only the ones on screen are explained.
 const PREREQUISITE_LEGEND = [
-    {statuses: ['met'], text: 'green: in your record'},
-    {statuses: ['weak'], text: 'light orange: passed, worth refreshing'},
-    {statuses: ['missing', 'recommended'], text: 'orange: not in your record'},
+    {statuses: ['met'], text: 'Green: in your record.'},
+    {statuses: ['weak'], text: 'Light orange: passed, worth refreshing.'},
+    {statuses: ['missing', 'recommended'], text: 'Orange: not in your record.'},
 ];
 
 // Prerequisites as coloured pills; the full explanation is in the tooltip and for screen readers.
@@ -128,7 +128,7 @@ function Prerequisites({prerequisites}) {
             </ul>
             {legend.length > 0 && (
                 <p className="hint prereq-legend">
-                    {legend.map(({text}) => text).join(' · ').replace(/^./, (c) => c.toUpperCase())}
+                    {legend.map(({text}) => text).join(' ')}
                 </p>
             )}
         </>
@@ -178,7 +178,7 @@ function ReviewsSection({course}) {
                                 <span>{[
                                     review.semester,
                                     review.workload && `${workloadLabel(review.workload)} workload`,
-                                ].filter(Boolean).join(' · ')}</span>
+                                ].filter(Boolean).join(', ')}</span>
                             </div>
                             <p>{review.review_text}</p>
                         </li>

@@ -3,7 +3,10 @@ import pytest
 from fastapi import HTTPException
 from pydantic import ValidationError
 
-from course_compass.api.user_data import Profile
+from typing import get_args
+
+from course_compass.api.user_data import PriorityLevel, PriorityTerm, Profile
+from course_compass.recommender import config
 
 
 def profile(**overrides):
@@ -60,3 +63,20 @@ def test_bad_commitment_times(start, end):
 def test_unknown_language_pref():
     with pytest.raises(ValidationError):
         profile(language_pref="french")
+
+
+def test_priorities():
+    p = profile(priorities={"grades": "top", "rating": "not_important"})
+    assert p.priorities == {"grades": "top", "rating": "not_important"}
+    assert profile().priorities == {}
+
+
+@pytest.mark.parametrize("priorities", [{"grades": "very"}, {"fun": "top"}])
+def test_unknown_priority(priorities):
+    with pytest.raises(ValidationError):
+        profile(priorities=priorities)
+
+
+def test_priority_names_match_the_recommender():
+    assert get_args(PriorityTerm) == config.TERMS
+    assert get_args(PriorityLevel) == config.PRIORITY_LEVELS

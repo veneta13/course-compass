@@ -56,8 +56,8 @@ function ProgressSummary() {
                 {profile.targetGraduation && <span>Target graduation <strong>{profile.targetGraduation}</strong></span>}
             </p>
             <div className="profile-progress__head">
-                <strong>Degree progress · {profile.degreeProgram}</strong>
-                <span>{earnedEcts} of {degreeEcts} ECTS · {Math.max(0, degreeEcts - earnedEcts)} to go</span>
+                <strong>Degree progress: {profile.degreeProgram}</strong>
+                <span>{earnedEcts} of {degreeEcts} ECTS, {Math.max(0, degreeEcts - earnedEcts)} to go</span>
             </div>
             <div className="progress" role="progressbar" aria-valuenow={progressPercent} aria-valuemin={0}
                  aria-valuemax={100}>

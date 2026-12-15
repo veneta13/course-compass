@@ -44,7 +44,7 @@ function DemoBanner() {
     return (
         <div className="notice-bar">
             <div className="container">
-                <span>Demo mode · invented courses and a sample student, not real TUM data ·</span>
+                <span>Demo mode: invented courses and a sample student, not real TUM data.</span>
                 <button type="button" onClick={resetDemo} className="link">Reset demo</button>
             </div>
         </div>
@@ -57,7 +57,7 @@ function SaveErrorBanner() {
     return (
         <div className="notice-bar notice-bar--error" role="alert">
             <div className="container">
-                <span><strong>Your last changes aren't saved.</strong> {saveError.message} ·</span>
+                <span><strong>Your last changes aren't saved.</strong> {saveError.message}</span>
                 <button type="button" onClick={retrySave} className="link">Try again</button>
             </div>
         </div>
@@ -77,7 +77,7 @@ function Footer() {
         <footer className="site-footer">
             <div className="container">
                 <div className="site-footer__inner">
-                    <span>Course Compass · Data-informed curriculum planning for TU Munich</span>
+                    <span>Course Compass: data-informed curriculum planning for TU Munich</span>
                     <span>{CURRENT_SEMESTER.label}</span>
                 </div>
             </div>

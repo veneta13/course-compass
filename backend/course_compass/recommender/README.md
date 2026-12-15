@@ -90,9 +90,9 @@ await profile_insights(profile)                                       # POST /ap
 ```
 
 - `pool` is the asyncpg pool from `course_compass.live.database`.
-- `profile` is the `ProfilePayload` from [frontend-api.md](../../../docs/frontend-api.md). It can also carry
-  `"priorities": {"grades": "top"}` (levels: `not_important`, `normal`, `important`, `top`), which overrides what the
-  LLM reads from the text.
+- `profile` is the `ProfilePayload` from [frontend-api.md](../../../docs/frontend-api.md). Its
+  `"priorities": {"grades": "top"}` (levels: `not_important`, `normal`, `important`, `top`) come from the "What matters
+  most?" control; a term that isn't listed is `normal`.
 - The degree is a key such as `master-informatics`; all keys are in `config.DEGREE_CURRICULA`. The frontend sends it as
   `degree_id`.
 - The results have the JSON shapes of frontend-api.md, plus `item_id`, `module_code`, `tumonline_course_ids` and
@@ -107,8 +107,8 @@ module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
 
 1. **Items.** A module's lecture and exercise are one item. A module code that many unrelated courses share (IN2106,
    IN2107, …) is an umbrella; each of its courses is its own item.
-2. **Student.** The LLM reads the free text: topics, format preferences and priorities. The transcript gives passed
-   modules and grades.
+2. **Student.** The LLM reads the free text: topics and format preferences. The transcript gives passed modules and
+   grades. Priorities come from the "What matters most?" control.
 3. **Filters.** Removes modules already passed, and courses not taught in English if the student asked for English only.
 4. **Score.** Six terms from 0 to 1, combined as a weighted average:
 
@@ -123,7 +123,9 @@ module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
 
    The student's priorities multiply the weights: not important ×0, normal ×1, important ×2, top priority ×5. A term the
    student gave no input for (e.g. no transcript) gets weight 0. A course without data for a term gets the neutral 0.5;
-   for interest, a course without a description gets the median. A clash with a fixed commitment subtracts 0.15.
+   for interest, a course without a description gets the median. If everything that could change the ranking is
+   marked not important, the default weights are used (terms no course has data for, like workload today, don't
+   count here). A clash with a fixed commitment subtracts 0.15.
 5. **Explanation.** Reasons and cautions come from rules, so they always match the numbers.
 6. **Semester plan.** Picks courses from the top of the list that don't clash, up to the ECTS target.
 
@@ -162,7 +164,7 @@ python -m course_compass.recommender enrich --degree master-informatics
 | Semesters                 | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one.                                                                                                                                   |
 | ECTS and assessment types | Both come from the module handbook (`course_module_ects` and `course_module_exams`, joined in `COURSES_SQL` in [items.py](items.py)). 488 of the 520 Master Informatics items have an official exam type; for the others the format term uses the LLM's reading of the description. |
 | Workload and rating       | `build` doesn't read `reviews` yet, so both count as neutral in the score. The API fills `rating` and `workload` in the response from `reviews`, so the cards still show them.                                                                      |
-| Priorities from the text  | The 3B model sometimes misreads them, e.g. "I'm not good at math" read as "low workload: top priority". An explicit "What matters most?" control in the UI, sent as `priorities`, is more reliable.                                                 |
+| Priorities from the text  | Switched off: the 3B model misread them, e.g. "interest: not important" for "I am interested in databases and distributed systems". The "What matters most?" control sets them instead. With a bigger model, `REC_PRIORITIES_FROM_TEXT=true` reads them from the text again, and the control overrides that reading. |
 | Speed                     | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`.                                                                                                                                                                            |
 
 ## Notes for the frontend

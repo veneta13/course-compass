@@ -9,6 +9,9 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 Day = Literal["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+# The recommender's score terms and priority levels (recommender/config.py).
+PriorityTerm = Literal["interest", "format", "readiness", "grades", "workload", "rating"]
+PriorityLevel = Literal["not_important", "normal", "important", "top"]
 TimeOfDay = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
 Text = Field(default="", max_length=200)
 LongText = Field(default="", max_length=5000)
@@ -89,6 +92,8 @@ class Profile(BaseModel):
     completed_courses: list[CompletedCourse] = Field(default_factory=list, max_length=500)
     skills: list[Skill] = Field(default_factory=list, max_length=500)
     commitments: list[Commitment] = Field(default_factory=list, max_length=100)
+    # "What matters most?": a term that isn't listed is "normal".
+    priorities: dict[PriorityTerm, PriorityLevel] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def consistent(self):
@@ -149,6 +154,10 @@ SELECT commitment_id, label, day, start_time, end_time
 FROM accounts.user_commitments WHERE user_id = $1 ORDER BY commitment_id
 """
 
+PRIORITIES_SQL = """
+SELECT term, level FROM accounts.user_priorities WHERE user_id = $1 ORDER BY term
+"""
+
 PLAN_SQL = """
 SELECT course_id FROM accounts.user_plan_courses WHERE user_id = $1 ORDER BY position
 """
@@ -165,6 +174,7 @@ CLEAR_PROFILE_SQL = [
     "DELETE FROM accounts.user_completed_courses WHERE user_id = $1",
     "DELETE FROM accounts.user_skills WHERE user_id = $1",
     "DELETE FROM accounts.user_commitments WHERE user_id = $1",
+    "DELETE FROM accounts.user_priorities WHERE user_id = $1",
     "DELETE FROM accounts.user_documents WHERE user_id = $1",
 ]
 
@@ -187,6 +197,10 @@ VALUES ($1, $2, $3, $4, $5)
 INSERT_COMMITMENT_SQL = """
 INSERT INTO accounts.user_commitments (user_id, label, day, start_time, end_time)
 VALUES ($1, $2, $3, $4, $5)
+"""
+
+INSERT_PRIORITY_SQL = """
+INSERT INTO accounts.user_priorities (user_id, term, level) VALUES ($1, $2, $3)
 """
 
 EXISTING_COURSES_SQL = "SELECT course_id FROM courses WHERE course_id = ANY($1::bigint[])"
@@ -230,6 +244,7 @@ async def load_user_data(db, user_id: int) -> dict:
         completed = await conn.fetch(COMPLETED_SQL, user_id)
         skills = await conn.fetch(SKILLS_SQL, user_id)
         commitments = await conn.fetch(COMMITMENTS_SQL, user_id)
+        priorities = await conn.fetch(PRIORITIES_SQL, user_id)
         plan = await conn.fetch(PLAN_SQL, user_id)
     profile = Profile(
         **{c: user[c] for c in PROFILE_COLUMNS},
@@ -250,6 +265,7 @@ async def load_user_data(db, user_id: int) -> dict:
                        start=_hhmm(c["start_time"]), end=_hhmm(c["end_time"]))
             for c in commitments
         ],
+        priorities={p["term"]: p["level"] for p in priorities},
     )
     return {
         "username": user["username"],
@@ -277,6 +293,10 @@ async def save_profile(db, user_id: int, profile: Profile) -> None:
         ])
         await conn.executemany(INSERT_COMMITMENT_SQL, [
             (user_id, c.label, c.day, _time(c.start), _time(c.end)) for c in profile.commitments
+        ])
+        # "normal" is the default, so only the other levels are stored.
+        await conn.executemany(INSERT_PRIORITY_SQL, [
+            (user_id, term, level) for term, level in profile.priorities.items() if level != "normal"
         ])
 
 

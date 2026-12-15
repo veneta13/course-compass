@@ -28,7 +28,7 @@ export const DEMO_PROFILE = {
             size: 184320,
             status: 'processed',
             kind: 'transcript',
-            description: `Read ${SAMPLE_TRANSCRIPT.length} modules · ${SAMPLE_TRANSCRIPT.reduce((s, m) => s + m.ects, 0)} ECTS · grades included`
+            description: `Read ${SAMPLE_TRANSCRIPT.length} modules, ${SAMPLE_TRANSCRIPT.reduce((s, m) => s + m.ects, 0)} ECTS, grades included`
         },
         {
             id: CV_ID,
@@ -36,7 +36,7 @@ export const DEMO_PROFILE = {
             size: 96256,
             status: 'processed',
             kind: 'cv',
-            description: `CV · ${SAMPLE_CV_SKILLS.length} skills found`
+            description: `CV: ${SAMPLE_CV_SKILLS.length} skills found`
         },
     ],
     completedCourses: SAMPLE_TRANSCRIPT.map((m) => ({...m, source: TRANSCRIPT_ID})),

@@ -36,6 +36,7 @@ const EMPTY_PROFILE = {
     completedCourses: [],
     skills: [],
     commitments: [],
+    priorities: {},
 };
 
 const INITIAL_PROFILE = {...EMPTY_PROFILE, ...demoState?.profile};
@@ -75,9 +76,9 @@ function toCompletedCourse(module, sourceId) {
 }
 
 function describeDocument(result) {
-    if (result.kind === 'cv') return `CV · ${result.skills.length} skills found`;
+    if (result.kind === 'cv') return `CV: ${result.skills.length} skills found`;
     const graded = result.modules.filter((m) => m.grade != null).length;
-    return `Read ${result.modules.length} modules · ${sumOf(result.modules, 'ects')} ECTS · ${graded} with grades`;
+    return `Read ${result.modules.length} modules, ${sumOf(result.modules, 'ects')} ECTS, ${graded} with grades`;
 }
 
 // Adds what the parser read, skipping courses and skills the profile already has.

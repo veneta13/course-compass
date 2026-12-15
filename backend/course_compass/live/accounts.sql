@@ -260,6 +260,16 @@ CREATE TABLE IF NOT EXISTS accounts.user_commitments
 
 CREATE INDEX IF NOT EXISTS user_commitments_user_idx ON accounts.user_commitments (user_id);
 
+-- "What matters most?": how much each part of the recommender's score counts.
+-- Only levels other than "normal" are stored; a missing term is "normal".
+CREATE TABLE IF NOT EXISTS accounts.user_priorities
+(
+    user_id BIGINT NOT NULL REFERENCES accounts.users (user_id) ON DELETE CASCADE,
+    term TEXT NOT NULL CHECK (term IN ('interest', 'format', 'readiness', 'grades', 'workload', 'rating')),
+    level TEXT NOT NULL CHECK (level IN ('not_important', 'important', 'top')),
+    PRIMARY KEY (user_id, term)
+);
+
 -- Courses in the student's semester plan.
 CREATE TABLE IF NOT EXISTS accounts.user_plan_courses
 (

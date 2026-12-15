@@ -23,7 +23,7 @@ export function GradeDistributionChart({summary}) {
                                 style={{width: `${percent}%`}}
                             />
                         </div>
-                        <span className="bars__count">{count} · {percent}%</span>
+                        <span className="bars__count">{count} ({percent}%)</span>
                     </Fragment>
                 );
             })}

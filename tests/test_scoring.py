@@ -2,11 +2,12 @@ import numpy as np
 import pytest
 
 from course_compass.recommender import config
-from course_compass.recommender.models import FormatPrefs, RecordEntry
+from course_compass.recommender.models import FormatPrefs, RecordEntry, Student
 from course_compass.recommender.scoring import (
     best_topic_match, combine, final_score, format_checks, format_score, grade_readiness, grades_score,
     personal_weights, prerequisite_status, rating_score, readiness_score, rescale, workload_score,
 )
+from course_compass.recommender.service import evaluate
 from helpers import make_item, unit
 
 ALL_INPUTS = set(config.TERMS)
@@ -41,6 +42,24 @@ def test_terms_without_student_input_get_no_weight():
 def test_everything_unimportant_falls_back_to_defaults():
     weights = personal_weights({t: "not_important" for t in config.TERMS}, ALL_INPUTS)
     assert weights == pytest.approx(config.DEFAULT_WEIGHTS)
+
+
+def test_terms_without_course_data_dont_stop_the_fallback():
+    # The control hides workload and rating, which no course has data for yet.
+    shown = {"interest", "format", "readiness", "grades"}
+    weights = personal_weights({t: "not_important" for t in shown}, ALL_INPUTS, with_data=shown)
+    assert weights == pytest.approx(config.DEFAULT_WEIGHTS)
+
+
+def test_everything_unimportant_still_ranks_courses():
+    good = make_item("IN0002", title="Z course with good grades",
+                     grade_stats={"pass_rate": 0.95, "average_passed": 1.7, "total_students": 200})
+    poor = make_item("IN0003", title="A course with poor grades",
+                     grade_stats={"pass_rate": 0.60, "average_passed": 3.0, "total_students": 200})
+    student = Student(priorities={t: "not_important" for t in ("interest", "format", "readiness", "grades")})
+    ranked = evaluate([poor, good], student)
+    assert [ev.item.item_id for ev in ranked] == ["IN0002", "IN0003"]
+    assert ranked[0].match > ranked[1].match
 
 
 def test_missing_course_data_counts_as_neutral():
