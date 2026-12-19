@@ -30,11 +30,26 @@ export function formatRating(rating) {
     return rating?.average == null ? MISSING : `${rating.average.toFixed(1)} / 5`;
 }
 
-// 'WS2024' -> 'Winter 2024/25', 'SS2025' -> 'Summer 2025'
+// 'WS2024' -> 'Winter 2024/25', 'SS2025' -> 'Summer 2025'; other text is shown as it is
 export function formatSemester(code) {
     if (!code) return '';
+    if (!/^(WS|SS)\d{4}$/.test(code)) return code;
     const year = Number(code.slice(2));
     return code.startsWith('WS') ? `Winter ${year}/${String(year + 1).slice(2)}` : `Summer ${year}`;
+}
+
+// The `count` semesters up to and including `latest` ('WS2026'), newest first:
+// ['WS2026', 'SS2026', 'WS2025', ...]
+export function recentSemesters(latest, count = 12) {
+    let winter = latest.startsWith('WS');
+    let year = Number(latest.slice(2));
+    const codes = [];
+    for (let i = 0; i < count; i++) {
+        codes.push(`${winter ? 'WS' : 'SS'}${year}`);
+        if (!winter) year -= 1;
+        winter = !winter;
+    }
+    return codes;
 }
 
 export function formatDate(iso) {

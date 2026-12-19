@@ -3,7 +3,8 @@ import {useAppState} from '../state/AppState';
 import {BackLink, ErrorBox, Field, Loading, PageHead, Section} from './ui';
 import {api} from '../api/client';
 import {useAsync} from '../lib/useAsync';
-import {gradeTone, sumOf} from '../lib/format';
+import {formatSemester, gradeTone, recentSemesters, sumOf} from '../lib/format';
+import {Link} from '../lib/router';
 import {CURRENT_SEMESTER} from '../config';
 
 const DETAIL_FIELDS = [
@@ -21,6 +22,24 @@ const SKILL_TONES = 5; // .skill[data-tone="0..4"] in profile.css
 const byCourseId = (a, b) => a.course_id.localeCompare(b.course_id);
 
 const parseGrade = (grade) => parseFloat(grade);
+
+// Semesters to pick from, newest first. A saved value that isn't in the list
+// (older, or free text from a transcript) is kept as an extra option.
+const SEMESTERS = recentSemesters(CURRENT_SEMESTER.semester);
+
+function SemesterSelect({value, onChange, className = 'input', ...props}) {
+    const options = value && !SEMESTERS.includes(value) ? [value, ...SEMESTERS] : SEMESTERS;
+    return (
+        <select value={value || ''} onChange={(e) => onChange(e.target.value)} className={className} {...props}>
+            <option value="">Not set</option>
+            {options.map((code) => <option key={code} value={code}>{formatSemester(code)}</option>)}
+        </select>
+    );
+}
+
+// Manually added courses use the catalog course_id (all digits); transcript
+// courses use the module code, which is looked up in the current catalog.
+const isCatalogId = (id) => /^\d+$/.test(id);
 
 function averageGrade(courses) {
     const graded = courses.filter((c) => c.grade && !isNaN(parseGrade(c.grade)) && Number(c.ects) > 0);
@@ -189,6 +208,7 @@ function AddCourseForm({completedIds, onAdd}) {
     const {data: courses, error, loading, reload} = useAsync(() => api.listCourses(), []);
     const [courseId, setCourseId] = useState('');
     const [grade, setGrade] = useState('');
+    const [semester, setSemester] = useState(CURRENT_SEMESTER.semester);
 
     if (loading) return <Loading label="Loading courses…"/>;
     if (error) return <ErrorBox error={error} onRetry={reload}/>;
@@ -205,7 +225,7 @@ function AddCourseForm({completedIds, onAdd}) {
             ects: course.ects,
             type: course.course_type,
             grade: grade.trim(),
-            semester: CURRENT_SEMESTER.semester,
+            semester: semester || undefined,
         });
         setCourseId('');
         setGrade('');
@@ -219,6 +239,9 @@ function AddCourseForm({completedIds, onAdd}) {
                     {choices.map((c) => <option key={c.course_id}
                                                 value={c.course_id}>{c.course_id} {c.course_name}</option>)}
                 </select>
+            </Field>
+            <Field label="Semester taken">
+                <SemesterSelect value={semester} onChange={setSemester}/>
             </Field>
             <Field label="Grade (optional)">
                 <input type="number" min="1" max="5" step="0.1" value={grade}
@@ -235,6 +258,16 @@ function CompletedCourses() {
 
     const addCourse = (course) => updateProfile({completedCourses: [...courses, course]});
     const removeCourse = (courseId) => updateProfile({completedCourses: courses.filter((c) => c.id !== courseId)});
+    const setSemester = (courseId, semester) => updateProfile({
+        completedCourses: courses.map((c) => (c.id === courseId ? {...c, semester: semester || undefined} : c)),
+    });
+
+    const moduleCodes = courses.map((c) => c.id).filter((id) => !isCatalogId(id)).sort();
+    const {data: moduleCourses} = useAsync(() => api.findModuleCourses(moduleCodes), [moduleCodes.join(',')]);
+    const coursePath = (id) => {
+        const catalogId = isCatalogId(id) ? id : moduleCourses?.[id.toUpperCase()] || moduleCourses?.[id];
+        return catalogId ? `/courses/${catalogId}` : null;
+    };
 
     return (
         <Section title="Completed courses">
@@ -251,24 +284,38 @@ function CompletedCourses() {
                         </tr>
                         </thead>
                         <tbody>
-                        {courses.map((course) => (
-                            <tr key={course.id}>
-                                <td className="nowrap">{course.id}</td>
-                                <td>{course.name}</td>
-                                <td className="nowrap">{course.semester}</td>
-                                <td className="num">
-                                    <span className="grade"
-                                          data-tone={gradeTone(course.grade)}>{course.grade || '—'}</span>
-                                </td>
-                                <td className="num">
-                                    <button type="button" onClick={() => removeCourse(course.id)}
-                                            className="link link--small"
-                                            aria-label={`Remove ${course.name}`}>
-                                        Remove
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
+                        {courses.map((course) => {
+                            const path = coursePath(course.id);
+                            return (
+                                <tr key={course.id}>
+                                    <td className="nowrap">{course.id}</td>
+                                    <td>
+                                        {path
+                                            ? <Link to={path} className="course-link">{course.name}</Link>
+                                            : course.name}
+                                    </td>
+                                    <td className="nowrap">
+                                        <SemesterSelect
+                                            value={course.semester}
+                                            onChange={(value) => setSemester(course.id, value)}
+                                            className="input input--compact"
+                                            aria-label={`Semester you took ${course.name}`}
+                                        />
+                                    </td>
+                                    <td className="num">
+                                        <span className="grade"
+                                              data-tone={gradeTone(course.grade)}>{course.grade || '—'}</span>
+                                    </td>
+                                    <td className="num">
+                                        <button type="button" onClick={() => removeCourse(course.id)}
+                                                className="link link--small"
+                                                aria-label={`Remove ${course.name}`}>
+                                            Remove
+                                        </button>
+                                    </td>
+                                </tr>
+                            );
+                        })}
                         </tbody>
                     </table>
                 </div>

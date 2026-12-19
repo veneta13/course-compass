@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from ..recommender.items import assessment_label
 from ..recommender.service import EXAM_STYLES
+from .timetable import course_offering
 
 LANGUAGE_NAMES = {"EN": "English", "DE": "German", "FR": "French", "ES": "Spanish", "IT": "Italian"}
 BAND_KEYS = ("very_good", "good", "satisfactory", "sufficient", "failed")
@@ -81,8 +82,7 @@ def course_summary(row, grades_row=None, rating_row=None) -> dict:
         "module_description": first_text(row["content_en"], row["objectives_en"], row["content_de"]),
         "topics": [],
         "degree_groups": [],
-        # TUMonline appointments aren't imported yet, so there are no time slots.
-        "offering": {"schedule": [], "room": None, "lecturer": row["lecturers"]},
+        "offering": course_offering([(row["course_type"], row["groups_json"])], row["lecturers"]),
         "grade_summary": grade_summary(grades_row),
         "rating": rating(rating_row),
         "review_summary": None,

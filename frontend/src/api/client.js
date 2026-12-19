@@ -11,6 +11,8 @@ export const api = {
     logOut: () => backend.logOut(),
     listCourses: () => backend.listCourses(),
     getCourse: (courseId) => backend.getCourse(courseId),
+    // {module code: course_id} for the codes that have a course this semester
+    findModuleCourses: (codes) => (codes.length ? backend.findModuleCourses(codes) : Promise.resolve({})),
     getRecommendations: (profile) => backend.getRecommendations(toProfilePayload(profile)),
     getCourseMatch: (courseId, profile) => backend.getCourseMatch(courseId, toProfilePayload(profile)),
     getProfileInsights: (profile) => backend.getProfileInsights(toProfilePayload(profile)),

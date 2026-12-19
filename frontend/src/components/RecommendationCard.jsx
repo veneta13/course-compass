@@ -1,10 +1,7 @@
 import {Link} from '../lib/router';
-import {ALL_DAYS} from '../lib/schedule';
+import {offeringDaysLabel} from '../lib/schedule';
 import {formatGrade, gradeTone} from '../lib/format';
 import {MatchScore, PlanToggleButton, Rating, Stat, Tag, WorkloadTag} from './ui';
-
-// 'Mon, Thu': each weekday once, in week order
-const lectureDays = (schedule) => ALL_DAYS.filter((day) => schedule.some((slot) => slot.day === day)).join(', ');
 
 const GRADE_TAG_TONES = {good: 'good', weak: 'weak', neutral: 'type'};
 
@@ -47,7 +44,7 @@ export default function RecommendationCard({rank, result, clashWith}) {
                     />
                     <Stat
                         label="Days"
-                        value={schedule.length ? lectureDays(schedule) : 'Not published yet'}
+                        value={offeringDaysLabel(course.offering)}
                         text
                     />
                 </dl>

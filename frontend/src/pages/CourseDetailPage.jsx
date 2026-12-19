@@ -3,7 +3,7 @@ import {api, profileKey} from '../api/client';
 import {useAsync} from '../lib/useAsync';
 import {hasRecommendationInputs, useAppState} from '../state/AppState';
 import {ectsLabel, formatDate, shortCourseName, sumOf, workloadLabel} from '../lib/format';
-import {courseClashesWithSlot, coursesClash, formatSchedule, formatSlotLong} from '../lib/schedule';
+import {courseClashesWithSlot, coursesClash, formatPeriod, formatSession, formatSlotLong} from '../lib/schedule';
 import {CURRENT_SEMESTER, DEGREE} from '../config';
 import {Link} from '../lib/router';
 import {BackLink, CourseStats, CourseTags, ErrorBox, Loading, MatchScore, Section, Stars, Tag} from '../components/ui';
@@ -251,8 +251,11 @@ function SemesterFit({course, allCourses}) {
 
     let clashLine;
     if (clashNames.length) clashLine = `Clashes with ${clashNames.join(' and ')}`;
-    else if (!course.offering.schedule?.length) clashLine = 'No lecture times published yet';
-    else if (profile.commitments.length === 1) clashLine = `No clash with your ${profile.commitments[0].label.toLowerCase()}`;
+    else if (!course.offering.schedule?.length) {
+        clashLine = course.offering.group_options?.length || course.offering.sessions?.length
+            ? "No fixed weekly times, so clashes can't be checked"
+            : 'No lecture times published yet';
+    } else if (profile.commitments.length === 1) clashLine = `No clash with your ${profile.commitments[0].label.toLowerCase()}`;
     else clashLine = 'No timetable clashes';
 
     return (
@@ -275,15 +278,38 @@ function SemesterFit({course, allCourses}) {
     );
 }
 
+// Lines for the Schedule fact, from the most detailed information available.
+// Rooms are shown per line only when they differ; otherwise once as "Room".
+function scheduleLines(offering) {
+    const {schedule = [], group_options: options = [], sessions = [], sessions_total: sessionsTotal = 0} = offering;
+    const rooms = new Set([...schedule, ...options.flatMap((o) => o.slots), ...sessions].map((x) => x.room).filter(Boolean));
+    const roomPerLine = rooms.size > 1;
+    const withRoom = (text, room) => (roomPerLine && room ? `${text}, ${room}` : text);
+
+    if (schedule.length) {
+        return {roomPerLine, lines: schedule.map((slot) => withRoom(formatSlotLong(slot), slot.room))};
+    }
+    if (options.length) {
+        const lines = options.flatMap((option) => option.slots.map((slot) =>
+            withRoom(`${options.length > 1 ? `${option.group}: ` : ''}${formatSlotLong(slot)}`, slot.room)));
+        return {roomPerLine, lines: options.length > 1 ? ['Pick one group:', ...lines] : lines};
+    }
+    if (sessions.length) {
+        const lines = sessions.map((session) => withRoom(
+            [session.group, formatSession(session), session.note].filter(Boolean).join(', '), session.room));
+        if (sessionsTotal > sessions.length) lines.push(`and ${sessionsTotal - sessions.length} more dates`);
+        return {roomPerLine, lines};
+    }
+    return {roomPerLine: false, lines: ['Times not published yet']};
+}
+
 function Facts({course}) {
     const {offering} = course;
+    const schedule = scheduleLines(offering);
     const facts = [
-        ['Schedule', offering.schedule?.length
-            // one line per weekly slot, with the full day name
-            ? offering.schedule.map((slot) => <span key={`${slot.day}${slot.start}`}
-                                                    className="facts__line">{formatSlotLong(slot)}</span>)
-            : formatSchedule(offering.schedule)],
-        offering.room && ['Room', offering.room],
+        ['Schedule', schedule.lines.map((line) => <span key={line} className="facts__line">{line}</span>)],
+        offering.period && ['Dates', formatPeriod(offering.period)],
+        offering.room && !schedule.roomPerLine && ['Room', offering.room],
         course.assessment_type && ['Assessment', course.assessment_type],
         course.team_size && ['Team size', course.team_size],
         offering.lecturer && ['Lecturer', offering.lecturer.replace(/; /g, ', ')],

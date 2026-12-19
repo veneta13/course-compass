@@ -59,7 +59,42 @@ export function findClashes(courses, commitments = []) {
     return clashes;
 }
 
-export function formatSchedule(schedule) {
-    if (!schedule?.length) return 'Times not published yet';
-    return schedule.map((slot) => `${slot.day} ${slot.start}–${slot.end}`).join(', ');
+// Offerings from the backend may also carry group_options (tutorial groups to pick
+// from), sessions (one-off dates, e.g. block courses) and period (first/last date).
+// These helpers pick the most detailed of them that is available.
+
+const dateFormat = (options) => (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', options);
+const shortDate = dateFormat({day: 'numeric', month: 'short', year: 'numeric'});
+const dayAndDate = dateFormat({weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});
+
+// {date: '2027-02-01', start: '09:00', end: '13:00'} -> 'Mon, 1 Feb 2027 09:00–13:00'
+export function formatSession(session) {
+    return `${dayAndDate(session.date)} ${session.start}${session.end ? `–${session.end}` : ''}`;
+}
+
+// {start: '2026-10-12', end: '2027-02-01'} -> '12 Oct 2026 – 1 Feb 2027'
+export function formatPeriod(period) {
+    if (!period) return null;
+    return period.start === period.end ? shortDate(period.start) : `${shortDate(period.start)} – ${shortDate(period.end)}`;
+}
+
+// Short summary for cards and lists, e.g. 'Mon, Thu', 'Tue or Wed (pick a group)', 'Block: 1 Feb 2027 – 5 Feb 2027'.
+export function offeringDaysLabel(offering) {
+    const daysOf = (slots) => ALL_DAYS.filter((day) => slots.some((slot) => slot.day === day));
+    if (offering.schedule?.length) return daysOf(offering.schedule).join(', ');
+    const options = offering.group_options || [];
+    if (options.length) {
+        const days = daysOf(options.flatMap((option) => option.slots));
+        return options.length > 1 ? `${days.join(' or ')} (pick a group)` : days.join(', ');
+    }
+    if (offering.sessions?.length) {
+        const dates = offering.sessions.map((session) => session.date);
+        return `Dates: ${formatPeriod({start: dates[0], end: dates[dates.length - 1]})}`;
+    }
+    if (offering.period) return formatPeriod(offering.period);
+    return 'Not published yet';
+}
+
+export function hasAnyTimes(offering) {
+    return Boolean(offering.schedule?.length || offering.group_options?.length || offering.sessions?.length || offering.period);
 }

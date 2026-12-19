@@ -33,6 +33,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 |---|---|---|---|
 | `listCourses` | `GET /api/courses?semester=WS2026&degree_id=master-informatics` | | `CourseSummary[]` |
 | `getCourse` | `GET /api/courses/{course_id}` | | `CourseDetail` |
+| `findModuleCourses` | `GET /api/module-courses?codes=IN2064,IN2346` | | `{ "IN2064": "950942367" }`: the current course of each module code that has one (used to link completed courses) |
 | `getRecommendations` | `POST /api/recommendations` | `{ "profile": ProfilePayload, "degree_id": "master-informatics" }` | `RecommendationResponse` |
 | `getCourseMatch` | `POST /api/courses/{course_id}/match` | `{ "profile": ProfilePayload, "degree_id": "master-informatics" }` | `Recommendation` |
 | `getProfileInsights` | `POST /api/profile/insights` | `{ "profile": ProfilePayload }` | `ProfileInsights` |
@@ -85,7 +86,11 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
   "topics": ["nlp", "transformers"],
   "degree_groups": ["Machine Learning and Analytics"],
   "offering": {
-    "schedule": [{ "day": "Mon", "start": "10:00", "end": "12:00" }],
+    "schedule": [{ "day": "Mon", "start": "10:00", "end": "12:00", "room": "MI HS 1" }],
+    "group_options": [],
+    "sessions": [],
+    "sessions_total": 0,
+    "period": { "start": "2026-10-13", "end": "2027-02-03" },
     "room": "MI HS 1",
     "lecturer": "…"
   },
@@ -100,7 +105,12 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 - `ects` comes from TUMonline, or else from the TUM module handbook (`course_module_ects`). It is `null` when the course's module isn't in the handbook.
 - `assessment_type` comes from the TUM module handbook (`course_module_exams`), e.g. `Written exam`, `Coursework` or `Oral exam and project work`. `exam_style` is derived from it.
 - `workload` is `light`, `medium` or `heavy`: the answer most reviews give (the lighter one on a tie), or `null` before any review says. It is independent of `ects`.
-- `offering.schedule` is empty, because lecture times aren't imported from TUMonline yet. The plan page then can't check clashes for that course.
+- `offering` is built from the TUMonline appointments (`courses.groups_json`, see `api/timetable.py`). Cancelled dates are left out.
+  - `schedule`: weekly slots that repeat at least 3 times, each with its `room`. Only these are used for clash checks.
+  - `group_options`: `[{group, slots}]`, weekly slots of groups the student picks one of (e.g. tutorials).
+  - `sessions`: up to 12 dates that don't repeat weekly (block courses, kick-offs): `{date, day, start, end, room, note, group}`. `sessions_total` counts all of them.
+  - `period`: `{start, end}` dates of the first and last appointment, or `null`.
+  - `room`: the most used room. All of these are empty or `null` when TUMonline has no dates for the course.
 - `topics` and `degree_groups` are empty lists for now.
 - `rating.average` is `null` when there are no ratings.
 - `review_summary` is the LLM summary of the reviews. It can be `null`, and `oneLiner` is optional.

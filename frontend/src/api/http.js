@@ -50,6 +50,7 @@ export const httpApi = {
     logOut: () => post('/auth/logout'),
     listCourses: () => get(`/courses?semester=${CURRENT_SEMESTER.semester}&degree_id=${DEGREE.degree_id}`),
     getCourse: (courseId) => get(coursePath(courseId)),
+    findModuleCourses: (codes) => get(`/module-courses?codes=${encodeURIComponent(codes.join(','))}`),
     getRecommendations: (profile) => post('/recommendations', {profile, degree_id: DEGREE.degree_id}),
     getCourseMatch: (courseId, profile) => post(`${coursePath(courseId)}/match`, {
         profile,
