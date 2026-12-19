@@ -2,14 +2,31 @@
 
 # Courses of one degree in one semester.
 COURSES_SQL = """
-    SELECT cat.*
+    SELECT cat.*, c.groups_json
     FROM course_catalog AS cat
+    JOIN courses AS c ON c.course_id = cat.course_id
     JOIN course_degrees AS d ON d.course_id = cat.course_id
     WHERE cat.semester_id = $1 AND d.degree = $2
     ORDER BY COALESCE(cat.title_en, cat.title)
 """
 
-COURSE_SQL = "SELECT * FROM course_catalog WHERE course_id = $1"
+COURSE_SQL = """
+    SELECT cat.*, c.groups_json
+    FROM course_catalog AS cat
+    JOIN courses AS c ON c.course_id = cat.course_id
+    WHERE cat.course_id = $1
+"""
+
+# Module code -> the current catalog course of that module (for links from completed courses).
+MODULE_COURSES_SQL = """
+    SELECT DISTINCT ON (code) code, main_course_id::TEXT AS course_id
+    FROM rec_items, unnest(module_codes) AS code
+    WHERE code = ANY($1::TEXT[]) AND NOT is_umbrella
+    ORDER BY code, semester_id DESC
+"""
+
+# Appointments of TUMonline courses, for the times and rooms of recommended courses.
+GROUPS_SQL = "SELECT course_id, course_type, groups_json FROM courses WHERE course_id = ANY($1::BIGINT[])"
 
 # TUM Info exam codes that belong to each course: candidate matches by module
 # code plus manual matches, without the ones marked as rejected.

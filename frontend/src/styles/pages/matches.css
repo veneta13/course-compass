@@ -36,14 +36,14 @@
         margin-block: 1.25rem;
     }
 
-    .rec-list {
-        border-bottom: 1px solid var(--color-line);
-    }
-
     .rec {
         display: grid;
         grid-template-columns: 4rem minmax(0, 1fr);
         padding-block: 1.25rem 1.75rem;
+    }
+
+    /* Lines only between recommendations */
+    .rec + .rec {
         border-top: 1px solid var(--color-line);
     }
 

@@ -132,6 +132,12 @@ export const mockApi = {
         return COURSES.map(enrich).map(toSummary);
     },
 
+    async findModuleCourses(codes) {
+        await delay(100);
+        const found = codes.map((code) => [code, COURSES.find((c) => c.course_id === code || c.course_id.startsWith(`${code}-`))]);
+        return Object.fromEntries(found.filter(([, course]) => course).map(([code, course]) => [code, course.course_id]));
+    },
+
     async getCourse(courseId) {
         await delay(150);
         return toDetail(enrich(findRaw(courseId)));

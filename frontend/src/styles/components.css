@@ -436,10 +436,7 @@
     }
 
     /* --- Lists and tables --------------------------------------------------- */
-    .rows {
-        border-top: 1px solid var(--color-line);
-    }
-
+    /* Lines only between rows: the section above already has a rule. */
     .row {
         display: flex;
         flex-wrap: wrap;
@@ -448,6 +445,10 @@
         gap: 0.25rem 1rem;
         padding-block: 0.625rem;
         border-bottom: 1px solid var(--color-line);
+    }
+
+    .row:last-child {
+        border-bottom: 0;
     }
 
     .row__main {
@@ -501,6 +502,10 @@
         padding: 0.625rem 0.5rem;
         border-bottom: 1px solid var(--color-line);
         vertical-align: middle;
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: 0;
     }
 
     .table th:first-child,

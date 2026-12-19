@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from .. import recommender
 from ..live import database
 from ..recommender.llm import LLMUnavailable
-from . import auth, queries, shapes, user_data
+from . import auth, queries, shapes, timetable, user_data
 from .auth import current_user_id
 from .documents import read_document
 from .semesters import term_id
@@ -76,6 +76,16 @@ async def list_courses(request: Request, semester: str, degree_id: str):
     db = pool(request)
     rows = await db.fetch(queries.COURSES_SQL, term, degree_id)
     return await summaries(db, rows)
+
+
+@app.get("/api/module-courses")
+async def module_courses(request: Request, codes: str = ""):
+    """{module code: course_id} for the codes that have a course in the catalog, e.g. ?codes=IN2064,IN2346."""
+    wanted = [c.strip().upper() for c in codes.split(",") if c.strip()][:200]
+    if not wanted:
+        return {}
+    rows = await pool(request).fetch(queries.MODULE_COURSES_SQL, wanted)
+    return {r["code"]: r["course_id"] for r in rows}
 
 
 @app.get("/api/courses/{course_id}")
@@ -243,12 +253,28 @@ async def add_review_data(db, courses: list[dict]) -> None:
         course["workload"] = row["workload"] if row else None
 
 
+async def add_offerings(db, courses: list[dict]) -> None:
+    """Times and rooms from the TUMonline appointments of all courses of each item.
+
+    The recommender only keeps weekly slots; this adds rooms, tutorial groups and one-off dates.
+    """
+    ids = {int(i) for c in courses for i in c.get("tumonline_course_ids") or [c["course_id"]]}
+    rows = {r["course_id"]: r for r in await db.fetch(queries.GROUPS_SQL, list(ids))}
+    for course in courses:
+        own = [rows[int(i)] for i in course.get("tumonline_course_ids") or [course["course_id"]] if int(i) in rows]
+        if own:
+            course["offering"] = timetable.course_offering(
+                [(r["course_type"], r["groups_json"]) for r in own], course["offering"].get("lecturer"))
+
+
 @app.post("/api/recommendations")
 async def recommendations(request: Request, body: ProfileIn):
     db = pool(request)
     with recommender_errors():
         response = await recommender.recommend(db, body.profile, body.degree_id)
-    await add_review_data(db, [r["course"] for r in response["results"]])
+    courses = [r["course"] for r in response["results"]]
+    await add_review_data(db, courses)
+    await add_offerings(db, courses)
     return response
 
 
@@ -258,6 +284,7 @@ async def course_match(request: Request, course_id: str, body: ProfileIn):
     with recommender_errors():
         result = await recommender.match_course(db, course_id, body.profile, body.degree_id)
     await add_review_data(db, [result["course"]])
+    await add_offerings(db, [result["course"]])
     return result
 
 
