@@ -23,10 +23,75 @@ from . import auth, queries, shapes, timetable, user_data
 from .auth import current_user_id
 from .documents import read_document
 from .semesters import term_id
-
+import httpx
+from bs4 import BeautifulSoup
 MAX_PDF_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp"}
+
+_scrape_cache: dict[str, str | None] = {}
+
+async def scrape_chair_description(course_code: str, course_name: str) -> str | None:
+    """Fetch extra description text from TUM pages. Only returns text that mentions the course code."""
+    if not course_code:
+        return None
+    if course_code in _scrape_cache:
+        return _scrape_cache[course_code]
+
+    async with httpx.AsyncClient(timeout=12.0, follow_redirects=True) as client:
+        query = f"{course_code} site:tum.de"
+        url = await find_chair_page_url(client, query)
+        if not url:
+            _scrape_cache[course_code] = None
+            return None
+
+        try:
+            resp = await client.get(url)
+            if resp.status_code != 200:
+                _scrape_cache[course_code] = None
+                return None
+
+            soup = BeautifulSoup(resp.text, "html.parser")
+            # Prefer main content areas, fall back to body
+            content = soup.select_one("main, article, .content, #content") or soup.body
+            if not content:
+                _scrape_cache[course_code] = None
+                return None
+
+            text = content.get_text(separator="\n", strip=True)
+            # Only keep the text if it actually mentions the course code
+            if course_code.lower() not in text.lower():
+                _scrape_cache[course_code] = None
+                return None
+
+            # Limit length and cache
+            result = text[:2000]
+            _scrape_cache[course_code] = result
+            return result
+        except Exception:
+            _scrape_cache[course_code] = None
+            return None
+
+
+async def find_chair_page_url(client: httpx.AsyncClient, query: str) -> str | None:
+    """Return a usable TUM page for the course. Currently uses known catalog roots."""
+    course_code = query.split()[0].strip()
+    if not course_code:
+        return None
+
+    candidates = [
+        "https://www.in.tum.de/en/current-students/masters-programs/informatics/module-catalog.html",
+        "https://campus.tum.de/tumonline/WBMODHB.wbShowMHBReadOnly?pKnotenNr=1",
+    ]
+
+    for url in candidates:
+        try:
+            resp = await client.get(url, timeout=8.0, follow_redirects=True)
+            if resp.status_code == 200:
+                return str(resp.url)
+        except Exception:
+            continue
+    return None
 
 
 @asynccontextmanager
@@ -98,9 +163,20 @@ async def get_course(request: Request, course_id: str):
     [summary] = await summaries(db, [row])
     distributions = await db.fetch(queries.DISTRIBUTIONS_SQL, cid)
     reviews = await db.fetch(queries.REVIEWS_SQL, cid)
+
+    # Enrich description if it's missing or very short
+    description = summary.get("description") or row.get("description_en") or ""
+    if len(description.strip()) < 80:
+        extra = await scrape_chair_description(
+            row.get("course_code") or "",
+            row.get("name_en") or row.get("name") or ""
+        )
+        if extra:
+            description = (description + "\n\n" + extra).strip() if description else extra
+
     return {
         **summary,
-        # Prerequisites are free text in TUMonline; there's no structured list yet.
+        "description": description,          # now possibly enriched
         "prerequisites": [],
         "prerequisites_text": row["prerequisites_en"],
         "team_size": None,
