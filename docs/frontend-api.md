@@ -179,7 +179,7 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
   "username": "student",
   "saved": true,
   "profile": {
-    "first_name": "Ada", "last_name": "Lovelace", "email": "ada@tum.de",
+    "first_name": "Ada", "last_name": "Lovelace", "email": "ada@tum.de", "github_user": "adalovelace",
     "degree_program": "M.Sc. Informatics", "faculty": "", "current_semester": 2,
     "target_graduation": "SS2028", "degree_ects": 120, "specialization": "",
     "preferred_language": "English & German", "time_commitment": "Full-time Study (0h external work)",

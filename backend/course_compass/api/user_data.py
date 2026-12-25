@@ -76,6 +76,7 @@ class Profile(BaseModel):
     first_name: str = Text
     last_name: str = Text
     email: str = Text
+    github_user: str = Text
     # Defaults match accounts.users, since PUT replaces the whole profile.
     degree_program: str = Field(default="M.Sc. Informatics", max_length=200)
     faculty: str = Text
@@ -124,7 +125,7 @@ def _no_duplicates(values: list[str], what: str) -> None:
 # --------------------------------------------------------------------------
 
 PROFILE_COLUMNS = [
-    "first_name", "last_name", "email", "degree_program", "faculty", "current_semester",
+    "first_name", "last_name", "email", "github_user", "degree_program", "faculty", "current_semester",
     "target_graduation", "degree_ects", "specialization", "preferred_language",
     "time_commitment", "interest_text", "target_ects", "language_pref",
 ]

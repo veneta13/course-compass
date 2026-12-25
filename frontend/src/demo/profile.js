@@ -9,6 +9,7 @@ export const DEMO_PROFILE = {
     firstName: 'Lena',
     lastName: 'Maier',
     email: 'lena.maier@tum.de',
+    githubUser: 'lenamaier',
     degreeProgram: 'M.Sc. Informatics',
     faculty: 'TUM School of Computation, Information and Technology',
     currentSemester: 1,

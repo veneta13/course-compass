@@ -11,6 +11,7 @@ const DETAIL_FIELDS = [
     {key: 'firstName', label: 'First name'},
     {key: 'lastName', label: 'Last name'},
     {key: 'email', label: 'Email', type: 'email'},
+    {key: 'githubUser', label: 'GitHub username'},
     {key: 'degreeProgram', label: 'Degree program'},
     {key: 'specialization', label: 'Specialization'},
     {key: 'targetGraduation', label: 'Target graduation'},
@@ -23,8 +24,6 @@ const byCourseId = (a, b) => a.course_id.localeCompare(b.course_id);
 
 const parseGrade = (grade) => parseFloat(grade);
 
-// Semesters to pick from, newest first. A saved value that isn't in the list
-// (older, or free text from a transcript) is kept as an extra option.
 const SEMESTERS = recentSemesters(CURRENT_SEMESTER.semester);
 
 function SemesterSelect({value, onChange, className = 'input', ...props}) {
@@ -37,8 +36,6 @@ function SemesterSelect({value, onChange, className = 'input', ...props}) {
     );
 }
 
-// Manually added courses use the catalog course_id (all digits); transcript
-// courses use the module code, which is looked up in the current catalog.
 const isCatalogId = (id) => /^\d+$/.test(id);
 
 function averageGrade(courses) {
@@ -46,6 +43,29 @@ function averageGrade(courses) {
     if (!graded.length) return '—';
     const weightedSum = graded.reduce((sum, c) => sum + parseGrade(c.grade) * Number(c.ects), 0);
     return (weightedSum / sumOf(graded, 'ects')).toFixed(1);
+}
+
+async function getGithubLanguages(githubUser) {
+    if (!githubUser) return;
+    const response = await fetch("https://api.github.com/users/" + githubUser +"/repos", {
+        method: "GET",
+        headers: {
+            Accept: "application/vnd.github+json"
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error(`GitHub API error: ${response.status}`);
+    }
+
+    const repositories = await response.json();
+
+    return new Set(
+        repositories
+            .filter((repo) => !repo.private)
+            .map((repo) => repo.language)
+            .filter(Boolean) // null for no languages
+    );
 }
 
 export default function UserProfile() {
@@ -92,8 +112,6 @@ function ProgressSummary() {
     );
 }
 
-// Shown as text; "Edit details" turns them into inputs. Save writes them to the
-// profile (the app state then saves it to the backend), Cancel drops the changes.
 function PersonalDetails() {
     const {profile, updateProfile} = useAppState();
     const [draft, setDraft] = useState(null); // null while not editing
@@ -107,6 +125,19 @@ function PersonalDetails() {
         if (!targetEctsValid) return;
         const trimmed = Object.fromEntries(DETAIL_FIELDS.map(({key}) => [key, String(draft[key]).trim()]));
         updateProfile({...trimmed, targetEcts: Number(draft.targetEcts)});
+        if (trimmed.githubUser !== profile.githubUser) {
+            getGithubLanguages(trimmed.githubUser)
+                .then((githubLanguages) => {
+                    if (!githubLanguages?.size) return;
+                    const {skills} = profile;
+                    const listed = new Set(skills.map((s) => s.name.toLowerCase()));
+                    const added = [...githubLanguages]
+                        .filter((name) => !listed.has(name.toLowerCase()))
+                        .map((name) => ({name, level: 'Intermediate', source: null}));
+                    if (added.length) updateProfile({skills: [...skills, ...added]});
+                })
+                .catch((err) => console.warn('Could not load GitHub languages:', err));
+        }
         setDraft(null);
     };
 
