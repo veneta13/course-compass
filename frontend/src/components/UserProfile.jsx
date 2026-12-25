@@ -11,6 +11,7 @@ const DETAIL_FIELDS = [
     {key: 'firstName', label: 'First name'},
     {key: 'lastName', label: 'Last name'},
     {key: 'email', label: 'Email', type: 'email'},
+    {key: 'githubUser', label: 'GitHub username'},
     {key: 'degreeProgram', label: 'Degree program'},
     {key: 'specialization', label: 'Specialization'},
     {key: 'targetGraduation', label: 'Target graduation'},

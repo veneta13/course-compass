@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS accounts.users
     first_name TEXT NOT NULL DEFAULT '',
     last_name TEXT NOT NULL DEFAULT '',
     email TEXT NOT NULL DEFAULT '',
+    github_user TEXT NOT NULL DEFAULT '',
     degree_program TEXT NOT NULL DEFAULT 'M.Sc. Informatics',
     faculty TEXT NOT NULL DEFAULT '',
     current_semester SMALLINT NOT NULL DEFAULT 1 CHECK
@@ -66,6 +67,8 @@ CREATE TABLE IF NOT EXISTS accounts.users
     'english'
 ))
     );
+
+ALTER TABLE accounts.users ADD COLUMN IF NOT EXISTS github_user TEXT NOT NULL DEFAULT '';
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_username_key ON accounts.users (lower (username));
 

@@ -28,6 +28,7 @@ const PROFILE_FIELDS = {
     firstName: 'first_name',
     lastName: 'last_name',
     email: 'email',
+    githubUser: 'github_user',
     degreeProgram: 'degree_program',
     faculty: 'faculty',
     currentSemester: 'current_semester',

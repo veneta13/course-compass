@@ -20,6 +20,7 @@ const EMPTY_PROFILE = {
     firstName: '',
     lastName: '',
     email: '',
+    githubUser: '',
     degreeProgram: 'M.Sc. Informatics',
     faculty: '',
     currentSemester: 1,
