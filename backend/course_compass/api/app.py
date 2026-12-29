@@ -102,7 +102,7 @@ async def get_course(request: Request, course_id: str):
         **summary,
         # Prerequisites are free text in TUMonline; there's no structured list yet.
         "prerequisites": [],
-        "prerequisites_text": row["prerequisites_en"],
+        "prerequisites_text": row["prerequisites_en"] or row["handbook_prerequisites"],
         "team_size": None,
         "applications_close": None,
         "distributions": [

@@ -1,6 +1,6 @@
 from course_compass.recommender.items import (
     CourseInfo, assessment_label, clean_title, combined_type, curriculum_positions, grade_stats,
-    group_courses, title_codes, weekly_slots,
+    group_courses, title_codes, weekly_slots, with_handbook,
 )
 
 
@@ -109,3 +109,22 @@ def test_assessment_label():
     assert assessment_label("Project work and presentation") == "project"
     assert assessment_label("Written exam and project") == "mixed"
     assert assessment_label(None) is None
+
+
+HANDBOOK = "Relational databases, SQL, query processing and transactions. " * 6
+
+
+def test_handbook_fills_missing_descriptions():
+    assert with_handbook(None, HANDBOOK) == HANDBOOK.strip()
+    assert with_handbook("Content can be found in the module description.", HANDBOOK) == HANDBOOK.strip()
+    assert with_handbook("see module description IN2003\n\nsiehe Modulbeschreibung", HANDBOOK) == HANDBOOK.strip()
+    assert with_handbook(None, None) == with_handbook("see module catalogue", None) == ""
+
+
+def test_handbook_completes_short_descriptions():
+    assert with_handbook("Focus on graph databases.", HANDBOOK) == f"Focus on graph databases.\n\n{HANDBOOK.strip()}"
+
+
+def test_long_descriptions_stay_as_they_are():
+    text = "A detailed description from TUMonline. Please see the module on databases first. " * 5
+    assert with_handbook(text, HANDBOOK) == text.strip()

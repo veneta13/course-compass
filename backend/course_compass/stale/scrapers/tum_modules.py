@@ -1,4 +1,4 @@
-"""Fetch module credits (ECTS) and exam descriptions from the TUM module handbook.
+"""Fetch module credits (ECTS), exam and content descriptions from the TUM module handbook.
     python -m course_compass.stale.scrapers.tum_modules [--out PATH] [--delay SECONDS]
 """
 from __future__ import annotations
@@ -33,8 +33,8 @@ async def module_codes() -> list[str]:
 
 
 def is_complete(line: dict) -> bool:
-    """False for modules fetched before the exam description was kept; they are fetched again."""
-    return not line["found"] or "exam" in line
+    """False for modules fetched before the exam or the content was kept; they are fetched again."""
+    return not line["found"] or ("exam" in line and "content" in line)
 
 
 def fetched_codes(path: Path) -> set[str]:
@@ -78,11 +78,17 @@ def record(code: str, module: dict | None) -> dict:
         "credits": module.get("module_credits"),
         "exam": module.get("module_exam"),
         "exam_en": module.get("module_exam_en"),
+        "content": module.get("module_content"),
+        "content_en": module.get("module_content_en"),
+        "outcome": module.get("module_outcome"),
+        "outcome_en": module.get("module_outcome_en"),
+        "precondition": module.get("module_precondition"),
+        "precondition_en": module.get("module_precondition_en"),
     }
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Fetch module credits and exam descriptions from the TUM module handbook.")
+    parser = argparse.ArgumentParser(description="Fetch module credits, exam and content descriptions from the TUM module handbook.")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help=f"JSON lines file (default: {DEFAULT_OUT})")
     parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests (default: 1)")
     args = parser.parse_args(argv)

@@ -142,7 +142,7 @@ def cautions(ev: Evaluation, student: Student) -> list[dict]:
     if not stats and not item.is_umbrella:
         add("low", "No exam statistics", "There are no past exam results for this module yet.")
     if not item.description:
-        add("low", "No course description", "TUMonline has no description for this course yet.")
+        add("low", "No course description", "Neither TUMonline nor the module handbook describes this course yet.")
 
     out.sort(key=lambda c: LEVEL_ORDER[c["level"]])
     return out

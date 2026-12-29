@@ -60,6 +60,10 @@ PREREQ_MATCH_THRESHOLD = 0.75
 # anything containing "language"), so they get the median interest.
 MIN_DESCRIPTION_FOR_INTEREST = 100
 
+# TUMonline descriptions shorter than this are completed with the text from
+# the module handbook.
+SHORT_DESCRIPTION = 300
+
 # Readiness per prerequisite topic. A module passed with 1.0 counts 1 and with
 # 4.0 counts 0.5, in a straight line between them. A skill or a module without
 # a grade counts 1, a topic that isn't covered counts 0.

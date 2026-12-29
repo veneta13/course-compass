@@ -71,7 +71,7 @@ export default function CourseDetailPage({courseId}) {
 
                     <Section title="About this course">
                         <p className="course-about">
-                            {course.module_description || 'TUMonline has no description for this course yet.'}
+                            {course.module_description || 'There is no description for this course yet.'}
                         </p>
                         {!hasProfile && (
                             <p className="hint course-about__hint">

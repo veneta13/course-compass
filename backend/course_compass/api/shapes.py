@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from decimal import Decimal
 
-from ..recommender.items import assessment_label
+from ..recommender.items import assessment_label, with_handbook
 from ..recommender.service import EXAM_STYLES
 from .timetable import course_offering
 
@@ -79,7 +79,8 @@ def course_summary(row, grades_row=None, rating_row=None) -> dict:
         "assessment_type": row["examination_method"],
         "exam_style": exam_style(row["examination_method"], row["course_type"]),
         "workload": rating_row["workload"] if rating_row else None,
-        "module_description": first_text(row["content_en"], row["objectives_en"], row["content_de"]),
+        "module_description": with_handbook(first_text(row["content_en"], row["objectives_en"], row["content_de"]),
+                                            row["handbook_content"]) or None,
         "topics": [],
         "degree_groups": [],
         "offering": course_offering([(row["course_type"], row["groups_json"])], row["lecturers"]),
