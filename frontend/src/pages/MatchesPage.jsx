@@ -7,7 +7,7 @@ import RecommendationCard from '../components/RecommendationCard';
 import {coursesClash} from '../lib/schedule';
 import {byWorkload, plural, shortCourseName} from '../lib/format';
 
-const MIN_MATCH = 55;
+const MIN_MATCH = 40;
 const MAX_SHOWN = 8;
 
 const VIEWS = [
