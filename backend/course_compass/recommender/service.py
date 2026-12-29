@@ -110,8 +110,7 @@ def evaluate(items: list[Item], student: Student) -> list[Evaluation]:
         }
         scored.append((item, scores, checks, prereqs))
 
-    with_data = {t for t in config.TERMS if any(scores[t] is not None for _, scores, _, _ in scored)}
-    weights = personal_weights(student.priorities, student.inputs(), with_data)
+    weights = personal_weights(student.priorities, student.inputs())
     evaluations = []
     for item, scores, checks, prereqs in scored:
         blocked = clashing_commitments(item.slots, student.commitments)

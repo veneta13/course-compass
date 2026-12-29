@@ -1,4 +1,4 @@
-"""The score: six terms between 0 and 1, combined with personal weights.
+"""The score: terms between 0 and 1, combined with personal weights.
 
 Everything here is a pure function of its inputs, so the ranking is
 reproducible and can be unit-tested.
@@ -28,24 +28,20 @@ def clip(x: float) -> float:
 # Weights
 # --------------------------------------------------------------------------
 
-def personal_weights(priorities: Mapping[str, str] | None, inputs: set[str],
-                     with_data: set[str] | None = None) -> dict[str, float]:
+def personal_weights(priorities: Mapping[str, str] | None, inputs: set[str]) -> dict[str, float]:
     """Default weights times the student's priority multipliers, scaled to add up to 1.
 
     priorities: term -> 'not_important' | 'normal' | 'important' | 'top'.
     inputs: terms the student gave input for; the others get weight 0.
-    with_data: terms at least one course has data for (default: all). The others
-    are neutral for every course, so they can't change the ranking.
     """
     priorities = priorities or {}
-    with_data = set(config.TERMS) if with_data is None else with_data
     raw = {}
     for term in config.TERMS:
         level = priorities.get(term, "normal")
         multiplier = config.PRIORITY_MULTIPLIERS.get(level, 1.0)
         raw[term] = config.DEFAULT_WEIGHTS[term] * multiplier if term in inputs else 0.0
-    if sum(raw[t] for t in with_data) == 0:
-        # Everything that could change the ranking was marked "not important":
+    if sum(raw.values()) == 0:
+        # Everything that counts was marked "not important":
         # fall back to the default weights rather than ranking at random.
         raw = {t: config.DEFAULT_WEIGHTS[t] if t in inputs else 0.0 for t in config.TERMS}
     total = sum(raw.values())
@@ -243,8 +239,19 @@ def items_clash(a: Item, b: Item) -> bool:
     return any(slots_clash(sa, sb) for sa in a.slots for sb in b.slots)
 
 
+def topic_factor(scores: Mapping[str, float | None], weights: Mapping[str, float]) -> float:
+    """1 for a course on the student's topics, less the further off topic it is.
+
+    Always 1 if interests don't count: none given, or marked "not important".
+    """
+    interest = scores.get("interest")
+    if interest is None or not weights.get("interest"):
+        return 1.0
+    return min(1.0, interest / config.ON_TOPIC)
+
+
 def final_score(scores: Mapping[str, float | None], weights: Mapping[str, float], blocked: bool) -> tuple[float, int]:
     """The combined score (0..1) and the match percentage shown to the student."""
-    score = combine(scores, weights) - (config.CLASH_PENALTY if blocked else 0.0)
+    score = combine(scores, weights) * topic_factor(scores, weights) - (config.CLASH_PENALTY if blocked else 0.0)
     score = clip(score)
     return score, round(100 * score)

@@ -154,7 +154,7 @@ def summary(student: Student) -> str:
         focus = "your interest in " + " and ".join(student.topics[:2])
     else:
         focus = "your profile"
-    top = [t for t, level in student.priorities.items() if level == "top"]
+    top = [t for t, level in student.priorities.items() if level == "top" and config.DEFAULT_WEIGHTS[t] > 0]
     extra = f", with {' and '.join(PRIORITY_NAMES.get(t, t) for t in top)} as your top priority" if top else ""
     text = f"Ranked for {focus}{extra}."
     for note in student.notes:

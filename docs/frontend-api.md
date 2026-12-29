@@ -168,7 +168,7 @@ The frontend sends this. It is built in [`payload.js`](../frontend/src/api/paylo
 
 `language_pref` is `any` or `english`. `grade` may be `null`. `commitments` are the student's fixed weekly slots: the recommender should rank courses that clash with them lower and add a caution.
 
-`priorities` comes from the "What matters most?" control. Keys are the score terms `interest`, `format`, `readiness`, `grades`, `workload` and `rating`; levels are `not_important`, `normal`, `important` and `top`. A term that isn't listed is `normal`. The recommender doesn't read priorities from `interest_text`.
+`priorities` comes from the "What matters most?" control. Keys are the score terms `interest`, `format`, `readiness`, `grades`, `workload` and `rating`; levels are `not_important`, `normal`, `important` and `top`. A term that isn't listed is `normal`. `workload` and `rating` are accepted but have no effect, because they aren't part of the score for now. The recommender doesn't read priorities from `interest_text`.
 
 ### UserData and SavedProfile
 

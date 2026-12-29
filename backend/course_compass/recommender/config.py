@@ -15,16 +15,24 @@ EMBED_MODEL = os.getenv("REC_EMBED_MODEL", "bge-m3")
 CHAT_MODEL = os.getenv("REC_CHAT_MODEL", "qwen2.5:3b")
 OLLAMA_HOST = os.getenv("OLLAMA_HOST")  # None means http://localhost:11434
 
-# The six terms of the score and their default weights (they add up to 1).
+# The terms of the score and their default weights (they add up to 1).
+# Workload and rating are out of the score: only 16 of 605 Master Informatics
+# courses have student reviews, mostly one each. Give them a weight again once
+# there is enough data, and show them in the "What matters most?" control.
 TERMS = ("interest", "format", "readiness", "grades", "workload", "rating")
 DEFAULT_WEIGHTS = {
-    "interest": 0.40,
+    "interest": 0.55,
     "format": 0.20,
     "readiness": 0.15,
     "grades": 0.10,
-    "workload": 0.10,
-    "rating": 0.05,
+    "workload": 0.0,
+    "rating": 0.0,
 }
+
+# From this interest score on, a course is on topic. Below it, the whole score
+# shrinks in proportion, so a course on another subject can't make up for that
+# with its exam format or grades.
+ON_TOPIC = 0.75
 
 # A student's priority for a term multiplies its default weight.
 PRIORITY_LEVELS = ("not_important", "normal", "important", "top")

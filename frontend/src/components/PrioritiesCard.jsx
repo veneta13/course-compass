@@ -1,8 +1,8 @@
 import {useAppState} from '../state/AppState';
 import {Section} from './ui';
 
-// Parts of the recommender's score. Workload and student ratings are left out
-// until courses have review data for them; until then they would change nothing.
+// Parts of the recommender's score. Workload and student ratings aren't part of
+// it: too few courses have reviews (see DEFAULT_WEIGHTS in recommender/config.py).
 const ASPECTS = [
     {
         term: 'interest',
