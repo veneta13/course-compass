@@ -22,7 +22,7 @@ class FakeLLM:
     def embed(self, texts):
         return [unit(1, 0) for _ in texts]
 
-    def extract(self, system, user, schema, *, num_ctx=None):
+    def extract(self, system, user, schema, **options):
         self.system, self.user = system, user
         return Picks.model_construct(titles=self.titles)
 
@@ -47,7 +47,9 @@ def test_find_course():
     assert find_course("machine learning", [db, ml]) is ml
     assert find_course("- Machine Learning (IN2064, EN, Written exam)", [db, ml]) is ml
     assert find_course("Fundamentals of Database", [db, ml]) is db
-    assert find_course("Machine Learning 2 for Robotics", [db, ml]) is None
+    assert find_course("Master Seminar: Machine Learning (EN)", [db, ml]) is ml
+    assert find_course("Data Systems (IN0008, EN) (IN0008)", [db, ml]) is db
+    assert find_course("Quantum Cooking (IN9999)", [db, ml]) is None
 
 
 def test_one_shot_counts_unknown_and_repeated_titles():
@@ -88,7 +90,7 @@ def test_summary():
     ten = [f"IN{n}" for n in range(10)]
     results = {
         "a": {"scoring": _run(ten, ["IN1", "IN99"]), "scoring_shuffled": _run(ten[:5] + ["X"], [])},
-        "b": {"scoring": _run(ten, [], unknown=["Made up"])},
+        "b": {"scoring": _run(ten[:9], [], unknown=["Made up"])},
     }
     s = summarize(results, "scoring")
     assert (s["profiles"], s["with_expected"], s["shuffled"], s["different_courses"]) == (2, 1, 1, 10)

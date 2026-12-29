@@ -12,9 +12,10 @@ import asyncio
 import difflib
 import random
 import re
+from typing import Annotated
 
 import numpy as np
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from .llm import OllamaLLM
 from .models import Item, Student
@@ -27,6 +28,9 @@ SHORTLIST_DESCRIPTION = 300  # characters per course
 # 520 titles of Master Informatics need about 13,000.
 ONE_SHOT_CONTEXT = 18_000
 SHORTLIST_CONTEXT = 8_192
+# Limits for the answer: small models sometimes repeat themselves without end.
+MAX_TITLE = 160  # characters; the longest title has 139
+MAX_ANSWER = 1_500  # tokens
 # How similar an answer must be to a title to count as that course.
 SAME_TITLE = 0.85
 
@@ -37,7 +41,7 @@ TERM_TEXT = {"interest": "their interests", "format": "how the course is taught 
 
 
 class Picks(BaseModel):
-    titles: list[str] = Field(min_length=PICKS, max_length=PICKS)
+    titles: list[Annotated[str, Field(max_length=MAX_TITLE)]] = Field(min_length=PICKS, max_length=PICKS)
 
 
 SYSTEM_PROMPT = f"""You recommend university courses for next semester. Pick the {PICKS} courses from the list that fit the student best, best one first.
@@ -87,15 +91,25 @@ def _key(title: str) -> str:
 
 
 def find_course(answer: str, items: list[Item]) -> Item | None:
-    """The course the LLM means, or None if it isn't in the list."""
-    # Small models often copy more of the line than the title.
+    """The course the LLM means, or None if it isn't in the list.
+
+    Small models often copy more of the line than the title, or change it, so
+    this is generous: the title, a similar one, a title inside the answer, or
+    else the module code.
+    """
     line = answer.strip().removeprefix("- ")
     titles = {_key(i.title): i for i in reversed(items)}
     for text in (line, line.rsplit(" (", 1)[0]):
         if _key(text) in titles:
             return titles[_key(text)]
-    close = difflib.get_close_matches(_key(line.rsplit(" (", 1)[0]), titles, n=1, cutoff=SAME_TITLE)
-    return titles[close[0]] if close else None
+    if close := difflib.get_close_matches(_key(line.rsplit(" (", 1)[0]), titles, n=1, cutoff=SAME_TITLE):
+        return titles[close[0]]
+    inside = [t for t in titles if " " in t and f" {t} " in f" {_key(line)} "]
+    if inside:
+        return titles[max(inside, key=len)]
+    words = set(re.findall(r"\w+", line))
+    by_code = [i for i in items if i.module_code in words]
+    return by_code[0] if len(by_code) == 1 else None
 
 
 def ask(items: list[Item], profile: dict, llm: OllamaLLM, *, details: bool = False, shuffled: bool = False) -> dict:
@@ -105,10 +119,13 @@ def ask(items: list[Item], profile: dict, llm: OllamaLLM, *, details: bool = Fal
     courses = "\n".join(course_line(item, details=details) for item in items)
     # The course list comes first: it is the same for every student of a
     # degree, so Ollama can reuse its work on it.
-    answer = llm.extract(SYSTEM_PROMPT + courses, student_text(profile, times=details), Picks,
-                         num_ctx=SHORTLIST_CONTEXT if details else ONE_SHOT_CONTEXT)
+    try:
+        titles = llm.extract(SYSTEM_PROMPT + courses, student_text(profile, times=details), Picks,
+                             num_ctx=SHORTLIST_CONTEXT if details else ONE_SHOT_CONTEXT, num_predict=MAX_ANSWER).titles
+    except ValidationError:  # cut off at MAX_ANSWER
+        titles = []
     chosen, unknown, repeated = [], [], 0
-    for title in answer.titles:
+    for title in titles:
         item = find_course(title, items)
         if item is None:
             unknown.append(title)

@@ -4,7 +4,8 @@
 
 Every approach recommends 10 courses to each profile. The results are kept in
 the --out file (one per chat model), so an interrupted run continues where it
-stopped; delete the file to start over. The table at the end is also written next to it as Markdown.
+stopped; delete the file to start over. The table at the end is also written
+next to it as Markdown.
 
 What is measured, over the 10 recommended courses:
     found     share of the profile's expected modules that are among them.
@@ -97,7 +98,8 @@ def summarize(results: dict, approach: str) -> dict:
     ids = [{p["item_id"] for p in r["picks"]} for r in runs]
     with_expected = [(r, chosen) for r, chosen in zip(runs, ids) if r["expected"]]
     found = [len(chosen & set(r["expected"])) / len(r["expected"]) for r, chosen in with_expected]
-    broken = [sum(bool(p["broken"]) for p in r["picks"]) + len(r["unknown"]) + r["repeated"] for r in runs]
+    # Unknown and repeated picks are missing in "picks".
+    mistakes = [PICKS - sum(not p["broken"] for p in r["picks"]) for r in runs]
     again = [len({p["item_id"] for p in r[approach]["picks"]} & {p["item_id"] for p in r[f"{approach}_shuffled"]["picks"]})
              / PICKS for r in results.values() if approach in r and f"{approach}_shuffled" in r]
     seconds = sorted(r["seconds"] for r in runs)
@@ -107,7 +109,7 @@ def summarize(results: dict, approach: str) -> dict:
 
     return {
         "profiles": len(runs), "with_expected": len(found), "found": mean(found),
-        "any_found": mean([f > 0 for f in found]), "mistakes": mean(broken),
+        "any_found": mean([f > 0 for f in found]), "mistakes": mean(mistakes),
         "same": mean(again), "shuffled": len(again),
         "seconds": seconds[len(seconds) // 2] if seconds else None,
         "different_courses": len(set().union(*ids)) if ids else 0,
