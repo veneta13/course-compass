@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import difflib
+import random
 import re
 
 import numpy as np
@@ -97,8 +98,10 @@ def find_course(answer: str, items: list[Item]) -> Item | None:
     return titles[close[0]] if close else None
 
 
-def ask(items: list[Item], profile: dict, llm: OllamaLLM, *, details: bool = False) -> dict:
+def ask(items: list[Item], profile: dict, llm: OllamaLLM, *, details: bool = False, shuffled: bool = False) -> dict:
     """The LLM's picks as items, plus the titles that aren't in the list and the number of repeated ones."""
+    if shuffled:
+        items = random.Random(1).sample(items, len(items))
     courses = "\n".join(course_line(item, details=details) for item in items)
     # The course list comes first: it is the same for every student of a
     # degree, so Ollama can reuse its work on it.
@@ -116,15 +119,17 @@ def ask(items: list[Item], profile: dict, llm: OllamaLLM, *, details: bool = Fal
     return {"picks": chosen, "unknown": unknown, "repeated": repeated}
 
 
-async def one_shot(items: list[Item], profile: dict, llm: OllamaLLM) -> dict:
-    return await asyncio.to_thread(ask, items, profile, llm)
+async def one_shot(items: list[Item], profile: dict, llm: OllamaLLM, *, shuffled: bool = False) -> dict:
+    return await asyncio.to_thread(ask, items, profile, llm, shuffled=shuffled)
 
 
-async def shortlist(items: list[Item], profile: dict, student: Student, llm: OllamaLLM) -> dict:
+async def shortlist(items: list[Item], profile: dict, student: Student, llm: OllamaLLM, *,
+                    shuffled: bool = False) -> dict:
     """`student` is only needed for the hard filters, which our code applies before the LLM sees a course."""
     allowed = [i for i in items if i.embedding is not None and exclusion(i, student) is None]
     query = (profile.get("interest_text") or "").strip() or ", ".join(
         [c["name"] for c in profile.get("completed_courses") or []] + (profile.get("skills") or []))
     vector = (await asyncio.to_thread(llm.embed, [query]))[0]
     closest = np.argsort(-(np.vstack([i.embedding for i in allowed]) @ vector), kind="stable")[:SHORTLIST_SIZE]
-    return await asyncio.to_thread(ask, [allowed[k] for k in closest], profile, llm, details=True)
+    return await asyncio.to_thread(ask, [allowed[k] for k in closest], profile, llm,
+                                   details=True, shuffled=shuffled)

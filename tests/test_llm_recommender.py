@@ -94,3 +94,13 @@ def test_summary():
     assert (s["profiles"], s["with_expected"], s["shuffled"], s["different_courses"]) == (2, 1, 1, 10)
     assert (s["found"], s["any_found"], s["mistakes"], s["same"]) == pytest.approx((0.5, 1.0, 0.5, 0.5))
     assert "| Expected modules in the top 10 | 50% |" in table(results, "test-model")
+
+
+def test_shuffled_gives_the_llm_the_same_courses_in_another_order():
+    items = [make_item(f"IN{n}", title=f"Course {n}") for n in range(20)]
+    llm = FakeLLM(["Course 3"])
+    prompts = []
+    for shuffled in (False, True):
+        asyncio.run(one_shot(items, {}, llm, shuffled=shuffled))
+        prompts.append([line for line in llm.system.splitlines() if line.startswith("- Course ")])
+    assert prompts[0] != prompts[1] and sorted(prompts[0]) == sorted(prompts[1])

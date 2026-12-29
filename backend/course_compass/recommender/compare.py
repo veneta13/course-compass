@@ -3,8 +3,8 @@
     python -m course_compass.recommender.compare [--degree D] [--limit N] [--out FILE]
 
 Every approach recommends 10 courses to each profile. The results are kept in
-the --out file, so an interrupted run continues where it stopped; delete the
-file to start over. The table at the end is also written next to it as Markdown.
+the --out file (one per chat model), so an interrupted run continues where it
+stopped; delete the file to start over. The table at the end is also written next to it as Markdown.
 
 What is measured, over the 10 recommended courses:
     found     share of the profile's expected modules that are among them.
@@ -13,8 +13,8 @@ What is measured, over the 10 recommended courses:
     mistakes  courses already passed, not taught in English although the student
               wants that, or at the same time as a fixed commitment, plus picks
               that aren't in the list or are repeated.
-    same      share of the 10 that stay when the course list is in another order
-              (--shuffled profiles; the order shouldn't matter).
+    same      share of the 10 that stay when the LLM gets the same courses in
+              another order (--shuffled profiles; the order shouldn't matter).
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ import argparse
 import asyncio
 import csv
 import json
-import random
 import time
 from pathlib import Path
 
@@ -39,7 +38,7 @@ from .scoring import clashing_commitments
 from .service import evaluate, exclusion, load_items
 
 DEFAULT_PROFILES = Path("tests/data/recommender_test_profiles.csv")
-DEFAULT_OUT = Path("docs/llm-comparison/results.json")
+OUT_DIR = Path("docs/llm-comparison")
 APPROACHES = {"scoring": "Our recommender", "shortlist": "Shortlist + LLM", "one_shot": "One-shot LLM"}
 
 
@@ -67,21 +66,23 @@ def broken_rules(item: Item, student: Student) -> list[str]:
     return broken
 
 
-async def picks(approach: str, items: list[Item], profile: dict, student: Student, llm: OllamaLLM) -> dict:
+async def picks(approach: str, items: list[Item], profile: dict, student: Student, llm: OllamaLLM,
+                shuffled: bool = False) -> dict:
     """{"picks": [item], "unknown": [title], "repeated": n} of one approach."""
     if approach == "one_shot":
-        return await one_shot(items, profile, llm)
+        return await one_shot(items, profile, llm, shuffled=shuffled)
     if approach == "shortlist":
-        return await shortlist(items, profile, student, llm)
+        return await shortlist(items, profile, student, llm, shuffled=shuffled)
     # Reads the profile again, so the time includes it like for a real request.
     student = await build_student(profile, llm)
     ranked = [ev for ev in evaluate(items, student) if exclusion(ev.item, student) is None]
     return {"picks": [ev.item for ev in ranked[:PICKS]], "unknown": [], "repeated": 0}
 
 
-async def run(approach: str, items: list[Item], case: dict, student: Student, llm: OllamaLLM) -> dict:
+async def run(approach: str, items: list[Item], case: dict, student: Student, llm: OllamaLLM,
+              shuffled: bool = False) -> dict:
     start = time.perf_counter()
-    result = await picks(approach, items, case["profile"], student, llm)
+    result = await picks(approach, items, case["profile"], student, llm, shuffled)
     return {
         "seconds": round(time.perf_counter() - start, 1),
         "picks": [{"item_id": i.item_id, "title": i.title, "broken": broken_rules(i, student)} for i in result["picks"]],
@@ -132,7 +133,7 @@ def table(results: dict, model: str) -> str:
         f"| | {' | '.join(rows)} |", f"|---|{'---|' * len(rows)}",
         *(f"| {label} | {' | '.join(value(s) for s in rows.values())} |" for label, value in lines), "",
         f"{first['profiles']} test profiles, {first['with_expected']} of them with expected modules offered this semester. "
-        f"The order test used {first['shuffled']} profiles. Model: {model}.",
+        f"The order test used {max(s['shuffled'] for s in rows.values())} profiles. Model: {model}.",
     ])
 
 
@@ -140,7 +141,8 @@ async def main(argv=None) -> None:
     parser = argparse.ArgumentParser(prog="python -m course_compass.recommender.compare",
                                      description="Compare our recommender with two LLM recommenders.")
     parser.add_argument("--profiles", type=Path, default=DEFAULT_PROFILES)
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out", type=Path, default=OUT_DIR / f"{config.CHAT_MODEL.replace(':', '-')}.json",
+                        help="Results file (default: docs/llm-comparison/<chat model>.json)")
     parser.add_argument("--degree", help="Only profiles of this degree, e.g. master-informatics")
     parser.add_argument("--limit", type=int, help="At most this many profiles")
     parser.add_argument("--shuffled", type=int, default=5,
@@ -163,17 +165,16 @@ async def main(argv=None) -> None:
 
     # One approach at a time and degree by degree, so Ollama keeps the course list in memory.
     for approach in args.approach or APPROACHES:
-        for variant in (approach, f"{approach}_shuffled"):
+        # Our scoring doesn't depend on the order, so only the LLM approaches are tested for it.
+        for variant in (approach,) if approach == "scoring" else (approach, f"{approach}_shuffled"):
             for case in sorted(cases, key=lambda c: c["degree"]):
                 done = results.setdefault(case["id"], {})
                 if variant in done or (variant != approach and case["id"] not in shuffled_ids):
                     continue
                 items = sorted(offered[case["degree"]], key=lambda i: i.title)
-                if variant != approach:
-                    random.Random(1).shuffle(items)
                 # Without the LLM: only the facts the rules need.
                 student = await build_student(case["profile"], None)
-                done[variant] = await run(approach, items, case, student, llm)
+                done[variant] = await run(approach, items, case, student, llm, shuffled=variant != approach)
                 args.out.write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
                 print(f"{case['id']} {variant}: {done[variant]['seconds']} s", flush=True)
 
