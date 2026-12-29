@@ -158,6 +158,22 @@ psql -d course_compass -c "UPDATE rec_items SET prereq_embeddings = NULL"
 python -m course_compass.recommender enrich --degree master-informatics
 ```
 
+## Comparison with a plain LLM
+
+[llm_recommender.py](llm_recommender.py) has two recommenders that leave the choice to the LLM. The app doesn't use them;
+they show what our scoring adds:
+
+- **One-shot:** one prompt with the title of every course and the student's profile.
+- **Shortlist + LLM:** embeddings find the 30 courses closest to the student's text, and the LLM picks from those with
+  their descriptions.
+
+[compare.py](compare.py) runs both and our recommender on the 50 test profiles in `tests/data`. It needs Ollama and
+takes a while; an interrupted run continues where it stopped. Results: [docs/llm-comparison](../../../docs/llm-comparison/README.md).
+
+```bash
+python -m course_compass.recommender.compare
+```
+
 ## Current limits
 
 | Topic                     | Status                                                                                                                                                                                                                                              |
