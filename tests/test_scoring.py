@@ -5,7 +5,7 @@ from course_compass.recommender import config
 from course_compass.recommender.models import FormatPrefs, RecordEntry, Student
 from course_compass.recommender.scoring import (
     best_topic_match, combine, final_score, format_checks, format_score, grade_readiness, grades_score,
-    personal_weights, prerequisite_status, rating_score, readiness_score, rescale, workload_score,
+    personal_weights, prerequisite_status, rating_score, readiness_score, rescale, topic_factor, workload_score,
 )
 from course_compass.recommender.service import evaluate
 from helpers import make_item, unit
@@ -30,7 +30,7 @@ def test_grades_matter_most_with_interests():
     weights = personal_weights({"grades": "top"}, ALL_INPUTS)
     # 0.10 * 5 = 0.50 out of 1.40
     assert weights["grades"] == pytest.approx(0.5 / 1.4)
-    assert weights["grades"] > weights["interest"]
+    assert weights["grades"] > weights["format"]
 
 
 def test_terms_without_student_input_get_no_weight():
@@ -44,11 +44,10 @@ def test_everything_unimportant_falls_back_to_defaults():
     assert weights == pytest.approx(config.DEFAULT_WEIGHTS)
 
 
-def test_terms_without_course_data_dont_stop_the_fallback():
-    # The control hides workload and rating, which no course has data for yet.
-    shown = {"interest", "format", "readiness", "grades"}
-    weights = personal_weights({t: "not_important" for t in shown}, ALL_INPUTS, with_data=shown)
+def test_workload_and_rating_dont_count():
+    weights = personal_weights({"workload": "top", "rating": "top"}, ALL_INPUTS)
     assert weights == pytest.approx(config.DEFAULT_WEIGHTS)
+    assert weights["workload"] == weights["rating"] == 0
 
 
 def test_everything_unimportant_still_ranks_courses():
@@ -65,6 +64,20 @@ def test_everything_unimportant_still_ranks_courses():
 def test_missing_course_data_counts_as_neutral():
     weights = {"interest": 0.5, "grades": 0.5}
     assert combine({"interest": 1.0, "grades": None}, weights) == pytest.approx(0.75)
+
+
+def test_off_topic_course_cant_win_with_format_and_grades():
+    weights = personal_weights({}, ALL_INPUTS)
+    off_topic, _ = final_score({"interest": 0.2, "format": 1, "readiness": 1, "grades": 1}, weights, blocked=False)
+    on_topic, _ = final_score({"interest": 0.8, "format": 0, "readiness": 0.5, "grades": 0.5}, weights, blocked=False)
+    assert on_topic > off_topic
+
+
+def test_topic_doesnt_matter_if_interests_dont_count():
+    scores = {"interest": 0.0, "format": 1, "readiness": 1, "grades": 1}
+    assert topic_factor(scores, personal_weights({"interest": "not_important"}, ALL_INPUTS)) == 1
+    assert topic_factor(scores | {"interest": None}, personal_weights({}, {"grades"})) == 1
+    assert topic_factor(scores | {"interest": config.ON_TOPIC}, personal_weights({}, ALL_INPUTS)) == 1
 
 
 def test_clash_lowers_the_score():

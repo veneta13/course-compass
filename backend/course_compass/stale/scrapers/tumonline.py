@@ -102,21 +102,6 @@ CREATE TABLE IF NOT EXISTS fetch_errors (
   last_seen TIMESTAMPTZ NOT NULL,
   PRIMARY KEY (course_id, resource)
 );
-CREATE OR REPLACE VIEW course_catalog AS
-SELECT c.course_id, c.semester_id, c.number, c.title,
-       c.title_de, c.title_en, c.ects, c.course_type,
-       c.organisation, c.lecturers, c.languages, c.sws,
-       c.examination_method, c.registration_info,
-       (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
-        AND t.field='courseContent' AND t.language='en') AS content_en,
-       (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
-        AND t.field='courseContent' AND t.language='de') AS content_de,
-       (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
-        AND t.field='courseObjective' AND t.language='en') AS objectives_en,
-       (SELECT t.value FROM course_texts t WHERE t.course_id=c.course_id
-        AND t.field='previousKnowledge' AND t.language='en') AS prerequisites_en,
-       c.detail_fetched_at
-FROM courses c;
 CREATE TABLE IF NOT EXISTS course_degrees (
     course_id BIGINT NOT NULL
         REFERENCES courses(course_id) ON DELETE CASCADE,

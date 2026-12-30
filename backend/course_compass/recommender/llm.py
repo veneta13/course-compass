@@ -33,18 +33,20 @@ class OllamaLLM:
             vectors.extend(response["embeddings"])
         return normalize(np.asarray(vectors, dtype=np.float32))
 
-    def extract(self, system: str, user: str, schema: type[T]) -> T:
+    def extract(self, system: str, user: str, schema: type[T], **options) -> T:
         """Ask the chat model for an answer that follows `schema`.
 
-        Ollama constrains the output to the JSON schema, so it always parses;
-        temperature 0 makes the answer repeatable.
+        Ollama constrains the output to the JSON schema, so it always parses
+        unless num_predict cuts it off; temperature 0 makes the answer repeatable. `options` go to Ollama, e.g.
+        num_ctx, the context size for long prompts (default: 4096 tokens), or
+        num_predict, the longest answer (default: no limit).
         """
         response = self._call(
             self.client.chat,
             model=self.chat_model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             format=schema.model_json_schema(),
-            options={"temperature": 0},
+            options={"temperature": 0, **options},
         )
         return schema.model_validate_json(response["message"]["content"])
 

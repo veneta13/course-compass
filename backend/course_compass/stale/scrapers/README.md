@@ -366,13 +366,12 @@ The importer creates the following relations automatically when a `courses` impo
 `courses.semester_id` references `semesters.semester_id`; `course_degrees.course_id` and `course_texts.course_id`
 reference `courses.course_id`. Missing detail endpoints may leave their associated JSON fields and text values `NULL`.
 
-The schema uses `CREATE TABLE IF NOT EXISTS` and `CREATE OR REPLACE VIEW`. It initializes missing relations but **does
+The schema uses `CREATE TABLE IF NOT EXISTS`. It initializes missing relations but **does
 not automatically migrate or change existing table columns**.
 
 The app's full schema is [schema.sql](../../live/schema.sql)
-(see [Database schema](../../../../docs/database-schema.md)). The scraper's copy of `course_catalog` is older: it lacks
-the module-handbook ECTS and exam types, and running the scraper replaces the app's view with it. Run
-`python -m course_compass.live.setup_db` after each import to restore it.
+(see [Database schema](../../../../docs/database-schema.md)). The view `course_catalog` is only defined there: run
+`python -m course_compass.live.setup_db` once to create it.
 
 ## 7. Inspect the database and query courses
 

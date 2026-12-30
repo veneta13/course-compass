@@ -110,22 +110,23 @@ module the umbrella code plus its TUMonline ID (`IN2107-950945730`).
 2. **Student.** The LLM reads the free text: topics and format preferences. The transcript gives passed modules and
    grades. Priorities come from the "What matters most?" control.
 3. **Filters.** Removes modules already passed, and courses not taught in English if the student asked for English only.
-4. **Score.** Six terms from 0 to 1, combined as a weighted average:
+4. **Score.** Four terms from 0 to 1, combined as a weighted average:
 
    | Term      | Measures                                                                                       | Default weight |
    |-----------|------------------------------------------------------------------------------------------------|----------------|
-   | interest  | best match between a student topic and the course description (embeddings)                     | 0.40           |
+   | interest  | best match between a student topic and the course description (embeddings)                     | 0.55           |
    | format    | share of stated preferences the course meets: project vs. exam, math, programming              | 0.20           |
    | readiness | prerequisite topics covered by passed modules (grade 1.0 counts 1, 4.0 counts 0.5) or skills (1) | 0.15           |
    | grades    | pass rate and average grade of the last endterm exams, small exams pulled to the average       | 0.10           |
-   | workload  | the workload students report in reviews (light, medium, heavy)                                 | 0.10           |
-   | rating    | average star rating, pulled to the overall average when there are few ratings                  | 0.05           |
 
    The student's priorities multiply the weights: not important ×0, normal ×1, important ×2, top priority ×5. A term the
    student gave no input for (e.g. no transcript) gets weight 0. A course without data for a term gets the neutral 0.5;
-   for interest, a course without a description gets the median. If everything that could change the ranking is
-   marked not important, the default weights are used (terms no course has data for, like workload today, don't
-   count here). A clash with a fixed commitment subtracts 0.15.
+   for interest, a course without a description gets the median. If everything is marked not important, the default
+   weights are used.
+
+   A course on another subject can't make up for that with its exam format or grades: below an interest of 0.75, the
+   whole score shrinks in proportion (0.75 → ×1, 0.375 → ×0.5). This doesn't apply if the student named no interests or
+   marked them not important. A clash with a fixed commitment subtracts 0.15.
 5. **Explanation.** Reasons and cautions come from rules, so they always match the numbers.
 6. **Semester plan.** Picks courses from the top of the list that don't clash, up to the ECTS target.
 
@@ -157,13 +158,30 @@ psql -d course_compass -c "UPDATE rec_items SET prereq_embeddings = NULL"
 python -m course_compass.recommender enrich --degree master-informatics
 ```
 
+## Comparison with a plain LLM
+
+[llm_recommender.py](llm_recommender.py) has two recommenders that leave the choice to the LLM. The app doesn't use them;
+they show what our scoring adds:
+
+- **One-shot:** one prompt with the title of every course and the student's profile.
+- **Shortlist + LLM:** embeddings find the 30 courses closest to the student's text, and the LLM picks from those with
+  their descriptions.
+
+[compare.py](compare.py) runs both and our recommender on the test profiles in `tests/data`. It needs Ollama and
+about an hour; an interrupted run continues where it stopped. Results:
+[docs/llm-comparison](../../../docs/llm-comparison/README.md).
+
+```bash
+python -m course_compass.recommender.compare
+```
+
 ## Current limits
 
 | Topic                     | Status                                                                                                                                                                                                                                              |
 |---------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Semesters                 | Only the newest semester in the database (Winter 2026/27 in the dump). `build --semester <id>` picks another one.                                                                                                                                   |
 | ECTS and assessment types | Both come from the module handbook (`course_module_ects` and `course_module_exams`, joined in `COURSES_SQL` in [items.py](items.py)). 488 of the 520 Master Informatics items have an official exam type; for the others the format term uses the LLM's reading of the description. |
-| Workload and rating       | `build` doesn't read `reviews` yet, so both count as neutral in the score. The API fills `rating` and `workload` in the response from `reviews`, so the cards still show them.                                                                      |
+| Workload and rating       | Not part of the score. Only 16 of the 605 Master Informatics courses have student reviews, mostly one each, so a score would rest on single opinions. The code is still there: give both a weight in `DEFAULT_WEIGHTS` once there is enough data, and let `build` read `reviews`. The API fills `rating` and `workload` in the response from `reviews`, so the cards still show them. |
 | Priorities from the text  | Switched off: the 3B model misread them, e.g. "interest: not important" for "I am interested in databases and distributed systems". The "What matters most?" control sets them instead. With a bigger model, `REC_PRIORITIES_FROM_TEXT=true` reads them from the text again, and the control overrides that reading. |
 | Speed                     | Reading a new text takes 10–30 s on an M1 MacBook Air with `qwen2.5:3b`.                                                                                                                                                                            |
 
