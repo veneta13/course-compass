@@ -167,8 +167,9 @@ they show what our scoring adds:
 - **Shortlist + LLM:** embeddings find the 30 courses closest to the student's text, and the LLM picks from those with
   their descriptions.
 
-[compare.py](compare.py) runs both and our recommender on the 50 test profiles in `tests/data`. It needs Ollama and
-takes a while; an interrupted run continues where it stopped. Results: [docs/llm-comparison](../../../docs/llm-comparison/README.md).
+[compare.py](compare.py) runs both and our recommender on the test profiles in `tests/data`. It needs Ollama and
+about an hour; an interrupted run continues where it stopped. Results:
+[docs/llm-comparison](../../../docs/llm-comparison/README.md).
 
 ```bash
 python -m course_compass.recommender.compare

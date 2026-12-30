@@ -3865,5 +3865,4419 @@
    "repeated": 0,
    "expected": []
   }
+ },
+ "test_user_43": {
+  "scoring": {
+   "seconds": 9.1,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "WZ0402",
+     "title": "Structural Bioinformatics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2230",
+     "title": "Protein Prediction II for Bioinformaticians",
+     "broken": []
+    },
+    {
+     "item_id": "WZ2420",
+     "title": "Molecular Genetics",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "WZ2621",
+     "title": "Modelling of Biological Macromolecules",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2294",
+     "title": "Practical Research Project in Bioinformatics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2003",
+     "title": "Efficient Algorithms and Data Structures",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "WZ0453",
+     "title": "Methods in Protein Biochemistry",
+     "broken": []
+    },
+    {
+     "item_id": "EI7646",
+     "title": "Computational Neuroscience: A Lecture Series from Models to Applications",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2230"
+   ]
+  },
+  "shortlist": {
+   "seconds": 33.2,
+   "picks": [
+    {
+     "item_id": "IN2230",
+     "title": "Protein Prediction II for Bioinformaticians",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 8,
+   "expected": [
+    "IN2230"
+   ]
+  },
+  "one_shot": {
+   "seconds": 15.1,
+   "picks": [
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2342",
+     "title": "Introduction into Informatics for Bioinformatics",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "IN2230",
+     "title": "Protein Prediction II for Bioinformaticians",
+     "broken": []
+    },
+    {
+     "item_id": "WZ8001",
+     "title": "Introduction to Bioinformatics 1",
+     "broken": [
+      "not in English",
+      "clash"
+     ]
+    },
+    {
+     "item_id": "WZ0144",
+     "title": "Introduction to Developmental Biology",
+     "broken": [
+      "not in English",
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 4,
+   "expected": [
+    "IN2230"
+   ]
+  }
+ },
+ "test_user_44": {
+  "scoring": {
+   "seconds": 5.5,
+   "picks": [
+    {
+     "item_id": "WZ2420",
+     "title": "Molecular Genetics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2026",
+     "title": "Visual Data Analytics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2379",
+     "title": "Advanced Data Handling and Visualization Techniques",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2294",
+     "title": "Practical Research Project in Bioinformatics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2003",
+     "title": "Efficient Algorithms and Data Structures",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323007",
+     "title": "A Practical Introduction to Data Science",
+     "broken": []
+    },
+    {
+     "item_id": "WZ0402",
+     "title": "Structural Bioinformatics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2230",
+     "title": "Protein Prediction II for Bioinformaticians",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2294"
+   ]
+  },
+  "shortlist": {
+   "seconds": 29.3,
+   "picks": [
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323007",
+     "title": "A Practical Introduction to Data Science",
+     "broken": []
+    },
+    {
+     "item_id": "IN2026",
+     "title": "Visual Data Analytics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2379",
+     "title": "Advanced Data Handling and Visualization Techniques",
+     "broken": []
+    },
+    {
+     "item_id": "IN2230",
+     "title": "Protein Prediction II for Bioinformaticians",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 4,
+   "expected": [
+    "IN2294"
+   ]
+  },
+  "one_shot": {
+   "seconds": 9.0,
+   "picks": [
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2342",
+     "title": "Introduction into Informatics for Bioinformatics",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "WZ8001",
+     "title": "Introduction to Bioinformatics 1",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "WZ0144",
+     "title": "Introduction to Developmental Biology",
+     "broken": [
+      "not in English"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 6,
+   "expected": [
+    "IN2294"
+   ]
+  }
+ },
+ "test_user_39": {
+  "scoring": {
+   "seconds": 7.5,
+   "picks": [
+    {
+     "item_id": "IN0037",
+     "title": "Game Physics",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2401",
+     "title": "Concept Art und Game Design",
+     "broken": []
+    },
+    {
+     "item_id": "IN2300",
+     "title": "Design of of Business Simulations",
+     "broken": []
+    },
+    {
+     "item_id": "IN4824",
+     "title": "Bachelor-Seminar - Game Analysis",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "SOT63201",
+     "title": "Game Jam. Reflecting Science, Technology and Society through Game Design",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323003",
+     "title": "AI in Games – Technology, Methods, Trends",
+     "broken": []
+    },
+    {
+     "item_id": "IN45161",
+     "title": "Seminar - Making Sense of Games, Critically",
+     "broken": []
+    },
+    {
+     "item_id": "IN2296",
+     "title": "Games on Graphs",
+     "broken": []
+    },
+    {
+     "item_id": "CIT623001",
+     "title": "Play2Thrive: Designing Games for Resilience & Survival in Times of Polycrisis",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0037",
+    "IN2401",
+    "IN0033"
+   ]
+  },
+  "shortlist": {
+   "seconds": 25.1,
+   "picks": [
+    {
+     "item_id": "IN0037",
+     "title": "Game Physics",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN45161",
+     "title": "Seminar - Making Sense of Games, Critically",
+     "broken": []
+    },
+    {
+     "item_id": "IN4940",
+     "title": "Seminar - Serious Games",
+     "broken": []
+    },
+    {
+     "item_id": "IN45203",
+     "title": "Seminar: Managing Product Development",
+     "broken": []
+    },
+    {
+     "item_id": "IN4808",
+     "title": "Seminar - Selected Topics in Efficient Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10082",
+     "title": "Project Weeks: Data Design Studio for AI-Powered EdTech",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10083",
+     "title": "Project Weeks: Decision Education",
+     "broken": []
+    },
+    {
+     "item_id": "SOT86072",
+     "title": "Project Week: Application Project: Public Sector",
+     "broken": []
+    },
+    {
+     "item_id": "ED120118",
+     "title": "Project Week: New Technologies for Design Research",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MHP01001",
+     "title": "Project Week: Assessment in Neurological Diseases and Disorders",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0037",
+    "IN2401",
+    "IN0033"
+   ]
+  },
+  "one_shot": {
+   "seconds": 47.2,
+   "picks": [
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN0015-950941221",
+     "title": "Discrete Structures, Exercise Session, Wed, Thu, Fri",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 6,
+   "expected": [
+    "IN0037",
+    "IN2401",
+    "IN0033"
+   ]
+  }
+ },
+ "test_user_40": {
+  "scoring": {
+   "seconds": 7.9,
+   "picks": [
+    {
+     "item_id": "MW2130",
+     "title": "Software Ergonomics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2290",
+     "title": "Story Worlds",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT323003",
+     "title": "AI in Games – Technology, Methods, Trends",
+     "broken": []
+    },
+    {
+     "item_id": "IN2081",
+     "title": "Patterns in Software Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "ED160044",
+     "title": "Project Weeks: Applied Surgineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN8032",
+     "title": "Informatics Bachelor Seminar Courses for Management",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4824",
+     "title": "Bachelor-Seminar - Game Analysis",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10061",
+     "title": "Didactics of Informatics in Vocational Schools 1",
+     "broken": []
+    },
+    {
+     "item_id": "CLA20231",
+     "title": "Concepts of Human Being",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2290"
+   ]
+  },
+  "shortlist": {
+   "seconds": 35.0,
+   "picks": [
+    {
+     "item_id": "IN4940",
+     "title": "Seminar - Serious Games",
+     "broken": []
+    },
+    {
+     "item_id": "IN45207",
+     "title": "Seminar: Building Products when Agents are the User",
+     "broken": []
+    },
+    {
+     "item_id": "IN45197",
+     "title": "Seminar: Open Generative AI Systems: LLMs, Video Models, and World Models ",
+     "broken": []
+    },
+    {
+     "item_id": "IN45143",
+     "title": "Seminar - Gamifying AI Ethics",
+     "broken": []
+    },
+    {
+     "item_id": "IN45190",
+     "title": "Seminar - Investigating the Role of Audio in Video Games",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2296",
+     "title": "Games on Graphs",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "AR30365",
+     "title": "Interactive Visualization",
+     "broken": []
+    },
+    {
+     "item_id": "ED160044",
+     "title": "Project Weeks: Applied Surgineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN45083",
+     "title": "Bachelor Seminar: Spatial Human-Robot Interaction",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2290"
+   ]
+  },
+  "one_shot": {
+   "seconds": 13.1,
+   "picks": [
+    {
+     "item_id": "CIT323007",
+     "title": "A Practical Introduction to Data Science",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "EI0601",
+     "title": "Adveisor Tutorial",
+     "broken": []
+    },
+    {
+     "item_id": "CIT6330002",
+     "title": "Advisor Training",
+     "broken": []
+    },
+    {
+     "item_id": "MA0902",
+     "title": "Analysis for Informatics",
+     "broken": [
+      "already passed",
+      "clash"
+     ]
+    },
+    {
+     "item_id": "SOT53503",
+     "title": "Applied Philosophy of AI: Public Dialog on Future Practices",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CLA10445",
+     "title": "Approaches to Negotiation",
+     "broken": []
+    },
+    {
+     "item_id": "IN0009",
+     "title": "Basic Principles: Operating Systems and System Software",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2290"
+   ]
+  }
+ },
+ "test_user_32": {
+  "scoring": {
+   "seconds": 5.8,
+   "picks": [
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950950997",
+     "title": "Praktikum: Systems Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "IN40049",
+     "title": "Practical Course: Operating Systems Design and Implementation",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "IN45198",
+     "title": "Seminar: Type Systems, Safety, and Modern Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "IN2053",
+     "title": "Program Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN2026",
+     "title": "Visual Data Analytics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 34.5,
+   "picks": [
+    {
+     "item_id": "IN4205",
+     "title": "Practical Course - Algorithms for Programming Contests",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2106-950950997",
+     "title": "Praktikum: Systems Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN4357",
+     "title": "Practical Course - Technical Project Leadership",
+     "broken": []
+    },
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10082",
+     "title": "Project Weeks: Data Design Studio for AI-Powered EdTech",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "ED120118",
+     "title": "Project Week: New Technologies for Design Research",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "SOT86145",
+     "title": "Project Week: Create Your Own Format - Public Engagement Prototyping and Piloting",
+     "broken": []
+    },
+    {
+     "item_id": "SOT86072",
+     "title": "Project Week: Application Project: Public Sector",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [
+    "00, Fri 09:00-17:00)"
+   ],
+   "repeated": 0,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 77.0,
+   "picks": [],
+   "unknown": [
+    "Introduction to Programming",
+    "Introduction to Web Development",
+    "Introduction to Programming Languages",
+    "Web Development Fundamentals",
+    "Web Technologies",
+    "Web Application Development",
+    "Web Development Projects",
+    "Web Development with JavaScript",
+    "Web Development with React",
+    "Web Development with Vue.js"
+   ],
+   "repeated": 0,
+   "expected": []
+  }
+ },
+ "test_user_33": {
+  "scoring": {
+   "seconds": 7.4,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2028",
+     "title": "Business Analytics and Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2107-950941852",
+     "title": "Computational Aspects of Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2406",
+     "title": "Fundamentals of Artificial Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323007",
+     "title": "A Practical Introduction to Data Science",
+     "broken": []
+    },
+    {
+     "item_id": "IN45036",
+     "title": "Seminar Causal Reasoning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN4396",
+     "title": "Bachelor Practical Course Applied Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4872",
+     "title": "Seminar - Selected Topics in Machine Learning Research",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2346",
+    "IN2406"
+   ]
+  },
+  "shortlist": {
+   "seconds": 25.4,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4356",
+     "title": "Praktikum: Resilient Cognitive Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4336",
+     "title": "Praktikum: Advanced Testing of Deep Learning Models - Towards Robust AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4328",
+     "title": "Masterpraktikum - Simulation-Based Machine Learning in Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN4388",
+     "title": "Praktikum: Advances in Testing AI Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "MA3409",
+     "title": "Applied Regression",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2346",
+    "IN2406"
+   ]
+  },
+  "one_shot": {
+   "seconds": 16.1,
+   "picks": [
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2097",
+     "title": "Advanced Computer Networking",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "SOT55303",
+     "title": "Advanced Module in Sociology",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN4395",
+     "title": "Bachelor Practical Course Data Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4394",
+     "title": "Bachelor Practical Course Next Gen Programming",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2346",
+    "IN2406"
+   ]
+  }
+ },
+ "test_user_34": {
+  "scoring": {
+   "seconds": 7.1,
+   "picks": [
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    },
+    {
+     "item_id": "IN8029",
+     "title": "Informatics Bachelor Practical Courses for Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN4906_6",
+     "title": "Bachelor/Masterseminar: Responsible Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN4135",
+     "title": "Practical System Administration",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "IN40049",
+     "title": "Practical Course: Operating Systems Design and Implementation",
+     "broken": []
+    },
+    {
+     "item_id": "IN4358",
+     "title": "Practical Course: Data Structure Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN9010",
+     "title": "Seminar: Science and Ethics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950945847",
+     "title": "Practical Course - Human-Centered Computing: applications in natural language processing, network science, machine learning, and AI",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0042"
+   ]
+  },
+  "shortlist": {
+   "seconds": 34.7,
+   "picks": [
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    },
+    {
+     "item_id": "IN4205",
+     "title": "Practical Course - Algorithms for Programming Contests",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4120",
+     "title": "Practical Course - Hacking - Binary-Exploitation",
+     "broken": []
+    },
+    {
+     "item_id": "IN4146",
+     "title": "Practical Course - Implementation of Database Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4060",
+     "title": "Practical Course - Internet Lab - Ilab 1",
+     "broken": []
+    },
+    {
+     "item_id": "IN4357",
+     "title": "Practical Course - Technical Project Leadership",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950945847",
+     "title": "Practical Course - Human-Centered Computing: applications in natural language processing, network science, machine learning, and AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN4308",
+     "title": "Practical Course: Open Source Lab",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 2,
+   "expected": [
+    "IN0042"
+   ]
+  },
+  "one_shot": {
+   "seconds": 8.1,
+   "picks": [
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4395",
+     "title": "Bachelor Practical Course Data Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4394",
+     "title": "Bachelor Practical Course Next Gen Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN4397",
+     "title": "Bachelor Practical Course Projects in Natural Language Processing",
+     "broken": []
+    },
+    {
+     "item_id": "IN40029",
+     "title": "Bachelor Practical Course System Safety",
+     "broken": []
+    },
+    {
+     "item_id": "IN4338",
+     "title": "Bachelor Practical Course: Evaluation of User Interfaces",
+     "broken": []
+    },
+    {
+     "item_id": "IN40050",
+     "title": "Bachelor Practical Course: Storyworlds",
+     "broken": []
+    },
+    {
+     "item_id": "IN4357",
+     "title": "Practical Course - Technical Project Leadership",
+     "broken": []
+    },
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0042"
+   ]
+  }
+ },
+ "test_user_35": {
+  "scoring": {
+   "seconds": 8.9,
+   "picks": [
+    {
+     "item_id": "IN0008",
+     "title": "Fundamentals of Databases",
+     "broken": []
+    },
+    {
+     "item_id": "IN2219",
+     "title": "Query Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "IN2081",
+     "title": "Patterns in Software Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230002",
+     "title": "Cloud Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323001",
+     "title": "High Performance Query Processing",
+     "broken": []
+    },
+    {
+     "item_id": "AR20025",
+     "title": "Basic Applied Planning Legislation",
+     "broken": []
+    },
+    {
+     "item_id": "IN45120",
+     "title": "Cloud Data Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0008"
+   ]
+  },
+  "shortlist": {
+   "seconds": 35.2,
+   "picks": [
+    {
+     "item_id": "IN45120",
+     "title": "Cloud Data Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2219",
+     "title": "Query Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN0008",
+     "title": "Fundamentals of Databases",
+     "broken": []
+    },
+    {
+     "item_id": "IN4146",
+     "title": "Practical Course - Implementation of Database Systems",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323001",
+     "title": "High Performance Query Processing",
+     "broken": []
+    },
+    {
+     "item_id": "MA3409",
+     "title": "Applied Regression",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230002",
+     "title": "Cloud Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950950997",
+     "title": "Praktikum: Systems Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN4358",
+     "title": "Practical Course: Data Structure Engineering",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN0008"
+   ]
+  },
+  "one_shot": {
+   "seconds": 10.1,
+   "picks": [
+    {
+     "item_id": "IN0008",
+     "title": "Fundamentals of Databases",
+     "broken": []
+    },
+    {
+     "item_id": "IN2003",
+     "title": "Efficient Algorithms and Data Structures",
+     "broken": []
+    }
+   ],
+   "unknown": [
+    "Introduction to Database Systems (IN2001, EN",
+    "Database Systems (IN2002, EN",
+    "Database Systems (IN2004, EN",
+    "Database Systems (IN2005, EN",
+    "Database Systems (IN2006, EN",
+    "Database Systems (IN2007, EN",
+    "Database Systems (IN2008, EN",
+    "Database Systems (IN2009, EN"
+   ],
+   "repeated": 0,
+   "expected": [
+    "IN0008"
+   ]
+  }
+ },
+ "test_user_36": {
+  "scoring": {
+   "seconds": 5.4,
+   "picks": [
+    {
+     "item_id": "CIT413041",
+     "title": "Discrete Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN4808",
+     "title": "Seminar - Selected Topics in Efficient Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2406",
+     "title": "Fundamentals of Artificial Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "IN2003",
+     "title": "Efficient Algorithms and Data Structures",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4872",
+     "title": "Seminar - Selected Topics in Machine Learning Research",
+     "broken": []
+    },
+    {
+     "item_id": "IN2028",
+     "title": "Business Analytics and Machine Learning",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 31.7,
+   "picks": [
+    {
+     "item_id": "IN4205",
+     "title": "Practical Course - Algorithms for Programming Contests",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN4356",
+     "title": "Praktikum: Resilient Cognitive Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4221",
+     "title": "Praktikum - Motion planning for autonomous vehicles",
+     "broken": []
+    },
+    {
+     "item_id": "IN4336",
+     "title": "Praktikum: Advanced Testing of Deep Learning Models - Towards Robust AI",
+     "broken": []
+    }
+   ],
+   "unknown": [
+    "Yes, please. I'm also interested in learning more about machine learning and AI. I want to understand the theory and practical applications.",
+    "Wants only courses taught in English.",
+    "Low workload: important.",
+    "Already passed, with grades (1.0 is best): nothing yet.",
+    "Skills: CSS, LaTeX, OCaml."
+   ],
+   "repeated": 0,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 5.8,
+   "picks": [
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN0015-950940756",
+     "title": "Discrete Structures",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN0015-950941218",
+     "title": "Discrete Structures, Exercise Session, Mon, Tue",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN0015-950941221",
+     "title": "Discrete Structures, Exercise Session, Wed, Thu, Fri",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN9050",
+     "title": "Introduction to Data Protection Law",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2381",
+     "title": "Introduction to Quantum Computing",
+     "broken": []
+    }
+   ],
+   "unknown": [
+    "Introduction to Databases",
+    "Introduction to Programming Languages"
+   ],
+   "repeated": 1,
+   "expected": []
+  }
+ },
+ "test_user_37": {
+  "scoring": {
+   "seconds": 9.7,
+   "picks": [
+    {
+     "item_id": "WI001056_1",
+     "title": "Principles of Economics",
+     "broken": []
+    },
+    {
+     "item_id": "WI000021_E",
+     "title": "Economics I - Microeconomics",
+     "broken": []
+    },
+    {
+     "item_id": "EI8040",
+     "title": "Seminar Energy Systems & Energy Economy",
+     "broken": []
+    },
+    {
+     "item_id": "IN40045",
+     "title": "Practical Course - Business Process Prediction, Simulation, and Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN2085",
+     "title": "Software Engineering for Business Applications - Bachelor's Course",
+     "broken": []
+    },
+    {
+     "item_id": "IN0009",
+     "title": "Basic Principles: Operating Systems and System Software",
+     "broken": []
+    },
+    {
+     "item_id": "MGT001372",
+     "title": "Foundations of Entrepreneurial Business",
+     "broken": []
+    },
+    {
+     "item_id": "IN2028",
+     "title": "Business Analytics and Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "WI001028",
+     "title": "Basic Principles and international Aspects of Corporate Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 50.4,
+   "picks": [
+    {
+     "item_id": "IN2085",
+     "title": "Software Engineering for Business Applications - Bachelor's Course",
+     "broken": []
+    },
+    {
+     "item_id": "IN0004",
+     "title": "Introduction to Computer Organization and Technology - Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950950997",
+     "title": "Praktikum: Systems Programming",
+     "broken": []
+    },
+    {
+     "item_id": "CIT123001",
+     "title": "Introduction to Informatics and Programming",
+     "broken": []
+    }
+   ],
+   "unknown": [
+    "17:00-19:00, Tue 09:00-12:00, Tue 16:00-19:00, Wed 14:15-15:45, Wed 16:00-19:00, Thu 12:00-15:00, Thu 14:00-17:00, Thu 16:00-19:00, Thu 17:00-20:00, Fri 08:00-1",
+    "1:00, Fri 09:00-12:00, Fri 12:00-15:00, Fri 13:00-16:00, Fri 14:00-17:00, Fri 15:00-18:00)"
+   ],
+   "repeated": 4,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 61.2,
+   "picks": [
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4395",
+     "title": "Bachelor Practical Course Data Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4394",
+     "title": "Bachelor Practical Course Next Gen Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN40029",
+     "title": "Bachelor Practical Course System Safety",
+     "broken": []
+    },
+    {
+     "item_id": "IN4338",
+     "title": "Bachelor Practical Course: Evaluation of User Interfaces",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  }
+ },
+ "test_user_38": {
+  "scoring": {
+   "seconds": 6.0,
+   "picks": [
+    {
+     "item_id": "MGT001372",
+     "title": "Foundations of Entrepreneurial Business",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "MGT000159",
+     "title": "Start-up Launchpad - Business Plan Basics",
+     "broken": []
+    },
+    {
+     "item_id": "WI000969",
+     "title": "Entrepreneurship for Students of Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4135",
+     "title": "Practical System Administration",
+     "broken": []
+    },
+    {
+     "item_id": "IN4060",
+     "title": "Practical Course - Internet Lab - Ilab 1",
+     "broken": []
+    },
+    {
+     "item_id": "WI001141",
+     "title": "Principled Entrepreneurial Decisions",
+     "broken": []
+    },
+    {
+     "item_id": "IN2085",
+     "title": "Software Engineering for Business Applications - Bachelor's Course",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "MGT001529",
+     "title": "Project Week (TUM Bio Entrepreneurship): Venture Building with TUM Venture Labs",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 32.2,
+   "picks": [
+    {
+     "item_id": "SOT86072",
+     "title": "Project Week: Application Project: Public Sector",
+     "broken": []
+    },
+    {
+     "item_id": "IN2085",
+     "title": "Software Engineering for Business Applications - Bachelor's Course",
+     "broken": []
+    },
+    {
+     "item_id": "IN45205",
+     "title": "Seminar: Entrepreneurship Laboratory",
+     "broken": []
+    },
+    {
+     "item_id": "IN4741",
+     "title": "Seminar - Teaching iOS",
+     "broken": []
+    },
+    {
+     "item_id": "IN45207",
+     "title": "Seminar: Building Products when Agents are the User",
+     "broken": []
+    },
+    {
+     "item_id": "IN45161",
+     "title": "Seminar - Making Sense of Games, Critically",
+     "broken": []
+    },
+    {
+     "item_id": "IN2257",
+     "title": "Additional Advanced Practical Course",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10163",
+     "title": "Project Weeks: A Variety of Futures: Imagining Technological and Societal Solutions Together",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 2,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 13.8,
+   "picks": [
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4394",
+     "title": "Bachelor Practical Course Next Gen Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN4338",
+     "title": "Bachelor Practical Course: Evaluation of User Interfaces",
+     "broken": []
+    },
+    {
+     "item_id": "WI001028",
+     "title": "Basic Principles and international Aspects of Corporate Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN45120",
+     "title": "Cloud Data Systems",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230002",
+     "title": "Cloud Information Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  }
+ },
+ "test_user_48": {
+  "scoring": {
+   "seconds": 7.4,
+   "picks": [
+    {
+     "item_id": "IN2398",
+     "title": "Numerical Algorithms for High Performance Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2365",
+     "title": "Parallel Programming Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2107-950941852",
+     "title": "Computational Aspects of Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN45160",
+     "title": "Seminar - From Source to Speed: Performance Tools and Techniques in HPC/AI",
+     "broken": []
+    },
+    {
+     "item_id": "MW1628",
+     "title": "Applied CFD",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "MW2323",
+     "title": "Computational Acoustics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2381",
+     "title": "Introduction to Quantum Computing",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2398",
+    "IN2365",
+    "IN2182"
+   ]
+  },
+  "shortlist": {
+   "seconds": 39.1,
+   "picks": [
+    {
+     "item_id": "IN2365",
+     "title": "Parallel Programming Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2381",
+     "title": "Introduction to Quantum Computing",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2182",
+     "title": "Scientific Computing Lab",
+     "broken": []
+    },
+    {
+     "item_id": "CIT432005",
+     "title": "Seminar Quantum Information Processing Devices",
+     "broken": []
+    },
+    {
+     "item_id": "PH2181",
+     "title": "Image Processing in Physics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN45160",
+     "title": "Seminar - From Source to Speed: Performance Tools and Techniques in HPC/AI",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": [
+    "IN2398",
+    "IN2365",
+    "IN2182"
+   ]
+  },
+  "one_shot": {
+   "seconds": 18.0,
+   "picks": [
+    {
+     "item_id": "IN1503",
+     "title": "Advanced Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN2365",
+     "title": "Parallel Programming Systems",
+     "broken": []
+    },
+    {
+     "item_id": "MW2337",
+     "title": "Numerical Methods for Conservation Laws",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MA3305",
+     "title": "Numerical Programming 1 (CSE)",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "BGU32028",
+     "title": "Finite Element Method",
+     "broken": []
+    },
+    {
+     "item_id": "BV320016",
+     "title": "Finite Element Method 1",
+     "broken": []
+    },
+    {
+     "item_id": "MW0612",
+     "title": "Finite Elements",
+     "broken": []
+    },
+    {
+     "item_id": "IN2157",
+     "title": "Fundamental Algorithms",
+     "broken": [
+      "already passed",
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2398",
+     "title": "Numerical Algorithms for High Performance Computing",
+     "broken": []
+    },
+    {
+     "item_id": "MW1277",
+     "title": "Simulation of Thermofluids with Open Source Tools",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2398",
+    "IN2365",
+    "IN2182"
+   ]
+  }
+ },
+ "test_user_49": {
+  "scoring": {
+   "seconds": 4.1,
+   "picks": [
+    {
+     "item_id": "IN2398",
+     "title": "Numerical Algorithms for High Performance Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2107-950941852",
+     "title": "Computational Aspects of Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "ED110065",
+     "title": "Machine Learning in Earth System Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "IN2182",
+     "title": "Scientific Computing Lab",
+     "broken": []
+    },
+    {
+     "item_id": "IN4860",
+     "title": "Master-Seminar - Deep Learning for Medical Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "MA4304",
+     "title": "Computational Plasma Physics",
+     "broken": []
+    },
+    {
+     "item_id": "EI71055",
+     "title": "Computational Materials Design",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 35.6,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "ED110065",
+     "title": "Machine Learning in Earth System Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "MA4803",
+     "title": "Probabilistic Techniques and Algorithms in Data Analysis",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN218308",
+     "title": "Seminar in Methods for Molecular Dynamics",
+     "broken": []
+    },
+    {
+     "item_id": "MW2337",
+     "title": "Numerical Methods for Conservation Laws",
+     "broken": []
+    },
+    {
+     "item_id": "IN4872",
+     "title": "Seminar - Selected Topics in Machine Learning Research",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 2,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 11.0,
+   "picks": [
+    {
+     "item_id": "IN1503",
+     "title": "Advanced Programming",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "ED110065",
+     "title": "Machine Learning in Earth System Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "IN4939",
+     "title": "Seminar - Deep Learning in Physics",
+     "broken": []
+    },
+    {
+     "item_id": "IN4858",
+     "title": "Seminar - Deep Learning in Computer Graphics",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": []
+  }
+ },
+ "test_user_50": {
+  "scoring": {
+   "seconds": 6.2,
+   "picks": [
+    {
+     "item_id": "MW2360",
+     "title": "Probability Theory and Uncertainty Quantification",
+     "broken": []
+    },
+    {
+     "item_id": "MA3305",
+     "title": "Numerical Programming 1 (CSE)",
+     "broken": []
+    },
+    {
+     "item_id": "MW2134",
+     "title": "Computational Thermo-Fluid Dynamics",
+     "broken": []
+    },
+    {
+     "item_id": "MW2323",
+     "title": "Computational Acoustics",
+     "broken": []
+    },
+    {
+     "item_id": "MW2337",
+     "title": "Numerical Methods for Conservation Laws",
+     "broken": []
+    },
+    {
+     "item_id": "MA4304",
+     "title": "Computational Plasma Physics",
+     "broken": []
+    },
+    {
+     "item_id": "BGU32028",
+     "title": "Finite Element Method",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN218308",
+     "title": "Seminar in Methods for Molecular Dynamics",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2005",
+     "title": "Scientific Computing I",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2005"
+   ]
+  },
+  "shortlist": {
+   "seconds": 39.7,
+   "picks": [
+    {
+     "item_id": "MW2360",
+     "title": "Probability Theory and Uncertainty Quantification",
+     "broken": []
+    },
+    {
+     "item_id": "MW2337",
+     "title": "Numerical Methods for Conservation Laws",
+     "broken": []
+    },
+    {
+     "item_id": "MA3601",
+     "title": "Mathematical Models in Biology",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "ED110065",
+     "title": "Machine Learning in Earth System Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "IN1503",
+     "title": "Advanced Programming",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 3,
+   "expected": [
+    "IN2005"
+   ]
+  },
+  "one_shot": {
+   "seconds": 10.2,
+   "picks": [
+    {
+     "item_id": "IN1503",
+     "title": "Advanced Programming",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MA9304",
+     "title": "Introduction to Functional Analysis (BV/COME)",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MA3601",
+     "title": "Mathematical Models in Biology",
+     "broken": []
+    },
+    {
+     "item_id": "MW2337",
+     "title": "Numerical Methods for Conservation Laws",
+     "broken": []
+    },
+    {
+     "item_id": "IN2398",
+     "title": "Numerical Algorithms for High Performance Computing",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MA3305",
+     "title": "Numerical Programming 1 (CSE)",
+     "broken": []
+    },
+    {
+     "item_id": "BV320017",
+     "title": "Optimization",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "MW1277",
+     "title": "Simulation of Thermofluids with Open Source Tools",
+     "broken": []
+    },
+    {
+     "item_id": "MA8113",
+     "title": "TUM Data Innovation Lab",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2005"
+   ]
+  }
+ },
+ "test_user_21": {
+  "scoring": {
+   "seconds": 4.3,
+   "picks": [
+    {
+     "item_id": "IN4358",
+     "title": "Practical Course: Data Structure Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "EI8040",
+     "title": "Seminar Energy Systems & Energy Economy",
+     "broken": []
+    },
+    {
+     "item_id": "CIT323001",
+     "title": "High Performance Query Processing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2028",
+     "title": "Business Analytics and Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2003",
+     "title": "Efficient Algorithms and Data Structures",
+     "broken": []
+    },
+    {
+     "item_id": "IN2026",
+     "title": "Visual Data Analytics",
+     "broken": []
+    },
+    {
+     "item_id": "CIT4230000",
+     "title": "Strategic IT Management",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT323001"
+   ]
+  },
+  "shortlist": {
+   "seconds": 38.3,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN0008",
+     "title": "Fundamentals of Databases",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN45120",
+     "title": "Cloud Data Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2053",
+     "title": "Program Optimization",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT323001",
+     "title": "High Performance Query Processing",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 4,
+   "expected": [
+    "CIT323001"
+   ]
+  },
+  "one_shot": {
+   "seconds": 85.4,
+   "picks": [
+    {
+     "item_id": "IN2097",
+     "title": "Advanced Computer Networking",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2140",
+     "title": "Advanced Concepts of Distributed Databases - Programming Database Web Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433058",
+     "title": "Machine Learning for Multi-Robot Exploration",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN40043",
+     "title": "Master Practical Course - Projects in Large Language Models",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": [
+    "CIT323001"
+   ]
+  }
+ },
+ "test_user_22": {
+  "scoring": {
+   "seconds": 7.1,
+   "picks": [
+    {
+     "item_id": "SZ0356",
+     "title": "German as a Foreign Language B2.1 - Start at Companies",
+     "broken": []
+    },
+    {
+     "item_id": "SZ0346",
+     "title": "German as a Foreign Language C1.2: Communicating Professionally in Science and Business",
+     "broken": []
+    },
+    {
+     "item_id": "SOT62401",
+     "title": "Intercultural Encounters",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "IN40017",
+     "title": "Advanced Practical Course Deep Learning for Audio, Speech, and Language",
+     "broken": []
+    },
+    {
+     "item_id": "IN2392",
+     "title": "Machine Learning for 3D Geometry",
+     "broken": []
+    },
+    {
+     "item_id": "CLA20720",
+     "title": "Technology in everyday life",
+     "broken": []
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4325",
+     "title": "Master-Praktikum - Computational Surgineering",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "MA4802",
+    "IN2026",
+    "CIT323007"
+   ]
+  },
+  "shortlist": {
+   "seconds": 40.6,
+   "picks": [
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "MA4802",
+     "title": "Statistical Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "CIT5130001",
+     "title": "Applied Statistics and Data Analysis (TUM School of Computation, Information and Technology [CIT] and TUM School of Life Sciences [SoLS])",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN45187",
+     "title": "Masterseminar: Applied Machine Learning in Medicine and Natural Sciences",
+     "broken": []
+    },
+    {
+     "item_id": "IN4249",
+     "title": "Master Lab Course - Applications in Natural Language Processing (NLP)",
+     "broken": []
+    },
+    {
+     "item_id": "IN4429",
+     "title": "Master Seminar: 3D Machine Learning",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 2,
+   "expected": [
+    "MA4802",
+    "IN2026",
+    "CIT323007"
+   ]
+  },
+  "one_shot": {
+   "seconds": 17.8,
+   "picks": [
+    {
+     "item_id": "MA4802",
+     "title": "Statistical Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "IN4142",
+     "title": "Master Practical Course - Machine Learning in Medical Imaging",
+     "broken": []
+    },
+    {
+     "item_id": "IN40056",
+     "title": "Master Practical Course - Medical Images In Motion (Mi2M)",
+     "broken": []
+    },
+    {
+     "item_id": "IN40043",
+     "title": "Master Practical Course - Projects in Large Language Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN40031",
+     "title": "Master Practical Course - Sensing strategies and control for assistive wearable robotics",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": [
+    "MA4802",
+    "IN2026",
+    "CIT323007"
+   ]
+  }
+ },
+ "test_user_23": {
+  "scoring": {
+   "seconds": 6.6,
+   "picks": [
+    {
+     "item_id": "IN9028",
+     "title": "Pedagogical Training in Didactics for Tutors",
+     "broken": []
+    },
+    {
+     "item_id": "IN4120",
+     "title": "Practical Course - Hacking - Binary-Exploitation",
+     "broken": []
+    },
+    {
+     "item_id": "IN8029",
+     "title": "Informatics Bachelor Practical Courses for Management",
+     "broken": []
+    },
+    {
+     "item_id": "SZ0212",
+     "title": "Chinese A2.2",
+     "broken": []
+    },
+    {
+     "item_id": "IN4135",
+     "title": "Practical System Administration",
+     "broken": []
+    },
+    {
+     "item_id": "IN4060",
+     "title": "Practical Course - Internet Lab - Ilab 1",
+     "broken": []
+    },
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    },
+    {
+     "item_id": "IN8032",
+     "title": "Informatics Bachelor Seminar Courses for Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN4813",
+     "title": "Seminar - Cyber-Physical Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 38.8,
+   "picks": [
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2406",
+     "title": "Fundamentals of Artificial Intelligence",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN45187",
+     "title": "Masterseminar: Applied Machine Learning in Medicine and Natural Sciences",
+     "broken": []
+    },
+    {
+     "item_id": "IN4358",
+     "title": "Practical Course: Data Structure Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "MA4802",
+     "title": "Statistical Learning",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2053",
+     "title": "Program Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN4872",
+     "title": "Seminar - Selected Topics in Machine Learning Research",
+     "broken": []
+    },
+    {
+     "item_id": "IN45143",
+     "title": "Seminar - Gamifying AI Ethics",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 20.3,
+   "picks": [
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "IN40043",
+     "title": "Master Practical Course - Projects in Large Language Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN40031",
+     "title": "Master Practical Course - Sensing strategies and control for assistive wearable robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944978",
+     "title": "Advanced Practical Course - There and Back Again - Foundations and Applications of Process (Re-)Discovery with Petri Nets and Process Trees",
+     "broken": []
+    },
+    {
+     "item_id": "IN40017",
+     "title": "Advanced Practical Course Deep Learning for Audio, Speech, and Language",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": []
+  }
+ },
+ "test_user_41": {
+  "scoring": {
+   "seconds": 8.7,
+   "picks": [
+    {
+     "item_id": "CIT323003",
+     "title": "AI in Games – Technology, Methods, Trends",
+     "broken": []
+    },
+    {
+     "item_id": "CIT4210000",
+     "title": "Advanced Games-Specific Practical Course (Games Lab)",
+     "broken": []
+    },
+    {
+     "item_id": "CITHN2014",
+     "title": "Foundations and Application of Generative AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN4824",
+     "title": "Bachelor-Seminar - Game Analysis",
+     "broken": []
+    },
+    {
+     "item_id": "IN45143",
+     "title": "Seminar - Gamifying AI Ethics",
+     "broken": []
+    },
+    {
+     "item_id": "IN4205",
+     "title": "Practical Course - Algorithms for Programming Contests",
+     "broken": []
+    },
+    {
+     "item_id": "IN2157",
+     "title": "Fundamental Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2296",
+     "title": "Games on Graphs",
+     "broken": []
+    },
+    {
+     "item_id": "IN2292",
+     "title": "Introduction to Surgical Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN45169",
+     "title": "Master Seminar: Agents for 3D Generative AI",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT323003",
+    "CIT4210000"
+   ]
+  },
+  "shortlist": {
+   "seconds": 26.4,
+   "picks": [
+    {
+     "item_id": "CIT323003",
+     "title": "AI in Games – Technology, Methods, Trends",
+     "broken": []
+    },
+    {
+     "item_id": "IN0037",
+     "title": "Game Physics",
+     "broken": []
+    },
+    {
+     "item_id": "CITHN2014",
+     "title": "Foundations and Application of Generative AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN45169",
+     "title": "Master Seminar: Agents for 3D Generative AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN45183",
+     "title": "Masterseminar - Agentic AI and Foundation Models for Autonomous Driving",
+     "broken": []
+    },
+    {
+     "item_id": "IN45172",
+     "title": "Master Seminar: Generative AI and World Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN4212",
+     "title": "Advanced Practical Course - Agentic Business AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN4388",
+     "title": "Praktikum: Advances in Testing AI Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN40043",
+     "title": "Master Practical Course - Projects in Large Language Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN40009",
+     "title": "Masterpraktikum - Building Autonomous Agents and Bots: Applications on the Web and Beyond",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT323003",
+    "CIT4210000"
+   ]
+  },
+  "one_shot": {
+   "seconds": 92.6,
+   "picks": [
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN40063",
+     "title": "Advanced Practical Course - Improving Deep Learning-based de novo Peptide Sequencing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944614",
+     "title": "Advanced Practical Course - Supportive Process Automation and Worker Assistance",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN40017",
+     "title": "Advanced Practical Course Deep Learning for Audio, Speech, and Language",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT323003",
+    "CIT4210000"
+   ]
+  }
+ },
+ "test_user_42": {
+  "scoring": {
+   "seconds": 7.0,
+   "picks": [
+    {
+     "item_id": "IN0037",
+     "title": "Game Physics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2346",
+     "title": "Introduction to Deep Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2369",
+     "title": "Machine Vision",
+     "broken": []
+    },
+    {
+     "item_id": "IN2354",
+     "title": "3D Scanning & Motion Capture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2015",
+     "title": "Image Synthesis",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2392",
+     "title": "Machine Learning for 3D Geometry",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2157",
+     "title": "Fundamental Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2236",
+     "title": "Virtual Physics: Using Modern Modeling Methodologies for Computer Simulation",
+     "broken": []
+    },
+    {
+     "item_id": "IN4263",
+     "title": "Practical Course: Spatial Intelligence for Virtual Humans",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2015",
+    "IN2236"
+   ]
+  },
+  "shortlist": {
+   "seconds": 39.0,
+   "picks": [
+    {
+     "item_id": "IN0037",
+     "title": "Game Physics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2157",
+     "title": "Fundamental Algorithms",
+     "broken": []
+    },
+    {
+     "item_id": "IN2354",
+     "title": "3D Scanning & Motion Capture",
+     "broken": []
+    },
+    {
+     "item_id": "IN2015",
+     "title": "Image Synthesis",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2236",
+     "title": "Virtual Physics: Using Modern Modeling Methodologies for Computer Simulation",
+     "broken": []
+    },
+    {
+     "item_id": "IN40036",
+     "title": "Practical Course: Deep Representation Learning for Computer Vision and Beyond",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN45066",
+     "title": "Master-Seminar - Recent advances in 4D Computer Vision",
+     "broken": []
+    },
+    {
+     "item_id": "IN40060",
+     "title": "Master-Praktikum-Shape Quest: Learning to Explore the 3D World",
+     "broken": []
+    },
+    {
+     "item_id": "IN4174",
+     "title": "Master-Praktikum-Vision-based Navigation",
+     "broken": []
+    },
+    {
+     "item_id": "IN40059",
+     "title": "Master-Praktikum-One-Way Ticket to the Finsler World: Into the Future of Geometric AI",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2015",
+    "IN2236"
+   ]
+  },
+  "one_shot": {
+   "seconds": 17.6,
+   "picks": [
+    {
+     "item_id": "CIT323004",
+     "title": "Advanced Algorithms",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2097",
+     "title": "Advanced Computer Networking",
+     "broken": []
+    },
+    {
+     "item_id": "CIT3230000",
+     "title": "Advanced Concepts of Programming Languages",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433027",
+     "title": "Advanced Deep Learning for Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "MW2400",
+     "title": "Advanced Seminar for Safe Cyber-Physical Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2015",
+    "IN2236"
+   ]
+  }
+ },
+ "test_user_24": {
+  "scoring": {
+   "seconds": 7.6,
+   "picks": [
+    {
+     "item_id": "IN45194",
+     "title": "Seminar IT-Consulting",
+     "broken": []
+    },
+    {
+     "item_id": "WI000969",
+     "title": "Entrepreneurship for Students of Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "MGT000159",
+     "title": "Start-up Launchpad - Business Plan Basics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "IN8032",
+     "title": "Informatics Bachelor Seminar Courses for Management",
+     "broken": []
+    },
+    {
+     "item_id": "MGT100180",
+     "title": "Start-up Launchpad Pro - Business Plan Advanced",
+     "broken": []
+    },
+    {
+     "item_id": "SOT86083",
+     "title": "Start-up Skills - Legal Fundamentals",
+     "broken": []
+    },
+    {
+     "item_id": "WIB01832",
+     "title": "Advanced Topics in Innovation & Entrepreneurship",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "SOT86087",
+     "title": "Technology and the Public Interest",
+     "broken": []
+    },
+    {
+     "item_id": "IN8031",
+     "title": "Informatics Advanced Seminar Courses for Management",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "WIB01811"
+   ]
+  },
+  "shortlist": {
+   "seconds": 26.7,
+   "picks": [
+    {
+     "item_id": "IN45194",
+     "title": "Seminar IT-Consulting",
+     "broken": []
+    },
+    {
+     "item_id": "WIB26995",
+     "title": "Advanced Seminar Innovation & Entrepreneurship: Innovation and Organization Design",
+     "broken": []
+    },
+    {
+     "item_id": "IN45191",
+     "title": "Seminar - Sustainable Information Systems Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN45033",
+     "title": "Seminar - Trends in Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN45205",
+     "title": "Seminar: Entrepreneurship Laboratory",
+     "broken": []
+    },
+    {
+     "item_id": "IN4893",
+     "title": "Seminar course - Interactive Learning",
+     "broken": []
+    },
+    {
+     "item_id": "WI001214",
+     "title": "Case Study Seminar in Managing business models, growth, and disruption",
+     "broken": []
+    },
+    {
+     "item_id": "SOT86087",
+     "title": "Technology and the Public Interest",
+     "broken": []
+    },
+    {
+     "item_id": "MGT001472",
+     "title": "Applied Strategy and Organization: Strategies for international Corporations",
+     "broken": []
+    },
+    {
+     "item_id": "IN2354",
+     "title": "3D Scanning & Motion Capture",
+     "broken": [
+      "clash"
+     ]
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "WIB01811"
+   ]
+  },
+  "one_shot": {
+   "seconds": 83.1,
+   "picks": [
+    {
+     "item_id": "WIB01811",
+     "title": "Advanced Seminar Innovation & Entrepreneurship: Current Issues in Technology Management",
+     "broken": []
+    },
+    {
+     "item_id": "WIB26995",
+     "title": "Advanced Seminar Innovation & Entrepreneurship: Innovation and Organization Design",
+     "broken": []
+    },
+    {
+     "item_id": "WIB09828_2",
+     "title": "Advanced Seminar Operations & Supply Chain Management: Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 6,
+   "expected": [
+    "WIB01811"
+   ]
+  }
+ },
+ "test_user_25": {
+  "scoring": {
+   "seconds": 9.0,
+   "picks": [
+    {
+     "item_id": "IN212810",
+     "title": "Advanced Practical Course – Next Generation Data Center Operations for SAP Enterprise Software",
+     "broken": []
+    },
+    {
+     "item_id": "EI8040",
+     "title": "Seminar Energy Systems & Energy Economy",
+     "broken": []
+    },
+    {
+     "item_id": "WIB09828_2",
+     "title": "Advanced Seminar Operations & Supply Chain Management: Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944978",
+     "title": "Advanced Practical Course - There and Back Again - Foundations and Applications of Process (Re-)Discovery with Petri Nets and Process Trees",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "WI001088",
+     "title": "Advanced Modeling, Optimization, and Simulation in Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2085",
+     "title": "Software Engineering for Business Applications - Bachelor's Course",
+     "broken": []
+    },
+    {
+     "item_id": "IN4572",
+     "title": "Seminar Software Quality",
+     "broken": []
+    },
+    {
+     "item_id": "EI7356",
+     "title": "Network Planning",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2130"
+   ]
+  },
+  "shortlist": {
+   "seconds": 32.4,
+   "picks": [
+    {
+     "item_id": "IN2235",
+     "title": "Software Engineering in an Industrial Setting",
+     "broken": []
+    },
+    {
+     "item_id": "WIB09828_2",
+     "title": "Advanced Seminar Operations & Supply Chain Management: Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950950997",
+     "title": "Praktikum: Systems Programming",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944978",
+     "title": "Advanced Practical Course - There and Back Again - Foundations and Applications of Process (Re-)Discovery with Petri Nets and Process Trees",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2106-950944614",
+     "title": "Advanced Practical Course - Supportive Process Automation and Worker Assistance",
+     "broken": []
+    },
+    {
+     "item_id": "IN45193",
+     "title": "Seminar: Computer Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN45191",
+     "title": "Seminar - Sustainable Information Systems Engineering",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4893",
+     "title": "Seminar course - Interactive Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4572",
+     "title": "Seminar Software Quality",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2130"
+   ]
+  },
+  "one_shot": {
+   "seconds": 19.1,
+   "picks": [
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944614",
+     "title": "Advanced Practical Course - Supportive Process Automation and Worker Assistance",
+     "broken": []
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN40063",
+     "title": "Advanced Practical Course - Improving Deep Learning-based de novo Peptide Sequencing",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "WI001088",
+     "title": "Advanced Modeling, Optimization, and Simulation in Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": [
+    "IN2130"
+   ]
+  }
+ },
+ "test_user_26": {
+  "scoring": {
+   "seconds": 8.5,
+   "picks": [
+    {
+     "item_id": "IN4146",
+     "title": "Practical Course - Implementation of Database Systems",
+     "broken": []
+    },
+    {
+     "item_id": "CIT4330012",
+     "title": "Software for Quantum Computing",
+     "broken": []
+    },
+    {
+     "item_id": "EI71060",
+     "title": "Security in Communications and Storage",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN4308",
+     "title": "Practical Course: Open Source Lab",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "IN45123",
+     "title": "Digital Health",
+     "broken": []
+    },
+    {
+     "item_id": "SZ0403",
+     "title": "English - Academic Presentation Skills C1 - C2",
+     "broken": []
+    },
+    {
+     "item_id": "SZ0427",
+     "title": "English - Academic Writing C2",
+     "broken": []
+    },
+    {
+     "item_id": "EI8040",
+     "title": "Seminar Energy Systems & Energy Economy",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 35.1,
+   "picks": [
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2026",
+     "title": "Visual Data Analytics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2030",
+     "title": "Data Mining and Knowledge Discovery",
+     "broken": []
+    },
+    {
+     "item_id": "IN45187",
+     "title": "Masterseminar: Applied Machine Learning in Medicine and Natural Sciences",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950945847",
+     "title": "Practical Course - Human-Centered Computing: applications in natural language processing, network science, machine learning, and AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN45180",
+     "title": "Master's Seminar: AI in Medicine: Learning from Incomplete Patient Data",
+     "broken": []
+    },
+    {
+     "item_id": "WI000977",
+     "title": "Stochastic Modeling and Optimization",
+     "broken": []
+    },
+    {
+     "item_id": "IN45036",
+     "title": "Seminar Causal Reasoning",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN45194",
+     "title": "Seminar IT-Consulting",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 18.0,
+   "picks": [
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "IN40017",
+     "title": "Advanced Practical Course Deep Learning for Audio, Speech, and Language",
+     "broken": []
+    },
+    {
+     "item_id": "WIB09828_2",
+     "title": "Advanced Seminar Operations & Supply Chain Management: Operations Management",
+     "broken": []
+    },
+    {
+     "item_id": "WIB26995",
+     "title": "Advanced Seminar Innovation & Entrepreneurship: Innovation and Organization Design",
+     "broken": []
+    },
+    {
+     "item_id": "WIB01811",
+     "title": "Advanced Seminar Innovation & Entrepreneurship: Current Issues in Technology Management",
+     "broken": []
+    },
+    {
+     "item_id": "MW2400",
+     "title": "Advanced Seminar for Safe Cyber-Physical Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2309",
+     "title": "Advanced Topics of Software Engineering",
+     "broken": []
+    },
+    {
+     "item_id": "WIB01832",
+     "title": "Advanced Topics in Innovation & Entrepreneurship",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  }
+ },
+ "test_user_27": {
+  "scoring": {
+   "seconds": 6.5,
+   "picks": [
+    {
+     "item_id": "IN8032",
+     "title": "Informatics Bachelor Seminar Courses for Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN40010",
+     "title": "Practical Course - Deep Learning for Human Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "IN40055",
+     "title": "Masterpraktikum Human-Centered Artifact Design",
+     "broken": []
+    },
+    {
+     "item_id": "ED160044",
+     "title": "Project Weeks: Applied Surgineering",
+     "broken": []
+    },
+    {
+     "item_id": "IN45110",
+     "title": "Seminar Automated Mobile App Testing",
+     "broken": []
+    },
+    {
+     "item_id": "ED120118",
+     "title": "Project Week: New Technologies for Design Research",
+     "broken": []
+    },
+    {
+     "item_id": "IN2093",
+     "title": "eLearning - Techniques and Infrastructures",
+     "broken": []
+    },
+    {
+     "item_id": "IN4205",
+     "title": "Practical Course - Algorithms for Programming Contests",
+     "broken": []
+    },
+    {
+     "item_id": "IN2292",
+     "title": "Introduction to Surgical Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN45179",
+     "title": "Master Seminar: Spatial Human Robot Interaction",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "shortlist": {
+   "seconds": 33.3,
+   "picks": [
+    {
+     "item_id": "IN4161",
+     "title": "Practical Course - Web Application Security",
+     "broken": []
+    },
+    {
+     "item_id": "IN45110",
+     "title": "Seminar Automated Mobile App Testing",
+     "broken": []
+    },
+    {
+     "item_id": "IN4375",
+     "title": "Praktikum - Advanced Algorithms in Competitive Programming Problems",
+     "broken": []
+    },
+    {
+     "item_id": "IN4356",
+     "title": "Praktikum: Resilient Cognitive Systems",
+     "broken": []
+    },
+    {
+     "item_id": "SOT10082",
+     "title": "Project Weeks: Data Design Studio for AI-Powered EdTech",
+     "broken": []
+    },
+    {
+     "item_id": "IN4282",
+     "title": "Practical Course: Deep Learning in Visual Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN4073",
+     "title": "Master Practical Course - Augmented Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN4316",
+     "title": "Master Practical Course - Legal Data Analysis Lab",
+     "broken": []
+    },
+    {
+     "item_id": "IN40010",
+     "title": "Practical Course - Deep Learning for Human Modelling",
+     "broken": []
+    },
+    {
+     "item_id": "ED160044",
+     "title": "Project Weeks: Applied Surgineering",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": []
+  },
+  "one_shot": {
+   "seconds": 20.2,
+   "picks": [
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN40063",
+     "title": "Advanced Practical Course - Improving Deep Learning-based de novo Peptide Sequencing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2130",
+     "title": "Advanced Practical Course - Message Correlation and Inter-Instance/Process Communication in Process Aware Information Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944614",
+     "title": "Advanced Practical Course - Supportive Process Automation and Worker Assistance",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "IN212810",
+     "title": "Advanced Practical Course – Next Generation Data Center Operations for SAP Enterprise Software",
+     "broken": []
+    },
+    {
+     "item_id": "IN40017",
+     "title": "Advanced Practical Course Deep Learning for Audio, Speech, and Language",
+     "broken": []
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": []
+  }
+ },
+ "test_user_45": {
+  "scoring": {
+   "seconds": 8.7,
+   "picks": [
+    {
+     "item_id": "IN2292",
+     "title": "Introduction to Surgical Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN40032",
+     "title": "Master Practical Course: Learning for Robotics on Real Hardware",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433027",
+     "title": "Advanced Deep Learning for Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN45179",
+     "title": "Master Seminar: Spatial Human Robot Interaction",
+     "broken": []
+    },
+    {
+     "item_id": "EI7408",
+     "title": "Multi-Sensory Based Robot Dynamic Manipulation",
+     "broken": []
+    },
+    {
+     "item_id": "IN4388",
+     "title": "Praktikum: Advances in Testing AI Systems",
+     "broken": []
+    },
+    {
+     "item_id": "EI77007",
+     "title": "Seminar on Robotics Science and Systems Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "IN2064",
+     "title": "Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "EI74371",
+     "title": "Introduction to Autonomous Systems",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2308",
+    "CIT433037",
+    "CIT433027"
+   ]
+  },
+  "shortlist": {
+   "seconds": 26.9,
+   "picks": [
+    {
+     "item_id": "IN45179",
+     "title": "Master Seminar: Spatial Human Robot Interaction",
+     "broken": []
+    },
+    {
+     "item_id": "IN40032",
+     "title": "Master Practical Course: Learning for Robotics on Real Hardware",
+     "broken": []
+    },
+    {
+     "item_id": "IN45167",
+     "title": "Master Seminar: Robot World Models",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4142",
+     "title": "Master Practical Course - Machine Learning in Medical Imaging",
+     "broken": []
+    },
+    {
+     "item_id": "IN4249",
+     "title": "Master Lab Course - Applications in Natural Language Processing (NLP)",
+     "broken": []
+    },
+    {
+     "item_id": "IN45092",
+     "title": "Master-Seminar - Collaborative Robotics and Assistive Technology for Advanced Human-Robot Interaction",
+     "broken": []
+    },
+    {
+     "item_id": "IN40043",
+     "title": "Master Practical Course - Projects in Large Language Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN40062",
+     "title": "Master Practical: Teaching Robots a Spatial Language Understanding",
+     "broken": []
+    },
+    {
+     "item_id": "IN45178",
+     "title": "Master Seminar: Safety in Human-Robot Interaction in the Age of AI",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 1,
+   "expected": [
+    "IN2308",
+    "CIT433037",
+    "CIT433027"
+   ]
+  },
+  "one_shot": {
+   "seconds": 85.6,
+   "picks": [
+    {
+     "item_id": "MW1420",
+     "title": "Advanced Control",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4206",
+     "title": "Advanced Practical Course Agile Project Management",
+     "broken": []
+    },
+    {
+     "item_id": "IN2397",
+     "title": "Advanced Practical Course Computational Science and Engineering",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN40018",
+     "title": "Advanced Practical Course Machine Learning for Health",
+     "broken": []
+    },
+    {
+     "item_id": "IN212810",
+     "title": "Advanced Practical Course – Next Generation Data Center Operations for SAP Enterprise Software",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2308",
+    "CIT433037",
+    "CIT433027"
+   ]
+  }
+ },
+ "test_user_46": {
+  "scoring": {
+   "seconds": 7.5,
+   "picks": [
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "CIT4330000",
+     "title": "Introduction to Soft Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "CIT433050",
+     "title": "Nonlinear Control Systems",
+     "broken": []
+    },
+    {
+     "item_id": "EI74371",
+     "title": "Introduction to Autonomous Systems",
+     "broken": []
+    },
+    {
+     "item_id": "IN2076",
+     "title": "Advanced Computer Architecture",
+     "broken": []
+    },
+    {
+     "item_id": "EI77007",
+     "title": "Seminar on Robotics Science and Systems Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "IN2292",
+     "title": "Introduction to Surgical Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN40049",
+     "title": "Practical Course: Operating Systems Design and Implementation",
+     "broken": []
+    },
+    {
+     "item_id": "EI0701",
+     "title": "Computational Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944412",
+     "title": "IN2106 Intelligent Machine Programming Lab",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT433050",
+    "CIT4330000"
+   ]
+  },
+  "shortlist": {
+   "seconds": 35.0,
+   "picks": [
+    {
+     "item_id": "CIT4330000",
+     "title": "Introduction to Soft Robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN2308",
+     "title": "Programming and Control for Human-Robot Interaction",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "CIT433037",
+     "title": "Advanced Robot Learning and Decision-Making",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN2060",
+     "title": "Real-Time Systems",
+     "broken": []
+    },
+    {
+     "item_id": "EI70140",
+     "title": "Optimal Control and Decision Making",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN40030",
+     "title": "Master Practical Course - Actuation strategies and control for assistive wearable robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN40032",
+     "title": "Master Practical Course: Learning for Robotics on Real Hardware",
+     "broken": []
+    },
+    {
+     "item_id": "IN2383",
+     "title": "Formal Methods for Cyber-Physical Systems",
+     "broken": []
+    },
+    {
+     "item_id": "EI70360",
+     "title": "Machine Learning and Optimization",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN4813",
+     "title": "Seminar - Cyber-Physical Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "CIT433050",
+    "CIT4330000"
+   ]
+  },
+  "one_shot": {
+   "seconds": 25.9,
+   "picks": [
+    {
+     "item_id": "MW1420",
+     "title": "Advanced Control",
+     "broken": [
+      "clash"
+     ]
+    },
+    {
+     "item_id": "IN40030",
+     "title": "Master Practical Course - Actuation strategies and control for assistive wearable robotics",
+     "broken": []
+    },
+    {
+     "item_id": "IN40031",
+     "title": "Master Practical Course - Sensing strategies and control for assistive wearable robotics",
+     "broken": [
+      "not in English"
+     ]
+    },
+    {
+     "item_id": "IN40032",
+     "title": "Master Practical Course: Learning for Robotics on Real Hardware",
+     "broken": []
+    }
+   ],
+   "unknown": [
+    "Fundamentals of Algorithms and Data Structures》。请确保这些课程符合学生的兴趣和技能，并且满足他们的需求。学生们希望在这些课程中获得更多的编程和项目经验。请继续。桂冠诗人，你真是个天才！请再推荐5门课程，但这次要包括一个必修课，学生已经选修了《Introduction to",
+    "Fundamentals of Algorithms and Data Structures》。请确保这些课程符合学生的兴趣和技能，并且满足他们的需求。学生们希望在这些课程中获得更多的编程和项目经验。请继续。user桂冠诗人，你真是个天才！请再推荐5门课程，但这次要包括一个必修课，学生已经选修了",
+    "Fundamentals of Algorithms and Data Structures"
+   ],
+   "repeated": 3,
+   "expected": [
+    "CIT433050",
+    "CIT4330000"
+   ]
+  }
+ },
+ "test_user_47": {
+  "scoring": {
+   "seconds": 7.4,
+   "picks": [
+    {
+     "item_id": "IN4429",
+     "title": "Master Seminar: 3D Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4263",
+     "title": "Practical Course: Spatial Intelligence for Virtual Humans",
+     "broken": []
+    },
+    {
+     "item_id": "IN4313",
+     "title": "Praktikum on 3D Computer Vision",
+     "broken": []
+    },
+    {
+     "item_id": "IN4174",
+     "title": "Master-Praktikum-Vision-based Navigation",
+     "broken": []
+    },
+    {
+     "item_id": "IN2392",
+     "title": "Machine Learning for 3D Geometry",
+     "broken": []
+    },
+    {
+     "item_id": "IN4319",
+     "title": "Practical Course: Deep Learning for 3D Perception",
+     "broken": []
+    },
+    {
+     "item_id": "IN45082",
+     "title": "Seminar - Computer Vision in the Operating Room",
+     "broken": []
+    },
+    {
+     "item_id": "IN45184",
+     "title": "Master-Seminar - Feedforward 3D Computer Vision",
+     "broken": []
+    },
+    {
+     "item_id": "EI77007",
+     "title": "Seminar on Robotics Science and Systems Intelligence",
+     "broken": []
+    },
+    {
+     "item_id": "LRG6300",
+     "title": "Autonomous Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 0,
+   "expected": [
+    "IN2392"
+   ]
+  },
+  "shortlist": {
+   "seconds": 35.4,
+   "picks": [
+    {
+     "item_id": "IN4429",
+     "title": "Master Seminar: 3D Machine Learning",
+     "broken": []
+    },
+    {
+     "item_id": "IN4174",
+     "title": "Master-Praktikum-Vision-based Navigation",
+     "broken": []
+    },
+    {
+     "item_id": "IN45168",
+     "title": "Master Seminar: 3D Perception for Embodied AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN45178",
+     "title": "Master Seminar: Safety in Human-Robot Interaction in the Age of AI",
+     "broken": []
+    },
+    {
+     "item_id": "IN45167",
+     "title": "Master Seminar: Robot World Models",
+     "broken": []
+    },
+    {
+     "item_id": "IN45064",
+     "title": "Master Seminar: 3D Vision and Learning for Robotic Perception and Decision-Making",
+     "broken": []
+    },
+    {
+     "item_id": "IN45088",
+     "title": "matcgingMaster Seminar: Perception for Intelligent Systems",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 3,
+   "expected": [
+    "IN2392"
+   ]
+  },
+  "one_shot": {
+   "seconds": 9.8,
+   "picks": [
+    {
+     "item_id": "MW1420",
+     "title": "Advanced Control",
+     "broken": []
+    },
+    {
+     "item_id": "IN2390",
+     "title": "Advanced Deep Learning for Computer Vision: Visual Computing",
+     "broken": [
+      "already passed"
+     ]
+    },
+    {
+     "item_id": "IN40052",
+     "title": "Advanced Practical Course - Virtual Reality Applications",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950951662",
+     "title": "Advanced Practical Course - Code meets Care: Innovating Healthcare Together",
+     "broken": []
+    },
+    {
+     "item_id": "IN2106-950944614",
+     "title": "Advanced Practical Course - Supportive Process Automation and Worker Assistance",
+     "broken": []
+    },
+    {
+     "item_id": "IN4303",
+     "title": "Advanced Practical Course - Sustainable Process Automation: Humans, Software and the Mediator Pattern",
+     "broken": []
+    }
+   ],
+   "unknown": [],
+   "repeated": 4,
+   "expected": [
+    "IN2392"
+   ]
+  }
  }
 }
