@@ -148,7 +148,7 @@ erDiagram
 
 | View | Contents |
 |---|---|
-| `course_catalog` | `courses` with ECTS and exam type filled in from `course_module_ects` and `course_module_exams`, and the texts from `course_texts` (`content_en`, `content_de`, `objectives_en`, `prerequisites_en`). The API reads courses from here. |
+| `course_catalog` | `courses` with ECTS and exam type filled in from `course_module_ects` and `course_module_exams`, the texts from `course_texts` (`content_en`, `content_de`, `objectives_en`, `prerequisites_en`) and the module handbook's texts (`handbook_content`, `handbook_prerequisites`). The API reads courses from here. |
 | `course_module_codes` | Each course's module codes: the module designations in its curriculum plus codes in its title such as `(IN2361)` |
 | `tum_info_grade_distribution_bands` | Grade counts in bands and averages per exam; see [Grade distributions](grade-distributions.md#reading-grade-bands-and-averages) |
 | `tum_info_candidate_course_matches` | Possible links between `courses` and `tum_info_courses` by module code |
@@ -159,6 +159,8 @@ erDiagram
 `courses` holds one row per TUMonline course and semester, filled by the [TUMonline scraper](../backend/course_compass/stale/scrapers/README.md). TUMonline puts ECTS on modules, not courses, so `courses.ects` is often empty. `python -m course_compass.stale.importers.tum_modules` loads the module handbook into `tum_modules` and rebuilds `course_module_ects`: a course gets the credits of its module codes when they all agree. `course_catalog` uses `courses.ects` first and the handbook value otherwise.
 
 The same importer fills `course_module_exams` the same way, because `courses.examination_method` is empty in TUMonline. [exam_types.py](../backend/course_compass/stale/importers/exam_types.py) reads the type from the handbook's exam description: `Written exam`, `Oral exam`, `Project work`, `Coursework` (papers, presentations, exercises, portfolios) or a mix such as `Oral exam and project work`.
+
+It also fills `course_module_texts` with the handbook's content, learning outcomes and prerequisites, in English if available. Umbrella modules shared by 6 or more courses (e.g. IN2107, the Master's seminar) are left out, because their text says nothing about the single course. The API and the recommender use this text when TUMonline has no description, or one under 300 characters.
 
 ## Reviews and contributions
 

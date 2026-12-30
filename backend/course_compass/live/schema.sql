@@ -167,6 +167,14 @@ CREATE TABLE IF NOT EXISTS course_module_exams
     exam_type TEXT NOT NULL
 );
 
+-- Content and prerequisites from the module handbook, for courses TUMonline says little about.
+CREATE TABLE IF NOT EXISTS course_module_texts
+(
+    course_id BIGINT PRIMARY KEY REFERENCES courses (course_id) ON DELETE CASCADE,
+    content TEXT,
+    prerequisites TEXT
+);
+
 CREATE
 OR REPLACE VIEW course_catalog AS
 SELECT c.course_id,
@@ -203,10 +211,13 @@ SELECT c.course_id,
         WHERE t.course_id = c.course_id
           AND t.field = 'previousKnowledge'
           AND t.language = 'en') AS prerequisites_en,
-       c.detail_fetched_at
+       c.detail_fetched_at,
+       h.content                AS handbook_content,
+       h.prerequisites          AS handbook_prerequisites
 FROM courses c
          LEFT JOIN course_module_ects e ON e.course_id = c.course_id
-         LEFT JOIN course_module_exams x ON x.course_id = c.course_id;
+         LEFT JOIN course_module_exams x ON x.course_id = c.course_id
+         LEFT JOIN course_module_texts h ON h.course_id = c.course_id;
 
 CREATE TABLE IF NOT EXISTS course_degrees
 (

@@ -104,6 +104,7 @@ The React frontend talks to the backend only through [`frontend/src/api/client.j
 - Any field except `course_id`, `course_name`, `offering`, `grade_summary` and `rating` can be `null`.
 - `ects` comes from TUMonline, or else from the TUM module handbook (`course_module_ects`). It is `null` when the course's module isn't in the handbook.
 - `assessment_type` comes from the TUM module handbook (`course_module_exams`), e.g. `Written exam`, `Coursework` or `Oral exam and project work`. `exam_style` is derived from it.
+- `module_description` comes from TUMonline. If it is missing or shorter than 300 characters, the text from the module handbook (`course_module_texts`) is added or used instead.
 - `workload` is `light`, `medium` or `heavy`: the answer most reviews give (the lighter one on a tie), or `null` before any review says. It is independent of `ects`.
 - `offering` is built from the TUMonline appointments (`courses.groups_json`, see `api/timetable.py`). Cancelled dates are left out.
   - `schedule`: weekly slots that repeat at least 3 times, each with its `room`. Only these are used for clash checks.
@@ -146,7 +147,7 @@ A `CourseSummary` with these extra fields:
 }
 ```
 
-- `prerequisites` is a structured list. The backend returns `[]` for now and puts TUMonline's free text in `prerequisites_text`, which the course page shows instead.
+- `prerequisites` is a structured list. The backend returns `[]` for now and puts the free text from TUMonline, or else from the module handbook, in `prerequisites_text`, which the course page shows instead.
 - `team_size` and `applications_close` are always `null` for now.
 - `distributions` lists every TUM Info exam linked to the course, oldest first. `grade5x` is the number of no-shows (`no_show_count` in the database).
 

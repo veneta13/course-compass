@@ -52,6 +52,10 @@ SEMESTER_LIKE_RE = re.compile(r"^(WS|SS)\d{4}$")
 # A bracketed part of a title that contains a module code, e.g. "(IN2106, IN4282)".
 CODE_GROUP_RE = re.compile(r"\s*[\(\[][^)\]]*\b[A-Z]{2,4}\d{4,6}[A-Z]?\b[^)\]]*[\)\]]")
 BOILERPLATE_RE = re.compile(r"can be found in the module description|finden sie in der modulbeschreibung", re.I)
+# A line that only points somewhere else, e.g. "see module description IN2003" or "see German version".
+POINTER_LINE_RE = re.compile(
+    r"^[ \t]*(?:text follows|(?:please )?(?:see|siehe)\b.{0,12}?(?:modul\w*(?: (?:description|catalogue|handbook))?|german (?:version|description))"
+    r"(?: \[?[A-Z]{2,4}\d{4,7}\]?)?)[ \t.]*$\n*", re.I | re.M)
 
 
 # --------------------------------------------------------------------------
@@ -331,10 +335,12 @@ COURSES_SQL = """
     SELECT c.course_id, c.semester_id, c.title, c.title_en, c.course_type, c.languages,
            COALESCE(c.ects, e.ects) AS ects,
            COALESCE(c.examination_method, x.exam_type) AS examination_method,
-           c.lecturers, c.detail_json::text, c.curriculum_json::text, c.groups_json::text
+           c.lecturers, c.detail_json::text, c.curriculum_json::text, c.groups_json::text,
+           h.content AS handbook_content, h.prerequisites AS handbook_prerequisites
     FROM courses c
     LEFT JOIN course_module_ects e ON e.course_id = c.course_id
     LEFT JOIN course_module_exams x ON x.course_id = c.course_id
+    LEFT JOIN course_module_texts h ON h.course_id = c.course_id
     WHERE c.semester_id = $1
     ORDER BY c.course_id
 """
@@ -368,9 +374,24 @@ def _pick(texts: dict, course_id: int, field_name: str) -> str | None:
     return None
 
 
+def with_handbook(text: str | None, handbook: str | None) -> str:
+    """The TUMonline description, completed with the module handbook if it says little."""
+    text, handbook = POINTER_LINE_RE.sub("", text or "").strip(), (handbook or "").strip()
+    if BOILERPLATE_RE.search(text) and len(text) < config.SHORT_DESCRIPTION:
+        text = ""
+    if not handbook or len(text) >= config.SHORT_DESCRIPTION or handbook in text:
+        return text
+    return handbook if text in handbook else f"{text}\n\n{handbook}"
+
+
 def _join_unique(values: Iterable[str | None], limit: int) -> str:
     parts = list(dict.fromkeys(v for v in values if v))
     return "\n\n".join(parts)[:limit]
+
+
+def _first(rows, column: str):
+    """The first non-empty value of a column."""
+    return next((r[column] for r in rows if r[column]), None)
 
 
 def build_rows(course_rows, text_rows, degree_rows, exam_rows) -> tuple[list[dict], list[tuple]]:
@@ -413,6 +434,10 @@ def build_rows(course_rows, text_rows, degree_rows, exam_rows) -> tuple[list[dic
         description = _join_unique(
             (_pick(texts, i, f) for i in ids for f in ("courseContent", "courseObjective")), 4000)
         prerequisites = _join_unique((_pick(texts, i, "previousKnowledge") for i in ids), 2000)
+        # The handbook text of an umbrella module says nothing about the single course.
+        description = with_handbook(description, None if g.is_umbrella else _first(rows, "handbook_content"))[:4000]
+        if not g.is_umbrella:
+            prerequisites = prerequisites or (_first(rows, "handbook_prerequisites") or "")[:2000]
         teaching = _join_unique(
             (_pick(texts, i, f) for i in ids for f in ("teachingMethod", "additionalInformation.comments")), 2000)
 
@@ -448,7 +473,7 @@ def build_rows(course_rows, text_rows, degree_rows, exam_rows) -> tuple[list[dic
             "course_types": list(dict.fromkeys(c.course_type for c in g.courses)),
             "languages": languages,
             "ects": next((r["ects"] for r in rows if r["ects"] is not None), None),
-            "assessment": next((r["examination_method"] for r in rows if r["examination_method"]), None),
+            "assessment": _first(rows, "examination_method"),
             "lecturers": rows[0]["lecturers"],
             "description": description,
             "prerequisites_text": prerequisites,
