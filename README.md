@@ -48,11 +48,14 @@ You need Python 3.10 or newer and a running PostgreSQL server. The frontend also
 
 ## Importing data
 
-Run the imports after the setup steps above, from the repository root:
+Run the imports after the setup steps above, from the repository root. Set `DATABASE_URL` for TUMonline imports.
+The existing `course_compass.stale.scrapers.tumonline` command remains available. To preview missing TUMonline
+fields recoverable from saved JSON without contacting TUMonline, run
+`python -m course_compass.stale.sync_tumonline repair --semester 207`. See the scraper documentation for details.
 
 | Data | Command | Details |
 |---|---|---|
-| TUMonline courses | `python -m course_compass.stale.scrapers.tumonline courses --degree master-informatics --semester WS26/27` | [Docs](backend/course_compass/stale/scrapers/README.md) |
+| TUMonline courses | `python -m course_compass.stale.sync_tumonline courses --degree master-informatics --semester WS26/27` | [Docs](backend/course_compass/stale/scrapers/README.md) |
 | Grade distributions | `python -m course_compass.stale.importers.grade_distributions` | [Docs](docs/grade-distributions.md) |
 | tum-rating reviews | `python -m course_compass.stale.importers.tum_rating_reviews` | Reads `database/scraped/tum_rating/details.jsonl` from `python -m course_compass.stale.scrapers.tum_rating --only-rated`; see [Database schema](docs/database-schema.md#tum-rating-reviews). Also copies the reviews of matched courses into `reviews`. |
 | Module ECTS, exam types and descriptions | `python -m course_compass.stale.importers.tum_modules` | Reads `database/scraped/tum_modules/modules.jsonl` from `python -m course_compass.stale.scrapers.tum_modules` (the TUM module handbook; TUMonline puts these on modules, not courses). Run it after importing courses, then rebuild the recommender. |

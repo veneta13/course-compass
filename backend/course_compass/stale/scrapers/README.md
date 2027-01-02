@@ -1,14 +1,15 @@
 # TUMonline Course Importer
 
-A Python scraper that retrieves publicly available course information from **TUMonline** and stores it directly in
-**PostgreSQL**. Courses can be selected by semester, degree program, curriculum version, and course type.
+The TUMonline client retrieves public course information. The importer saves it in **PostgreSQL**. Courses can be selected by semester, degree program, curriculum version, and course type.
 
 The importer stores course listings and, where available, detailed descriptions, curriculum placements, course groups,
 and degree associations. It **does not export CSV or JSON files**; the JSON returned by the API is stored in PostgreSQL
 `JSONB` columns.
 
-The scraper is `tumonline.py`. Run the commands below from the repository root after installing the project
-(`pip install -e .`).
+Run the commands below from the repository root after installing the project
+(`pip install -e .`). The existing `course_compass.stale.scrapers.tumonline` command delegates to
+`course_compass.stale.sync_tumonline`. The client in `scrapers/tumonline.py` handles HTTP,
+`tumonline_fields.py` resolves course metadata and `importers/tumonline.py` owns the SQL writes.
 
 This folder has two more scrapers. Unlike `tumonline.py`, they write files under `database/scraped/`, which an importer
 then loads (see [Importing data](../../../../README.md#importing-data)):
@@ -22,19 +23,19 @@ then loads (see [Importing data](../../../../README.md#importing-data)):
 
 - **Python 3.10 or newer**
 - **PostgreSQL**, installed and running (locally or on a reachable server)
-- Python packages **`psycopg`** and **`requests`**
+- Python packages **`psycopg`**, **`requests`** and **`python-dotenv`**
 - Network access to the public TUMonline endpoints; no TUMonline login is used
 
 Install Python dependencies:
 
 ```bash
-python -m pip install "psycopg[binary]" requests
+python -m pip install -e .
 ```
 
 ## 1. Set up PostgreSQL
 
-The importer **creates the tables and view automatically**, but you must first create the PostgreSQL database and
-configure a connection.
+Set up the PostgreSQL connection. Run `python -m course_compass.live.setup_db` with a schema owner before the first import.
+The TUMonline importer checks for its tables and never runs schema changes.
 
 ### 1.1 Install/start PostgreSQL (Ubuntu/Debian example)
 
@@ -86,7 +87,7 @@ If you already have a database and an account with permission to create tables a
 
 ### 1.3 Configure `DATABASE_URL`
 
-The script reads `DATABASE_URL` from its process environment:
+Set `DATABASE_URL` in the environment or in `.env`. Environment values take precedence.
 
 ```text
 postgresql://USERNAME:PASSWORD@HOST:PORT/DATABASE
@@ -109,8 +110,7 @@ percent-encoded within the password portion. `DATABASE_URL` is required for cour
 lookup command.
 
 The commands above configure the environment variable only in the current terminal session. Set it again in new sessions
-or configure it securely in your shell/service environment. The script does **not** automatically read a `.env` file. Do
-not commit credentials to version control.
+or configure it securely in your shell/service environment. Keep credentials out of version control.
 
 ### 1.4 Verify the connection
 
@@ -152,6 +152,14 @@ Update `DATABASE_URL` afterward.
 
 ## 2. Quick start
 
+After configuring the target database, initialize the current schema with its owner.
+
+```bash
+python -m course_compass.live.setup_db
+```
+
+Subsequent course imports require read/write access to the five TUMonline tables.
+
 Import every available course for winter semester 2026/27:
 
 ```bash
@@ -164,13 +172,13 @@ Import courses associated with the Master's in Informatics for the same semester
 python -m course_compass.stale.scrapers.tumonline courses --degree master-informatics --semester WS26/27
 ```
 
-The importer connects to the database, creates any missing tables/view defined in its schema, fetches matching course
-listings, and saves additional resources where available. Progress messages and an import summary are printed in the
+The importer checks the target schema before fetching listings. It saves the selected listings and their degree links
+together, then imports each additional resource in its own transaction. Progress messages and an import summary are printed in the
 terminal.
 
 ## 3. Command-line interface
 
-The script supports **`degrees`** and **`courses`** subcommands. Running without a subcommand uses the original
+The script supports **`degrees`**, **`courses`** and **`repair`**. Running without a subcommand uses the original
 interactive importer.
 
 ### `degrees`: find curriculum version IDs
@@ -352,7 +360,7 @@ in `courses`. The `(course_id, degree)` primary key prevents duplicate associati
 
 ## 6. PostgreSQL schema
 
-The importer creates the following relations automatically when a `courses` import starts:
+The application schema supplies the following tables and view.
 
 | Relation         | Description                                                                                                                                                                  |
 |------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -366,8 +374,7 @@ The importer creates the following relations automatically when a `courses` impo
 `courses.semester_id` references `semesters.semester_id`; `course_degrees.course_id` and `course_texts.course_id`
 reference `courses.course_id`. Missing detail endpoints may leave their associated JSON fields and text values `NULL`.
 
-The schema uses `CREATE TABLE IF NOT EXISTS`. It initializes missing relations but **does
-not automatically migrate or change existing table columns**.
+The importer fails before fetching courses if required TUMonline relations are missing.
 
 The app's full schema is [schema.sql](../../live/schema.sql)
 (see [Database schema](../../../../docs/database-schema.md)). The view `course_catalog` is only defined there: run
@@ -483,9 +490,24 @@ network/server errors. Endpoints that deny anonymous access may be skipped, so s
 unavailable.
 
 The script prints progress logs and a PostgreSQL import summary. `listings_retrieved` is the number of distinct selected
-course IDs in that run, not necessarily the total number already in the database. **Current-code caveat:**
-`api_reported_listings` in the printed summary reflects the `totalCount` variable from the final processed curriculum
-query, not the sum across all curricula. With multiple curricula, do not interpret it as the combined unique total.
+course IDs in that run, not necessarily the total number already in the database. The field
+`api_reported_listings` sums reported curriculum totals, including overlaps, and is null when any total is missing.
+See `totals_by_curriculum` for the breakdown. `recorded_fetch_errors` counts failures in this run.
+`skipped_restricted` counts subsequent skips after a 401 or 403. The CLI returns 2 for a run with failed resources
+or zero matches, 1 for a fatal import error and 0 for success. Argument parsing errors can also return 2.
+
+### Repairing missing metadata without HTTP
+
+The normal import resolves organisation, lecturers, languages and examination method from each valid detail,
+then the listing, then the existing value. This applies when the detail is already cached.
+To repair existing rows without a new import, first preview the selected semester.
+
+```bash
+python -m course_compass.stale.sync_tumonline repair --semester 207
+```
+
+Only after reviewing the target and counts, add `--apply` to fill NULLs in those four fields. The repair reads cached
+responses, leaves non-null fields and timestamps untouched and never changes other semesters. Verify by previewing again.
 
 ## 9. Troubleshooting
 
@@ -495,11 +517,11 @@ query, not the sum across all curricula. With multiple curricula, do not interpr
 | `password authentication failed`      | Confirm the PostgreSQL username/password. Test with `psql -h localhost -U tum_scraper -d tum_courses -W`; reset the role password if necessary. |
 | `connection refused`                  | PostgreSQL is running and listening at the specified host and port.                                                                             |
 | `database ... does not exist`         | Create the database using `CREATE DATABASE` or correct the database name in the URL.                                                            |
-| `permission denied for schema public` | Grant the importing role appropriate schema/table creation permissions, or use a database it owns.                                              |
+| `permission denied for schema public` | Run setup as the schema owner and grant the importer access to the five tables.                                              |
 | No matching courses                   | Check the semester, curriculum-version IDs, and any `--types` filter.                                                                           |
 | Empty `course_degrees` after import   | Confirm you imported via `--degree` or a curriculum ID contained in `DEGREES`; full-semester mode does not assign degree associations.          |
 | Missing descriptions or groups        | Some public detail endpoints may fail or deny anonymous access; inspect `fetch_errors` and the timestamps/JSON columns in `courses`.            |
-| Missing packages                      | Run `python -m pip install "psycopg[binary]" requests` in the same Python environment used to execute the script.                               |
+| Missing packages                      | Run `python -m pip install -e .` in the same Python environment used to execute the script.                               |
 
 ## Notes
 
